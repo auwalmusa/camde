@@ -1,0 +1,6 @@
+Survey: 246,490 samples. I = -10.44, D = -0.52. Theory, SPI contact model on exact data: 750 m below ground
+
+N-S    azimuth     0: field  0.5 deg from strike, anomaly   -4.51 to   5.36 nT
+NE-SW  azimuth    45: field 45.5 deg from strike, anomaly  -39.62 to 120.12 nT
+E-W    azimuth    90: field 89.5 deg from strike, anomaly  -94.65 to 207.55 nT
+NW-SE  azimuth   135: field 44.5 deg from strike, anomaly  -37.71 to 116.76 nT

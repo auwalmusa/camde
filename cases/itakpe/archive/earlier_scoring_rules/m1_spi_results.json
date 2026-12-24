@@ -1,0 +1,109 @@
+{
+ "truth_top_m": 1200.0,
+ "truth_centroid_m": 3100.0,
+ "rules": {
+  "region": "|e|,|n| <= 7.5 km and analytic signal >= 2% of max",
+  "peaks": "Blakely & Simpson level 4",
+  "primary": "strongest peak",
+  "secondary": "median of all peaks"
+ },
+ "fft_rtp_max_error_nT": 5.03,
+ "results": {
+  "control TMI": {
+   "n_peaks": 1,
+   "strongest_peak_km": [
+    0.0,
+    0.5
+   ],
+   "contact": {
+    "primary_m": 462.5,
+    "secondary_median_m": 462.5
+   },
+   "thin sheet": {
+    "primary_m": 1005.1,
+    "secondary_median_m": 1005.1
+   },
+   "horizontal cylinder": {
+    "primary_m": 1547.6,
+    "secondary_median_m": 1547.6
+   }
+  },
+  "control ideal RTP": {
+   "n_peaks": 4,
+   "strongest_peak_km": [
+    0.25,
+    0.0
+   ],
+   "contact": {
+    "primary_m": 928.1,
+    "secondary_median_m": 928.1
+   },
+   "thin sheet": {
+    "primary_m": 1936.2,
+    "secondary_median_m": 1936.2
+   },
+   "horizontal cylinder": {
+    "primary_m": 2944.4,
+    "secondary_median_m": 2944.4
+   }
+  },
+  "realistic TMI": {
+   "n_peaks": 51,
+   "strongest_peak_km": [
+    -0.125,
+    0.625
+   ],
+   "contact": {
+    "primary_m": 446.3,
+    "secondary_median_m": 2090.6
+   },
+   "thin sheet": {
+    "primary_m": 972.5,
+    "secondary_median_m": 4261.2
+   },
+   "horizontal cylinder": {
+    "primary_m": 1498.8,
+    "secondary_median_m": 6431.8
+   }
+  },
+  "realistic FFT RTP": {
+   "n_peaks": 56,
+   "strongest_peak_km": [
+    -0.875,
+    -0.875
+   ],
+   "contact": {
+    "primary_m": 528.1,
+    "secondary_median_m": 1107.0
+   },
+   "thin sheet": {
+    "primary_m": 1136.1,
+    "secondary_median_m": 2294.1
+   },
+   "horizontal cylinder": {
+    "primary_m": 1744.2,
+    "secondary_median_m": 3481.1
+   }
+  }
+ },
+ "euler_vs_spi": [
+  {
+   "euler_si": 1,
+   "spi_model": "thin sheet",
+   "euler_m": 1206.3,
+   "spi_m": 972.5,
+   "difference_m": -233.8,
+   "euler_error_m": 6.3,
+   "spi_error_m": -227.5
+  },
+  {
+   "euler_si": 2,
+   "spi_model": "horizontal cylinder",
+   "euler_m": 1369.5,
+   "spi_m": 1498.8,
+   "difference_m": 129.3,
+   "euler_error_m": 169.5,
+   "spi_error_m": 298.8
+  }
+ ]
+}

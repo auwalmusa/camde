@@ -1,0 +1,17 @@
+M1: 6 methods run
+M2_r2: 6 methods run
+M2_r3: 6 methods run
+M2_r4: 6 methods run
+M2_r6: 6 methods run
+M2_r10: 6 methods run
+M3_N-S: 7 methods run
+M3_NE-SW: 7 methods run
+M3_E-W: 7 methods run
+M3_NW-SE: 7 methods run
+M4_dip0: 7 methods run
+M4_dip2: 7 methods run
+M4_dip4: 7 methods run
+M4_dip6: 7 methods run
+M5: 7 methods run
+
+192 scores compared: 107 depths (largest difference 0.0000 m), 84 M4 errors (largest difference 0.0000 percentage points), 1 missed in the stored scores

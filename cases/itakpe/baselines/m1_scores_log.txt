@@ -1,0 +1,21 @@
+M1. True top 1,200 m, centroid 3,100 m. Every depth is below ground. Largest gridding error: 0.108 nT
+
+Euler: estimate (error), by window size
+pipeline    SI           1.75 km            2.5 km            3.5 km            4.5 km
+control      1      906 m (-24%)      815 m (-32%)      728 m (-39%)      633 m (-47%)
+control      2    1,386 m (+16%)    1,365 m (+14%)     1,312 m (+9%)     1,291 m (+8%)
+control      3    1,915 m (+60%)    1,928 m (+61%)    1,993 m (+66%)    2,017 m (+68%)
+realistic    1      913 m (-24%)      814 m (-32%)      734 m (-39%)      638 m (-47%)
+realistic    2    1,391 m (+16%)    1,370 m (+14%)    1,318 m (+10%)     1,296 m (+8%)
+realistic    3    1,922 m (+60%)    1,935 m (+61%)    2,000 m (+67%)    2,024 m (+69%)
+
+SPI: estimate (error), by source model
+input                             contact            thin sheet   horizontal cylinder
+control TMI                  429 m (-64%)        1,001 m (-17%)        1,562 m (+30%)
+control ideal RTP            904 m (-25%)        1,931 m (+61%)       2,949 m (+146%)
+realistic TMI                418 m (-65%)        1,011 m (-16%)        1,601 m (+33%)
+realistic FFT RTP            901 m (-25%)        1,921 m (+60%)       2,982 m (+149%)
+
+Same source model, realistic pipeline, 2.5 km window, anomaly not reduced to the pole:
+  Euler SI 1 814 m, SPI thin sheet 1,011 m: +197 m apart (+16% of the true top)
+  Euler SI 2 1,370 m, SPI horizontal cylinder 1,601 m: +232 m apart (+19% of the true top)

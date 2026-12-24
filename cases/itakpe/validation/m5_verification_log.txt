@@ -1,0 +1,5 @@
+Profile across strike, peak |276.89| nT
+   refinement 1: max error 3.63374 nT
+   refinement 2: max error 1.02622 nT, order 1.82
+   refinement 4: max error 0.26967 nT, order 1.93
+Stored survey vs fresh calculation (4930 points): max difference 0.00e+00 nT

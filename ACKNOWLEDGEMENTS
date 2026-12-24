@@ -1,0 +1,30 @@
+Acknowledgements
+
+CAMDE is built on the open-source software and public models below. None of them is copied into this repository: they
+are installed as separate packages, each under its own licence. The exact versions are in requirements-lock.txt.
+
+Software
+  Harmonica     Magnetic field of rectangular prisms; reduction to the pole     BSD 3-Clause
+                https://github.com/fatiando/harmonica (Fatiando a Terra project)
+  Verde         Survey grids and block medians                                  BSD 3-Clause
+                https://github.com/fatiando/verde (Fatiando a Terra project)
+  ppigrf        The International Geomagnetic Reference Field                   MIT
+                https://github.com/IAGA-VMOD/ppigrf
+  xrft          Fourier transforms of labelled grids                            MIT
+                https://github.com/xgcm/xrft
+  xarray        Labelled grids                                                  Apache 2.0
+                https://github.com/pydata/xarray
+  NumPy         Arrays                                                          BSD 3-Clause and others
+                https://github.com/numpy/numpy
+  SciPy         Numerical methods                                               BSD 3-Clause
+                https://github.com/scipy/scipy
+  Matplotlib    Figures                                                         Matplotlib licence (PSF-based)
+                https://github.com/matplotlib/matplotlib
+
+Methods and data
+  The papers, reports and specifications behind the methods, the survey design and the Earth's magnetic field are
+  listed in docs/references.md.
+
+Use of AI
+  CAMDE was developed with the help of an AI system (Claude, by Anthropic), used for code, checks and drafting. The
+  author directed the work, approved every change and is responsible for the content.

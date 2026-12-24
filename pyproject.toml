@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "camde"
+version = "0.1.0"
+description = "CAMDE: Critical Assessment of Magnetic Depth Estimation"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+authors = [{ name = "Auwal Musa" }]
+# The packages the code imports directly. requirements-lock.txt holds these and everything behind them, at exact versions;
+# to change a version, edit this list and run the command at the top of that file.
+dependencies = [
+    "harmonica==0.7.0",
+    "matplotlib==3.11.2",
+    "numpy==2.5.3",
+    "ppigrf==2.2.0",
+    "scipy==1.18.1",
+    "verde==1.9.0",
+    "xarray==2026.12.0",
+    "xrft==1.0.1",
+]
+
+[project.scripts]
+camde = "camde.__main__:main"
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.urls]
+Repository = "https://github.com/auwalmusa/camde"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

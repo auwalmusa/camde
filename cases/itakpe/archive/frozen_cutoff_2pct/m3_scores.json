@@ -1,0 +1,521 @@
+{
+ "rules": "Euler and SPI on CAMDE-Itakpe M3 (faulted basement step), under the frozen rules.\n\nRules fixed before the first run (all already frozen; nothing new is chosen here):\n  pipelines   control (exact) and realistic (survey lines, block median, minimum curvature: gridding.py)\n  grid        125 m over +/-14 km; solutions kept within 11 km of the origin\n  Euler       standard (Reid et al. 1990), SI 0 (offset form), 1, 2, 3; 2.5 km windows, 50% overlap;\n              accepted if depth error <= 15% of depth and the solution lies inside its window\n  SPI         frozen solution rule (baselines.spi_solutions: USGS LOCDEP procedure); contact, thin sheet,\n              horizontal cylinder; per-source estimate = fitted depth of the strongest accepted crest in zone\n  zone        rule v2: within the true depth to the top of the step (1,000 m) of the fault trace\n  truth       depth to the top of the step, 1,000 m below ground. Also shown: the theory value for SPI's\n              contact model on exact 2D data, 750 m (Salem et al. 2014, eq. 5)\n  reported    per method: in-zone count, estimate, error; across-strike position of in-zone solutions\n              (positive = upthrown side); spurious solutions outside the zone; MISSED if none in zone\n",
+ "truth_m": 1000.0,
+ "theory_spi_contact_m": 749.6995708154507,
+ "results": {
+  "N-S|control": {
+   "Euler SI 0": {
+    "in_zone": 0,
+    "estimate_m": null,
+    "across_strike_median_m": null,
+    "spurious": 1,
+    "spurious_median_m": 5427.498677862988
+   },
+   "Euler SI 1": {
+    "in_zone": 0,
+    "estimate_m": null,
+    "across_strike_median_m": null,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "Euler SI 2": {
+    "in_zone": 0,
+    "estimate_m": null,
+    "across_strike_median_m": null,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "Euler SI 3": {
+    "in_zone": 0,
+    "estimate_m": null,
+    "across_strike_median_m": null,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "SPI contact": {
+    "in_zone": 31,
+    "estimate_m": 731.5651520526408,
+    "median_in_zone_m": 731.5651533225858,
+    "across_strike_median_m": -0.00039267811404877914,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "SPI thin sheet": {
+    "in_zone": 31,
+    "estimate_m": 1594.8470118990736,
+    "median_in_zone_m": 1594.8470142937467,
+    "across_strike_median_m": -0.0014795231787158739,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "SPI horizontal cylinder": {
+    "in_zone": 31,
+    "estimate_m": 2447.873352375445,
+    "median_in_zone_m": 2447.8733558996314,
+    "across_strike_median_m": -0.003298703372168146,
+    "spurious": 0,
+    "spurious_median_m": null
+   }
+  },
+  "N-S|realistic": {
+   "Euler SI 0": {
+    "in_zone": 50,
+    "estimate_m": 907.3708367114609,
+    "across_strike_median_m": -145.84196201244575,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "Euler SI 1": {
+    "in_zone": 34,
+    "estimate_m": 1624.0406751607725,
+    "across_strike_median_m": -36.074314366184005,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "Euler SI 2": {
+    "in_zone": 6,
+    "estimate_m": 2771.358441295137,
+    "across_strike_median_m": 328.85284994482004,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "Euler SI 3": {
+    "in_zone": 4,
+    "estimate_m": 3847.4002146929465,
+    "across_strike_median_m": 564.9121671514799,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "SPI contact": {
+    "in_zone": 31,
+    "estimate_m": 738.1903566612611,
+    "median_in_zone_m": 737.3543822950255,
+    "across_strike_median_m": -13.07699121689991,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "SPI thin sheet": {
+    "in_zone": 23,
+    "estimate_m": 1610.138821710017,
+    "median_in_zone_m": 1600.772108377548,
+    "across_strike_median_m": -62.048677526138185,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "SPI horizontal cylinder": {
+    "in_zone": 20,
+    "estimate_m": 2471.205972697275,
+    "median_in_zone_m": 2454.293231217104,
+    "across_strike_median_m": -151.60247323971797,
+    "spurious": 0,
+    "spurious_median_m": null
+   }
+  },
+  "NE-SW|control": {
+   "Euler SI 0": {
+    "in_zone": 0,
+    "estimate_m": null,
+    "across_strike_median_m": null,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "Euler SI 1": {
+    "in_zone": 0,
+    "estimate_m": null,
+    "across_strike_median_m": null,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "Euler SI 2": {
+    "in_zone": 0,
+    "estimate_m": null,
+    "across_strike_median_m": null,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "Euler SI 3": {
+    "in_zone": 0,
+    "estimate_m": null,
+    "across_strike_median_m": null,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "SPI contact": {
+    "in_zone": 33,
+    "estimate_m": 717.761026848697,
+    "median_in_zone_m": 717.7610270739939,
+    "across_strike_median_m": 0.0009934123108905624,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "SPI thin sheet": {
+    "in_zone": 33,
+    "estimate_m": 1608.6789961741363,
+    "median_in_zone_m": 1608.6789965714613,
+    "across_strike_median_m": 0.0034519103533057205,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "SPI horizontal cylinder": {
+    "in_zone": 33,
+    "estimate_m": 2484.0676260717632,
+    "median_in_zone_m": 2484.067626651299,
+    "across_strike_median_m": 0.007621456427614248,
+    "spurious": 0,
+    "spurious_median_m": null
+   }
+  },
+  "NE-SW|realistic": {
+   "Euler SI 0": {
+    "in_zone": 79,
+    "estimate_m": 900.1292612606885,
+    "across_strike_median_m": -111.88087324596108,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "Euler SI 1": {
+    "in_zone": 52,
+    "estimate_m": 1672.1337348671807,
+    "across_strike_median_m": 50.51086735913282,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "Euler SI 2": {
+    "in_zone": 25,
+    "estimate_m": 2709.550073733521,
+    "across_strike_median_m": 213.53500028848612,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "Euler SI 3": {
+    "in_zone": 18,
+    "estimate_m": 3750.232981065463,
+    "across_strike_median_m": 374.85167245622915,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "SPI contact": {
+    "in_zone": 47,
+    "estimate_m": 729.2012482323391,
+    "median_in_zone_m": 728.4592423430389,
+    "across_strike_median_m": 73.00940959001491,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "SPI thin sheet": {
+    "in_zone": 47,
+    "estimate_m": 1594.3661688618945,
+    "median_in_zone_m": 1590.5006047143258,
+    "across_strike_median_m": 39.216230041544804,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "SPI horizontal cylinder": {
+    "in_zone": 45,
+    "estimate_m": 2446.70877394265,
+    "median_in_zone_m": 2436.4970961460976,
+    "across_strike_median_m": -18.31883555364857,
+    "spurious": 0,
+    "spurious_median_m": null
+   }
+  },
+  "E-W|control": {
+   "Euler SI 0": {
+    "in_zone": 0,
+    "estimate_m": null,
+    "across_strike_median_m": null,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "Euler SI 1": {
+    "in_zone": 0,
+    "estimate_m": null,
+    "across_strike_median_m": null,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "Euler SI 2": {
+    "in_zone": 0,
+    "estimate_m": null,
+    "across_strike_median_m": null,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "Euler SI 3": {
+    "in_zone": 0,
+    "estimate_m": null,
+    "across_strike_median_m": null,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "SPI contact": {
+    "in_zone": 31,
+    "estimate_m": 731.5678838438406,
+    "median_in_zone_m": 731.5678838343289,
+    "across_strike_median_m": 0.0011765516206499716,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "SPI thin sheet": {
+    "in_zone": 31,
+    "estimate_m": 1594.8523530065982,
+    "median_in_zone_m": 1594.8523529820666,
+    "across_strike_median_m": 0.0044307663047992475,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "SPI horizontal cylinder": {
+    "in_zone": 31,
+    "estimate_m": 2447.8813172172413,
+    "median_in_zone_m": 2447.881317179564,
+    "across_strike_median_m": 0.009877843561402066,
+    "spurious": 0,
+    "spurious_median_m": null
+   }
+  },
+  "E-W|realistic": {
+   "Euler SI 0": {
+    "in_zone": 51,
+    "estimate_m": 956.1616374081332,
+    "across_strike_median_m": 74.41349926741916,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "Euler SI 1": {
+    "in_zone": 34,
+    "estimate_m": 1631.8862347088138,
+    "across_strike_median_m": 31.861055779088833,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "Euler SI 2": {
+    "in_zone": 7,
+    "estimate_m": 2815.300353088708,
+    "across_strike_median_m": -188.25199416555805,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "Euler SI 3": {
+    "in_zone": 5,
+    "estimate_m": 3920.747654067156,
+    "across_strike_median_m": -319.56117918544743,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "SPI contact": {
+    "in_zone": 30,
+    "estimate_m": 742.1078512125725,
+    "median_in_zone_m": 738.8572166917802,
+    "across_strike_median_m": 20.172324452886606,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "SPI thin sheet": {
+    "in_zone": 30,
+    "estimate_m": 1617.414268176581,
+    "median_in_zone_m": 1610.4886546154958,
+    "across_strike_median_m": 78.53076415954358,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "SPI horizontal cylinder": {
+    "in_zone": 28,
+    "estimate_m": 2481.949807921232,
+    "median_in_zone_m": 2463.1939833384504,
+    "across_strike_median_m": 174.9162983230209,
+    "spurious": 0,
+    "spurious_median_m": null
+   }
+  },
+  "NW-SE|control": {
+   "Euler SI 0": {
+    "in_zone": 0,
+    "estimate_m": null,
+    "across_strike_median_m": null,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "Euler SI 1": {
+    "in_zone": 0,
+    "estimate_m": null,
+    "across_strike_median_m": null,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "Euler SI 2": {
+    "in_zone": 0,
+    "estimate_m": null,
+    "across_strike_median_m": null,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "Euler SI 3": {
+    "in_zone": 0,
+    "estimate_m": null,
+    "across_strike_median_m": null,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "SPI contact": {
+    "in_zone": 39,
+    "estimate_m": 717.7610402184232,
+    "median_in_zone_m": 717.76104066966,
+    "across_strike_median_m": 0.0010038398741016863,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "SPI thin sheet": {
+    "in_zone": 39,
+    "estimate_m": 1608.6790206795354,
+    "median_in_zone_m": 1608.6790215309798,
+    "across_strike_median_m": 0.0034880969742516754,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "SPI horizontal cylinder": {
+    "in_zone": 39,
+    "estimate_m": 2484.06766200614,
+    "median_in_zone_m": 2484.0676632614454,
+    "across_strike_median_m": 0.007701335148794897,
+    "spurious": 0,
+    "spurious_median_m": null
+   }
+  },
+  "NW-SE|realistic": {
+   "Euler SI 0": {
+    "in_zone": 39,
+    "estimate_m": 826.3823299577434,
+    "across_strike_median_m": -237.54837028913926,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "Euler SI 1": {
+    "in_zone": 30,
+    "estimate_m": 1659.613109344264,
+    "across_strike_median_m": 101.06015454921135,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "Euler SI 2": {
+    "in_zone": 17,
+    "estimate_m": 2822.5601685019074,
+    "across_strike_median_m": -209.12115580801856,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "Euler SI 3": {
+    "in_zone": 13,
+    "estimate_m": 3952.0675376562494,
+    "across_strike_median_m": -358.28371925046804,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "SPI contact": {
+    "in_zone": 30,
+    "estimate_m": 816.7038834895734,
+    "median_in_zone_m": 734.0363756162651,
+    "across_strike_median_m": 111.85837961004711,
+    "spurious": 1,
+    "spurious_median_m": 2299.0877112711005
+   },
+   "SPI thin sheet": {
+    "in_zone": 17,
+    "estimate_m": 1618.1546036661148,
+    "median_in_zone_m": 1636.7896441402822,
+    "across_strike_median_m": 164.88822180009538,
+    "spurious": 0,
+    "spurious_median_m": null
+   },
+   "SPI horizontal cylinder": {
+    "in_zone": 16,
+    "estimate_m": 2493.9927402577655,
+    "median_in_zone_m": 2519.800523888428,
+    "across_strike_median_m": 254.8611834278496,
+    "spurious": 0,
+    "spurious_median_m": null
+   }
+  }
+ },
+ "euler_vs_spi": [
+  {
+   "strike": "N-S",
+   "euler_si": 0,
+   "spi_model": "contact",
+   "euler_m": 907.3708367114609,
+   "spi_m": 738.1903566612611,
+   "difference_m": -169.18048005019978,
+   "euler_error_m": -92.62916328853908,
+   "spi_error_m": -261.80964333873885
+  },
+  {
+   "strike": "NE-SW",
+   "euler_si": 0,
+   "spi_model": "contact",
+   "euler_m": 900.1292612606885,
+   "spi_m": 729.2012482323391,
+   "difference_m": -170.92801302834937,
+   "euler_error_m": -99.87073873931149,
+   "spi_error_m": -270.79875176766086
+  },
+  {
+   "strike": "E-W",
+   "euler_si": 0,
+   "spi_model": "contact",
+   "euler_m": 956.1616374081332,
+   "spi_m": 742.1078512125725,
+   "difference_m": -214.05378619556063,
+   "euler_error_m": -43.838362591866826,
+   "spi_error_m": -257.89214878742746
+  },
+  {
+   "strike": "NW-SE",
+   "euler_si": 0,
+   "spi_model": "contact",
+   "euler_m": 826.3823299577434,
+   "spi_m": 816.7038834895734,
+   "difference_m": -9.678446468170023,
+   "euler_error_m": -173.61767004225658,
+   "spi_error_m": -183.2961165104266
+  },
+  {
+   "strike": "N-S",
+   "euler_si": 1,
+   "spi_model": "thin sheet",
+   "euler_m": 1624.0406751607725,
+   "spi_m": 1610.138821710017,
+   "difference_m": -13.901853450755425,
+   "euler_error_m": 624.0406751607725,
+   "spi_error_m": 610.138821710017
+  },
+  {
+   "strike": "NE-SW",
+   "euler_si": 1,
+   "spi_model": "thin sheet",
+   "euler_m": 1672.1337348671807,
+   "spi_m": 1594.3661688618945,
+   "difference_m": -77.7675660052862,
+   "euler_error_m": 672.1337348671807,
+   "spi_error_m": 594.3661688618945
+  },
+  {
+   "strike": "E-W",
+   "euler_si": 1,
+   "spi_model": "thin sheet",
+   "euler_m": 1631.8862347088138,
+   "spi_m": 1617.414268176581,
+   "difference_m": -14.471966532232955,
+   "euler_error_m": 631.8862347088138,
+   "spi_error_m": 617.4142681765809
+  },
+  {
+   "strike": "NW-SE",
+   "euler_si": 1,
+   "spi_model": "thin sheet",
+   "euler_m": 1659.613109344264,
+   "spi_m": 1618.1546036661148,
+   "difference_m": -41.45850567814932,
+   "euler_error_m": 659.6131093442641,
+   "spi_error_m": 618.1546036661148
+  }
+ ]
+}

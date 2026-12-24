@@ -1,0 +1,32 @@
+
+REALISTIC: estimate (error, in-zone count). Truth 1,000 m. * = correct index for that body
+method                               band (thin sheet)               block (thick)  spurious
+Euler SI 0                          328 m (-67%, 11)            881 m (-12%, 38) *        27
+Euler SI 1                           868 m (-13%, 8) *        1,933 m (+93%, 15)          12
+Euler SI 2                         1,425 m (+42%, 5)          2,998 m (+200%, 4)           8
+Euler SI 3                         1,988 m (+99%, 5)          3,950 m (+295%, 2)           3
+SPI contact                          379 m (-62%, 9)             915 m (-8%, 16) *         5
+SPI thin sheet                       904 m (-10%, 9) *        1,772 m (+77%, 11)           3
+SPI horizontal cylinder            1,412 m (+41%, 9)          3,066 m (+207%, 7)           1
+
+CONTROL: estimate (error, in-zone count). Truth 1,000 m. * = correct index for that body
+method                               band (thin sheet)               block (thick)  spurious
+Euler SI 0                          330 m (-67%, 11)            879 m (-12%, 38) *        28
+Euler SI 1                           865 m (-13%, 8) *        1,926 m (+93%, 15)          12
+Euler SI 2                         1,422 m (+42%, 5)          2,990 m (+199%, 4)           8
+Euler SI 3                         1,984 m (+98%, 5)          3,938 m (+294%, 2)           4
+SPI contact                          364 m (-64%, 2)             819 m (-18%, 3) *         2
+SPI thin sheet                       902 m (-10%, 2) *         1,760 m (+76%, 3)           2
+SPI horizontal cylinder            1,443 m (+44%, 2)          2,914 m (+191%, 2)           1
+
+One structural index for the whole map (realistic): error on each body, and the worse of the two
+  SI 0: band     -67%, block     -12%, worse   67%
+  SI 1: band     -13%, block     +93%, worse   93%
+  SI 2: band     +42%, block    +200%, worse  200%
+  SI 3: band     +99%, block    +295%, worse  295%
+
+Agreement vs accuracy, realistic (matched source assumptions):
+  band   SI 0 / contact    (wrong   assumption):    328 vs    379 m, differ   +51, errors  -672 /  -621
+  band   SI 1 / thin sheet (correct assumption):    868 vs    904 m, differ   +36, errors  -132 /   -96
+  block  SI 0 / contact    (correct assumption):    881 vs    915 m, differ   +34, errors  -119 /   -85
+  block  SI 1 / thin sheet (wrong   assumption):   1933 vs   1772 m, differ  -161, errors  +933 /  +772

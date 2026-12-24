@@ -1,0 +1,8 @@
+dip 0 deg (stored grid values -10.60 to 16.91 nT at the 25 nodes):
+   1 x 1 x 6 cells per prism: max error 0.44420 nT
+   2 x 2 x 12 cells per prism: max error 0.11749 nT, order 1.92
+   4 x 4 x 24 cells per prism: max error 0.02978 nT, order 1.98
+dip 6 deg (stored grid values -19.16 to 25.96 nT at the 25 nodes):
+   1 x 1 x 6 cells per prism: max error 1.37018 nT
+   2 x 2 x 12 cells per prism: max error 0.33905 nT, order 2.01
+   4 x 4 x 24 cells per prism: max error 0.08278 nT, order 2.03

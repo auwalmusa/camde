@@ -1,0 +1,4 @@
+1. Our solver vs Harmonica, SI 1-3, 300 windows: max location difference 2.51e-08 m, max depth-uncertainty difference 3.36e-07 m
+2. Exact 2D contact, top 1,000 m below the sensor, windowed Euler SI 0 (2.5 km windows):
+   E-W strike, I = -10.44   7 windows over the contact: depth median   999.7 m, worst 0.03%; across-strike error <= 0.1 m; along-strike offset median 47 km -> 0 pass the window test
+   N-S strike, pole         7 windows over the contact: depth median   999.9 m, worst 0.01%; across-strike error <= 0.0 m; along-strike offset median 2 km -> 5 pass the window test

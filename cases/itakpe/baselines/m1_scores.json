@@ -1,0 +1,581 @@
+{
+ "model": "M1",
+ "case": "CAMDE-Itakpe",
+ "rules": "Euler and SPI on CAMDE-Itakpe M1, one isolated body, under the rules in force (docs/protocol.md).\n\n  pipelines   control (exact field, exact derivatives) and realistic (survey lines, block median, minimum curvature:\n              src/camde/gridding.py), so that an error can be traced to the method or to the processing\n  Euler       total-field anomaly, not reduced to the pole; structural index (SI) 1, 2 and 3, every result kept; the\n              frozen 2.5 km window and three more (1.75, 3.5 and 4.5 km) to show what the window size does\n  SPI         four inputs: the anomaly (TMI) from both pipelines; the body forward-modelled with a vertical field\n              (control ideal RTP); and the realistic grid reduced to the pole by FFT with Harmonica (realistic FFT RTP)\n  scoring     camde.scoring (rule v2, post hoc): Euler, the median of the solutions in the body's zone; SPI, the\n              strongest accepted crest in it. Solutions more than 7.5 km from the centre are left out\n\nUntil 23 Dec 2026 M1 was scored by three scripts that also carried earlier rules. Their results are kept in\ncases/itakpe/archive/earlier_scoring_rules/.\n\nRun: python scripts/baselines/score_m1.py\n",
+ "depth_frame": "every depth is below ground unless the key says below_sensor",
+ "true_top_m": 1200.0,
+ "euler": {
+  "control|SI1|1.75km": {
+   "pipeline": "control",
+   "si": 1,
+   "window_km": 1.75,
+   "frozen_window": false,
+   "accepted": 41,
+   "in_zone": 16,
+   "missed": false,
+   "estimate_m": 906.19273199094,
+   "error_m": -293.80726800905995,
+   "error_pct": -24.483939000754997,
+   "spurious": 25,
+   "spurious_median_m": 7143.265010320109
+  },
+  "control|SI1|2.5km": {
+   "pipeline": "control",
+   "si": 1,
+   "window_km": 2.5,
+   "frozen_window": true,
+   "accepted": 25,
+   "in_zone": 11,
+   "missed": false,
+   "estimate_m": 815.3263749503911,
+   "error_m": -384.67362504960886,
+   "error_pct": -32.05613542080074,
+   "spurious": 14,
+   "spurious_median_m": 7217.602684864316
+  },
+  "control|SI1|3.5km": {
+   "pipeline": "control",
+   "si": 1,
+   "window_km": 3.5,
+   "frozen_window": false,
+   "accepted": 18,
+   "in_zone": 9,
+   "missed": false,
+   "estimate_m": 728.1170987995503,
+   "error_m": -471.88290120044974,
+   "error_pct": -39.32357510003747,
+   "spurious": 9,
+   "spurious_median_m": 5956.573909323785
+  },
+  "control|SI1|4.5km": {
+   "pipeline": "control",
+   "si": 1,
+   "window_km": 4.5,
+   "frozen_window": false,
+   "accepted": 10,
+   "in_zone": 6,
+   "missed": false,
+   "estimate_m": 633.4481659633261,
+   "error_m": -566.5518340366739,
+   "error_pct": -47.212652836389495,
+   "spurious": 4,
+   "spurious_median_m": 4351.047998706061
+  },
+  "control|SI2|1.75km": {
+   "pipeline": "control",
+   "si": 2,
+   "window_km": 1.75,
+   "frozen_window": false,
+   "accepted": 4,
+   "in_zone": 4,
+   "missed": false,
+   "estimate_m": 1386.3331188902748,
+   "error_m": 186.33311889027482,
+   "error_pct": 15.527759907522901,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|SI2|2.5km": {
+   "pipeline": "control",
+   "si": 2,
+   "window_km": 2.5,
+   "frozen_window": true,
+   "accepted": 8,
+   "in_zone": 8,
+   "missed": false,
+   "estimate_m": 1365.1848497817386,
+   "error_m": 165.18484978173865,
+   "error_pct": 13.765404148478222,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|SI2|3.5km": {
+   "pipeline": "control",
+   "si": 2,
+   "window_km": 3.5,
+   "frozen_window": false,
+   "accepted": 4,
+   "in_zone": 4,
+   "missed": false,
+   "estimate_m": 1312.2206788906074,
+   "error_m": 112.22067889060736,
+   "error_pct": 9.351723240883947,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|SI2|4.5km": {
+   "pipeline": "control",
+   "si": 2,
+   "window_km": 4.5,
+   "frozen_window": false,
+   "accepted": 4,
+   "in_zone": 4,
+   "missed": false,
+   "estimate_m": 1290.5177564861192,
+   "error_m": 90.5177564861192,
+   "error_pct": 7.543146373843267,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|SI3|1.75km": {
+   "pipeline": "control",
+   "si": 3,
+   "window_km": 1.75,
+   "frozen_window": false,
+   "accepted": 4,
+   "in_zone": 4,
+   "missed": false,
+   "estimate_m": 1914.91110387988,
+   "error_m": 714.9111038798801,
+   "error_pct": 59.57592532332334,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|SI3|2.5km": {
+   "pipeline": "control",
+   "si": 3,
+   "window_km": 2.5,
+   "frozen_window": true,
+   "accepted": 2,
+   "in_zone": 2,
+   "missed": false,
+   "estimate_m": 1927.866347203818,
+   "error_m": 727.8663472038179,
+   "error_pct": 60.65552893365149,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|SI3|3.5km": {
+   "pipeline": "control",
+   "si": 3,
+   "window_km": 3.5,
+   "frozen_window": false,
+   "accepted": 4,
+   "in_zone": 4,
+   "missed": false,
+   "estimate_m": 1992.9097625989314,
+   "error_m": 792.9097625989314,
+   "error_pct": 66.07581354991095,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|SI3|4.5km": {
+   "pipeline": "control",
+   "si": 3,
+   "window_km": 4.5,
+   "frozen_window": false,
+   "accepted": 4,
+   "in_zone": 4,
+   "missed": false,
+   "estimate_m": 2016.8344665908512,
+   "error_m": 816.8344665908512,
+   "error_pct": 68.06953888257094,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|SI1|1.75km": {
+   "pipeline": "realistic",
+   "si": 1,
+   "window_km": 1.75,
+   "frozen_window": false,
+   "accepted": 31,
+   "in_zone": 16,
+   "missed": false,
+   "estimate_m": 912.5555060901079,
+   "error_m": -287.4444939098921,
+   "error_pct": -23.953707825824342,
+   "spurious": 15,
+   "spurious_median_m": 3780.2231972729487
+  },
+  "realistic|SI1|2.5km": {
+   "pipeline": "realistic",
+   "si": 1,
+   "window_km": 2.5,
+   "frozen_window": true,
+   "accepted": 19,
+   "in_zone": 11,
+   "missed": false,
+   "estimate_m": 813.9871804630076,
+   "error_m": -386.0128195369924,
+   "error_pct": -32.16773496141603,
+   "spurious": 8,
+   "spurious_median_m": 3003.2003984497587
+  },
+  "realistic|SI1|3.5km": {
+   "pipeline": "realistic",
+   "si": 1,
+   "window_km": 3.5,
+   "frozen_window": false,
+   "accepted": 14,
+   "in_zone": 9,
+   "missed": false,
+   "estimate_m": 734.0597594550967,
+   "error_m": -465.9402405449033,
+   "error_pct": -38.82835337874194,
+   "spurious": 5,
+   "spurious_median_m": 5134.18056370763
+  },
+  "realistic|SI1|4.5km": {
+   "pipeline": "realistic",
+   "si": 1,
+   "window_km": 4.5,
+   "frozen_window": false,
+   "accepted": 10,
+   "in_zone": 6,
+   "missed": false,
+   "estimate_m": 638.2203545092691,
+   "error_m": -561.7796454907309,
+   "error_pct": -46.81497045756091,
+   "spurious": 4,
+   "spurious_median_m": 4029.8789783950065
+  },
+  "realistic|SI2|1.75km": {
+   "pipeline": "realistic",
+   "si": 2,
+   "window_km": 1.75,
+   "frozen_window": false,
+   "accepted": 4,
+   "in_zone": 4,
+   "missed": false,
+   "estimate_m": 1390.8100998682457,
+   "error_m": 190.81009986824574,
+   "error_pct": 15.900841655687145,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|SI2|2.5km": {
+   "pipeline": "realistic",
+   "si": 2,
+   "window_km": 2.5,
+   "frozen_window": true,
+   "accepted": 8,
+   "in_zone": 8,
+   "missed": false,
+   "estimate_m": 1369.5434688424925,
+   "error_m": 169.54346884249253,
+   "error_pct": 14.128622403541042,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|SI2|3.5km": {
+   "pipeline": "realistic",
+   "si": 2,
+   "window_km": 3.5,
+   "frozen_window": false,
+   "accepted": 4,
+   "in_zone": 4,
+   "missed": false,
+   "estimate_m": 1317.814696467759,
+   "error_m": 117.81469646775895,
+   "error_pct": 9.817891372313246,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|SI2|4.5km": {
+   "pipeline": "realistic",
+   "si": 2,
+   "window_km": 4.5,
+   "frozen_window": false,
+   "accepted": 4,
+   "in_zone": 4,
+   "missed": false,
+   "estimate_m": 1296.3002272115177,
+   "error_m": 96.30022721151772,
+   "error_pct": 8.025018934293144,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|SI3|1.75km": {
+   "pipeline": "realistic",
+   "si": 3,
+   "window_km": 1.75,
+   "frozen_window": false,
+   "accepted": 4,
+   "in_zone": 4,
+   "missed": false,
+   "estimate_m": 1921.8176942968332,
+   "error_m": 721.8176942968332,
+   "error_pct": 60.1514745247361,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|SI3|2.5km": {
+   "pipeline": "realistic",
+   "si": 3,
+   "window_km": 2.5,
+   "frozen_window": true,
+   "accepted": 2,
+   "in_zone": 2,
+   "missed": false,
+   "estimate_m": 1935.4690950944903,
+   "error_m": 735.4690950944903,
+   "error_pct": 61.2890912578742,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|SI3|3.5km": {
+   "pipeline": "realistic",
+   "si": 3,
+   "window_km": 3.5,
+   "frozen_window": false,
+   "accepted": 4,
+   "in_zone": 4,
+   "missed": false,
+   "estimate_m": 1999.6041044592505,
+   "error_m": 799.6041044592505,
+   "error_pct": 66.63367537160421,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|SI3|4.5km": {
+   "pipeline": "realistic",
+   "si": 3,
+   "window_km": 4.5,
+   "frozen_window": false,
+   "accepted": 4,
+   "in_zone": 4,
+   "missed": false,
+   "estimate_m": 2023.5413051526998,
+   "error_m": 823.5413051526998,
+   "error_pct": 68.62844209605832,
+   "spurious": 0,
+   "spurious_median_m": null
+  }
+ },
+ "spi": {
+  "control TMI": {
+   "contact": {
+    "accepted": 1,
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 428.86065562406503,
+    "error_m": -771.139344375935,
+    "error_pct": -64.26161203132791,
+    "spurious": 0,
+    "spurious_median_m": null,
+    "estimate_below_sensor_m": 508.86065562406503,
+    "crest_easting_northing_m": [
+     0.0,
+     512.9030396000394
+    ],
+    "crest_rel_se": 0.04852804967342789,
+    "crest_k_per_km": 1.8431490873061065
+   },
+   "thin sheet": {
+    "accepted": 1,
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 1000.9935537022786,
+    "error_m": -199.00644629772137,
+    "error_pct": -16.583870524810116,
+    "spurious": 0,
+    "spurious_median_m": null,
+    "estimate_below_sensor_m": 1080.9935537022786,
+    "crest_easting_northing_m": [
+     0.0,
+     542.7315829435134
+    ],
+    "crest_rel_se": 0.0016621105044067025,
+    "crest_k_per_km": 1.8431490873061065
+   },
+   "horizontal cylinder": {
+    "accepted": 1,
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 1561.6598798853836,
+    "error_m": 361.6598798853836,
+    "error_pct": 30.138323323781965,
+    "spurious": 0,
+    "spurious_median_m": null,
+    "estimate_below_sensor_m": 1641.6598798853836,
+    "crest_easting_northing_m": [
+     0.0,
+     593.6335838497388
+    ],
+    "crest_rel_se": 0.006713537403433604,
+    "crest_k_per_km": 1.8431490873061065
+   }
+  },
+  "control ideal RTP": {
+   "contact": {
+    "accepted": 1,
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 903.9251015605721,
+    "error_m": -296.0748984394279,
+    "error_pct": -24.672908203285658,
+    "spurious": 0,
+    "spurious_median_m": null,
+    "estimate_below_sensor_m": 983.9251015605721,
+    "crest_easting_northing_m": [
+     250.0,
+     -7.766382342935726e-09
+    ],
+    "crest_rel_se": 0.013848505304992494,
+    "crest_k_per_km": 0.9919462640036267
+   },
+   "thin sheet": {
+    "accepted": 1,
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 1931.0310778590508,
+    "error_m": 731.0310778590508,
+    "error_pct": 60.91925648825424,
+    "spurious": 0,
+    "spurious_median_m": null,
+    "estimate_below_sensor_m": 2011.0310778590508,
+    "crest_easting_northing_m": [
+     250.0,
+     -3.046248859370051e-08
+    ],
+    "crest_rel_se": 0.001769080987425825,
+    "crest_k_per_km": 0.9919462640036267
+   },
+   "horizontal cylinder": {
+    "accepted": 1,
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 2949.2496640501877,
+    "error_m": 1749.2496640501877,
+    "error_pct": 145.77080533751564,
+    "spurious": 0,
+    "spurious_median_m": null,
+    "estimate_below_sensor_m": 3029.2496640501877,
+    "crest_easting_northing_m": [
+     250.0,
+     -6.834532825172147e-08
+    ],
+    "crest_rel_se": 0.0004803838159438916,
+    "crest_k_per_km": 0.9919462640036267
+   }
+  },
+  "realistic TMI": {
+   "contact": {
+    "accepted": 4,
+    "in_zone": 2,
+    "missed": false,
+    "estimate_m": 418.2936420571202,
+    "error_m": -781.7063579428798,
+    "error_pct": -65.14219649523999,
+    "spurious": 2,
+    "spurious_median_m": 917.6886066078675,
+    "estimate_below_sensor_m": 498.2936420571202,
+    "crest_easting_northing_m": [
+     -133.74437441927552,
+     616.2556255807245
+    ],
+    "crest_rel_se": 0.08972019554684495,
+    "crest_k_per_km": 1.9002342381652388
+   },
+   "thin sheet": {
+    "accepted": 2,
+    "in_zone": 2,
+    "missed": false,
+    "estimate_m": 1011.2370259409495,
+    "error_m": -188.76297405905052,
+    "error_pct": -15.730247838254211,
+    "spurious": 0,
+    "spurious_median_m": null,
+    "estimate_below_sensor_m": 1091.2370259409495,
+    "crest_easting_northing_m": [
+     -147.4345800167544,
+     602.5654199832456
+    ],
+    "crest_rel_se": 0.013537429053742627,
+    "crest_k_per_km": 1.9002342381652388
+   },
+   "horizontal cylinder": {
+    "accepted": 1,
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 1601.118347193001,
+    "error_m": 401.118347193001,
+    "error_pct": 33.42652893275009,
+    "spurious": 0,
+    "spurious_median_m": null,
+    "estimate_below_sensor_m": 1681.118347193001,
+    "crest_easting_northing_m": [
+     -172.71489146519113,
+     577.2851085348088
+    ],
+    "crest_rel_se": 0.024182543985406483,
+    "crest_k_per_km": 1.9002342381652388
+   }
+  },
+  "realistic FFT RTP": {
+   "contact": {
+    "accepted": 14,
+    "in_zone": 7,
+    "missed": false,
+    "estimate_m": 901.4408166302886,
+    "error_m": -298.5591833697114,
+    "error_pct": -24.87993194747595,
+    "spurious": 7,
+    "spurious_median_m": 1485.9364847130355,
+    "estimate_below_sensor_m": 981.4408166302886,
+    "crest_easting_northing_m": [
+     -276.43325703866105,
+     -625.0
+    ],
+    "crest_rel_se": 0.13055367267727244,
+    "crest_k_per_km": 1.19993007814164
+   },
+   "thin sheet": {
+    "accepted": 8,
+    "in_zone": 4,
+    "missed": false,
+    "estimate_m": 1921.154976558038,
+    "error_m": 721.154976558038,
+    "error_pct": 60.09624804650317,
+    "spurious": 4,
+    "spurious_median_m": 3034.338533507902,
+    "estimate_below_sensor_m": 2001.154976558038,
+    "crest_easting_northing_m": [
+     -212.12284398500583,
+     -1250.0
+    ],
+    "crest_rel_se": 0.0945706581962,
+    "crest_k_per_km": 1.1865710410694372
+   },
+   "horizontal cylinder": {
+    "accepted": 3,
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 2982.2231056147784,
+    "error_m": 1782.2231056147784,
+    "error_pct": 148.51859213456487,
+    "spurious": 2,
+    "spurious_median_m": 5743.52315600337,
+    "estimate_below_sensor_m": 3062.2231056147784,
+    "crest_easting_northing_m": [
+     774.6214609029112,
+     250.0
+    ],
+    "crest_rel_se": 0.057440463622882174,
+    "crest_k_per_km": 1.1020369010850066
+   }
+  }
+ },
+ "euler_vs_spi": [
+  {
+   "euler_si": 1,
+   "spi_model": "thin sheet",
+   "euler_m": 813.9871804630076,
+   "spi_m": 1011.2370259409495,
+   "difference_m": 197.2498454779419,
+   "difference_pct_of_true_top": 16.437487123161823,
+   "euler_error_m": -386.0128195369924,
+   "spi_error_m": -188.76297405905052
+  },
+  {
+   "euler_si": 2,
+   "spi_model": "horizontal cylinder",
+   "euler_m": 1369.5434688424925,
+   "spi_m": 1601.118347193001,
+   "difference_m": 231.57487835050847,
+   "difference_pct_of_true_top": 19.29790652920904,
+   "euler_error_m": 169.54346884249253,
+   "spi_error_m": 401.118347193001
+  }
+ ]
+}

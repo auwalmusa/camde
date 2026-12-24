@@ -1,0 +1,78 @@
+M2. True tops: A 1,200 m, B 2,400 m. Every depth is below ground, in metres.
+
+Realistic pipeline, both bodies present: depth (interference)
+body  method                               d/z = 2           d/z = 3           d/z = 4           d/z = 6          d/z = 10
+A     Euler SI 1                      1,127 (+308)      1,008 (+141)         904 (+53)         797 (-55)          852 (-1)
+A     Euler SI 2                      1,824 (+454)      1,639 (+260)      1,533 (+162)       1,447 (+77)        1,364 (-3)
+A     Euler SI 3                      2,494 (+551)      2,330 (+386)      2,261 (+315)      2,106 (+159)       1,963 (+17)
+A     SPI contact                       556 (+123)         509 (+83)         461 (+45)         430 (+15)         424 (-12)
+A     SPI thin sheet                  1,294 (+254)      1,166 (+154)       1,091 (+92)       1,033 (+32)        1,013 (-5)
+A     SPI horizontal cylinder         2,019 (+375)            missed      1,697 (+124)       1,628 (+46)        1,587 (+4)
+B     Euler SI 1                      1,978 (+171)      1,996 (+160)      2,050 (+166)       1,954 (+18)        1,873 (-3)
+B     Euler SI 2                      3,010 (+180)      3,060 (+222)      2,973 (+146)      2,932 (+108)        2,818 (+2)
+B     Euler SI 3                      4,016 (+195)      4,182 (+360)      3,990 (+169)      4,234 (+414)       3,820 (+11)
+B     SPI contact                      1,040 (+86)       1,016 (+52)         994 (+56)         946 (+10)          943 (+1)
+B     SPI thin sheet                  2,201 (+169)      2,173 (+129)       2,109 (+75)       2,049 (+20)        2,043 (+3)
+B     SPI horizontal cylinder         3,354 (+252)             3,313      3,215 (+100)       3,136 (+29)        3,128 (+4)
+Solutions in neither zone: count (median depth)
+      Euler SI 1                         6 (8,116)         5 (8,446)         3 (4,296)        11 (3,598)        20 (5,490)
+      Euler SI 2                                 0                 0                 0         5 (4,849)         8 (6,565)
+      Euler SI 3                                 0                 0                 0         1 (1,742)         6 (8,843)
+      SPI contact                        1 (2,064)         3 (2,087)         2 (2,326)         3 (1,620)         4 (1,886)
+      SPI thin sheet                             0         1 (9,041)                 0                 0         1 (4,156)
+      SPI horizontal cylinder                    0                 0                 0                 0                 0
+
+Control pipeline, both bodies present: depth (interference)
+body  method                               d/z = 2           d/z = 3           d/z = 4           d/z = 6          d/z = 10
+A     Euler SI 1                      1,120 (+305)      1,002 (+139)         903 (+57)         792 (-55)          848 (-1)
+A     Euler SI 2                      1,817 (+452)      1,629 (+258)      1,526 (+162)       1,441 (+77)        1,359 (-3)
+A     Euler SI 3                      2,640 (+703)      2,319 (+385)      2,254 (+316)      2,106 (+167)       1,957 (+17)
+A     SPI contact                       545 (+116)         502 (+73)         471 (+42)         443 (+14)          431 (+2)
+A     SPI thin sheet                  1,231 (+229)      1,146 (+144)       1,085 (+84)       1,030 (+28)        1,006 (+5)
+A     SPI horizontal cylinder         1,905 (+343)      1,780 (+217)      1,688 (+126)       1,605 (+43)        1,569 (+8)
+B     Euler SI 1                      1,977 (+169)      1,994 (+159)      2,052 (+215)       1,955 (+18)       1,803 (-73)
+B     Euler SI 2                      3,010 (+180)      3,059 (+221)      2,973 (+146)      2,936 (+112)        2,818 (+4)
+B     Euler SI 3                      4,016 (+194)      4,181 (+358)      3,990 (+168)      4,237 (+415)        3,821 (+8)
+B     SPI contact                           missed       1,023 (+67)         993 (+36)         967 (+11)          958 (+1)
+B     SPI thin sheet                        missed      2,165 (+131)       2,105 (+71)       2,054 (+20)        2,036 (+3)
+B     SPI horizontal cylinder               missed      3,299 (+197)      3,209 (+106)       3,131 (+29)        3,106 (+4)
+Solutions in neither zone: count (median depth)
+      Euler SI 1                       15 (11,756)       12 (10,833)         6 (6,331)        13 (3,602)        18 (4,848)
+      Euler SI 2                                 0                 0                 0         5 (4,848)         8 (6,583)
+      Euler SI 3                                 0                 0                 0         1 (1,732)         6 (8,865)
+      SPI contact                                0                 0                 0         2 (1,390)         2 (1,377)
+      SPI thin sheet                             0                 0                 0                 0         1 (3,226)
+      SPI horizontal cylinder                    0                 0                 0                 0                 0
+
+Interference: median size, and how often it moves a body toward the other one
+  both pipelines  d/z up to 4    166 m   A 35 of 35, B 0 of 32
+  both pipelines  d/z = 10         4 m   A 6 of 12, B 2 of 12
+  both pipelines  all d/z        100 m   A 51 of 59, B 2 of 56
+  realistic       d/z up to 4    164 m   A 17 of 17, B 0 of 17
+  realistic       d/z = 10         4 m   A 2 of 6, B 1 of 6
+  realistic       all d/z         96 m   A 24 of 29, B 1 of 29
+
+Missed: control B SPI contact d/z=2 (together); control B SPI thin sheet d/z=2 (together); control B SPI horizontal cylinder d/z=2 (together); realistic A SPI horizontal cylinder d/z=3 (together); realistic B SPI horizontal cylinder d/z=3 (alone)
+
+Same source model, realistic pipeline, both bodies present
+body  source model                 d/z    Euler      SPI  SPI minus Euler  Euler error  SPI error
+A     SI 1, thin sheet               2    1,127    1,294             +166          -73        +94
+A     SI 1, thin sheet               3    1,008    1,166             +157         -192        -34
+A     SI 1, thin sheet               4      904    1,091             +186         -296       -109
+A     SI 1, thin sheet               6      797    1,033             +236         -403       -167
+A     SI 1, thin sheet              10      852    1,013             +160         -348       -187
+A     SI 2, horizontal cylinder      2    1,824    2,019             +195         +624       +819
+A     SI 2, horizontal cylinder      3    1,639   missed           missed         +439     missed
+A     SI 2, horizontal cylinder      4    1,533    1,697             +164         +333       +497
+A     SI 2, horizontal cylinder      6    1,447    1,628             +180         +247       +428
+A     SI 2, horizontal cylinder     10    1,364    1,587             +223         +164       +387
+B     SI 1, thin sheet               2    1,978    2,201             +223         -422       -199
+B     SI 1, thin sheet               3    1,996    2,173             +177         -404       -227
+B     SI 1, thin sheet               4    2,050    2,109              +59         -350       -291
+B     SI 1, thin sheet               6    1,954    2,049              +95         -446       -351
+B     SI 1, thin sheet              10    1,873    2,043             +171         -527       -357
+B     SI 2, horizontal cylinder      2    3,010    3,354             +344         +610       +954
+B     SI 2, horizontal cylinder      3    3,060    3,313             +253         +660       +913
+B     SI 2, horizontal cylinder      4    2,973    3,215             +242         +573       +815
+B     SI 2, horizontal cylinder      6    2,932    3,136             +203         +532       +736
+B     SI 2, horizontal cylinder     10    2,818    3,128             +310         +418       +728

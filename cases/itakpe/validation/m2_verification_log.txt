@@ -1,0 +1,7 @@
+Part 1: dipole sum vs Harmonica, d/z = 2, profile peak |50.77| nT
+   4 x  4 x  15 cells per prism: max error 0.00632 nT
+   8 x  8 x  30 cells per prism: max error 0.00190 nT  order 1.74
+  16 x 16 x  60 cells per prism: max error 0.00049 nT  order 1.94
+  32 x 32 x 120 cells per prism: max error 0.00012 nT  order 1.99
+
+Part 2: stored A + stored B vs one two-prism call, all 5 configurations: max difference 2.13e-14 nT

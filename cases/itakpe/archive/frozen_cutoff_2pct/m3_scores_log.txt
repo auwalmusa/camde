@@ -1,0 +1,52 @@
+N-S done
+NE-SW done
+E-W done
+NW-SE done
+
+REALISTIC. Estimate (in-zone count). Truth 1,000 m; SPI contact theory 750 m
+method                                     N-S               NE-SW                 E-W               NW-SE
+Euler SI 0                          907 m (50)          900 m (79)          956 m (51)          826 m (39)
+Euler SI 1                        1,624 m (34)        1,672 m (52)        1,632 m (34)        1,660 m (30)
+Euler SI 2                         2,771 m (6)        2,710 m (25)         2,815 m (7)        2,823 m (17)
+Euler SI 3                         3,847 m (4)        3,750 m (18)         3,921 m (5)        3,952 m (13)
+SPI contact                         738 m (31)          729 m (47)          742 m (30)          817 m (30)
+SPI thin sheet                    1,610 m (23)        1,594 m (47)        1,617 m (30)        1,618 m (17)
+SPI horizontal cylinder           2,471 m (20)        2,447 m (45)        2,482 m (28)        2,494 m (16)
+
+CONTROL. Estimate (in-zone count). Truth 1,000 m; SPI contact theory 750 m
+method                                     N-S               NE-SW                 E-W               NW-SE
+Euler SI 0                          MISSED (0)          MISSED (0)          MISSED (0)          MISSED (0)
+Euler SI 1                          MISSED (0)          MISSED (0)          MISSED (0)          MISSED (0)
+Euler SI 2                          MISSED (0)          MISSED (0)          MISSED (0)          MISSED (0)
+Euler SI 3                          MISSED (0)          MISSED (0)          MISSED (0)          MISSED (0)
+SPI contact                         732 m (31)          718 m (33)          732 m (31)          718 m (39)
+SPI thin sheet                    1,595 m (31)        1,609 m (33)        1,595 m (31)        1,609 m (39)
+SPI horizontal cylinder           2,448 m (31)        2,484 m (33)        2,448 m (31)        2,484 m (39)
+
+Across-strike position of in-zone solutions, realistic (median m; + = upthrown side):
+Euler SI 0                                -146                -112                 +74                -238
+Euler SI 1                                 -36                 +51                 +32                +101
+Euler SI 2                                +329                +214                -188                -209
+Euler SI 3                                +565                +375                -320                -358
+SPI contact                                -13                 +73                 +20                +112
+SPI thin sheet                             -62                 +39                 +79                +165
+SPI horizontal cylinder                   -152                 -18                +175                +255
+
+Spurious solutions outside the zone, realistic (count):
+Euler SI 0                                   0                   0                   0                   0
+Euler SI 1                                   0                   0                   0                   0
+Euler SI 2                                   0                   0                   0                   0
+Euler SI 3                                   0                   0                   0                   0
+SPI contact                                  0                   0                   0                   1
+SPI thin sheet                               0                   0                   0                   0
+SPI horizontal cylinder                      0                   0                   0                   0
+
+Agreement vs accuracy, realistic (matched source assumptions):
+  Euler SI 0 vs SPI contact     N-S   :    907 vs    738 m, differ  -169, errors   -93 /  -262
+  Euler SI 0 vs SPI contact     NE-SW :    900 vs    729 m, differ  -171, errors  -100 /  -271
+  Euler SI 0 vs SPI contact     E-W   :    956 vs    742 m, differ  -214, errors   -44 /  -258
+  Euler SI 0 vs SPI contact     NW-SE :    826 vs    817 m, differ   -10, errors  -174 /  -183
+  Euler SI 1 vs SPI thin sheet  N-S   :   1624 vs   1610 m, differ   -14, errors  +624 /  +610
+  Euler SI 1 vs SPI thin sheet  NE-SW :   1672 vs   1594 m, differ   -78, errors  +672 /  +594
+  Euler SI 1 vs SPI thin sheet  E-W   :   1632 vs   1617 m, differ   -14, errors  +632 /  +617
+  Euler SI 1 vs SPI thin sheet  NW-SE :   1660 vs   1618 m, differ   -41, errors  +660 /  +618

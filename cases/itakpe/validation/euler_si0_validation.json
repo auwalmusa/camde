@@ -1,0 +1,26 @@
+{
+ "solver_vs_harmonica": {
+  "max_location_diff_m": 2.5096596800722182e-08,
+  "max_sd_diff_m": 3.3619045325394836e-07
+ },
+ "exact_contacts": [
+  {
+   "case": "E-W strike, I = -10.44",
+   "windows_over_contact": 7,
+   "median_depth_m": 999.6836723998589,
+   "max_abs_depth_error_pct": 0.031633136454115626,
+   "max_across_strike_error_m": 0.0866303121092713,
+   "median_along_strike_offset_m": 46594.8937115755,
+   "accepted_by_standard_window_test": 0
+  },
+  {
+   "case": "N-S strike, pole",
+   "windows_over_contact": 7,
+   "median_depth_m": 999.8551871415921,
+   "max_abs_depth_error_pct": 0.01448128764543526,
+   "max_across_strike_error_m": 0.01391417276889968,
+   "median_along_strike_offset_m": 2305.4022021381734,
+   "accepted_by_standard_window_test": 5
+  }
+ ]
+}

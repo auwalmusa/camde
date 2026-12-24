@@ -1,0 +1,109 @@
+{
+ "truth_top_m": 1200.0,
+ "truth_centroid_m": 3100.0,
+ "rules": {
+  "region": "|e|,|n| <= 7.5 km and analytic signal >= 2% of max",
+  "peaks": "Blakely & Simpson level 4",
+  "primary": "strongest peak",
+  "secondary": "median of all peaks"
+ },
+ "fft_rtp_max_error_nT": 8.93,
+ "results": {
+  "control TMI": {
+   "n_peaks": 2,
+   "strongest_peak_km": [
+    0.0,
+    0.5
+   ],
+   "contact": {
+    "primary_m": 462.5,
+    "secondary_median_m": 537.2
+   },
+   "thin sheet": {
+    "primary_m": 1005.1,
+    "secondary_median_m": 1154.5
+   },
+   "horizontal cylinder": {
+    "primary_m": 1547.6,
+    "secondary_median_m": 1771.7
+   }
+  },
+  "control ideal RTP": {
+   "n_peaks": 4,
+   "strongest_peak_km": [
+    0.25,
+    0.0
+   ],
+   "contact": {
+    "primary_m": 928.1,
+    "secondary_median_m": 928.1
+   },
+   "thin sheet": {
+    "primary_m": 1936.2,
+    "secondary_median_m": 1936.2
+   },
+   "horizontal cylinder": {
+    "primary_m": 2944.4,
+    "secondary_median_m": 2944.4
+   }
+  },
+  "realistic TMI": {
+   "n_peaks": 502,
+   "strongest_peak_km": [
+    0.0,
+    0.5
+   ],
+   "contact": {
+    "primary_m": 428.1,
+    "secondary_median_m": 2032.2
+   },
+   "thin sheet": {
+    "primary_m": 936.1,
+    "secondary_median_m": 4144.5
+   },
+   "horizontal cylinder": {
+    "primary_m": 1444.2,
+    "secondary_median_m": 6256.7
+   }
+  },
+  "realistic FFT RTP": {
+   "n_peaks": 216,
+   "strongest_peak_km": [
+    -0.75,
+    -2.625
+   ],
+   "contact": {
+    "primary_m": 221.2,
+    "secondary_median_m": 531.7
+   },
+   "thin sheet": {
+    "primary_m": 522.5,
+    "secondary_median_m": 1143.4
+   },
+   "horizontal cylinder": {
+    "primary_m": 823.7,
+    "secondary_median_m": 1755.1
+   }
+  }
+ },
+ "euler_vs_spi": [
+  {
+   "euler_si": 1,
+   "spi_model": "thin sheet",
+   "euler_m": 852.1,
+   "spi_m": 936.1,
+   "difference_m": 84.0,
+   "euler_error_m": -347.9,
+   "spi_error_m": -263.9
+  },
+  {
+   "euler_si": 2,
+   "spi_model": "horizontal cylinder",
+   "euler_m": 1362.9,
+   "spi_m": 1444.2,
+   "difference_m": 81.3,
+   "euler_error_m": 162.9,
+   "spi_error_m": 244.2
+  }
+ ]
+}

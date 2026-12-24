@@ -1,0 +1,134 @@
+{
+ "cases": [
+  {
+   "body": "contact",
+   "strike": "N-S",
+   "inclination_deg": -10.44,
+   "expected_depth_m": 999.8,
+   "recovered_depth_m": 997.26,
+   "error_pct": -0.254,
+   "peak_offset_m": 0.0
+  },
+  {
+   "body": "contact",
+   "strike": "N-S",
+   "inclination_deg": 90.0,
+   "expected_depth_m": 999.8,
+   "recovered_depth_m": 999.94,
+   "error_pct": 0.014,
+   "peak_offset_m": 0.0
+  },
+  {
+   "body": "contact",
+   "strike": "E-W",
+   "inclination_deg": -10.44,
+   "expected_depth_m": 999.8,
+   "recovered_depth_m": 999.86,
+   "error_pct": 0.006,
+   "peak_offset_m": 0.0
+  },
+  {
+   "body": "contact",
+   "strike": "E-W",
+   "inclination_deg": 90.0,
+   "expected_depth_m": 999.8,
+   "recovered_depth_m": 999.94,
+   "error_pct": 0.014,
+   "peak_offset_m": 0.0
+  },
+  {
+   "body": "thin sheet",
+   "strike": "N-S",
+   "inclination_deg": -10.44,
+   "expected_depth_m": 1000.0,
+   "recovered_depth_m": 1000.15,
+   "error_pct": 0.015,
+   "peak_offset_m": 0.0
+  },
+  {
+   "body": "thin sheet",
+   "strike": "N-S",
+   "inclination_deg": 90.0,
+   "expected_depth_m": 1000.0,
+   "recovered_depth_m": 1000.15,
+   "error_pct": 0.015,
+   "peak_offset_m": 0.0
+  },
+  {
+   "body": "thin sheet",
+   "strike": "E-W",
+   "inclination_deg": -10.44,
+   "expected_depth_m": 1000.0,
+   "recovered_depth_m": 1000.15,
+   "error_pct": 0.015,
+   "peak_offset_m": 0.0
+  },
+  {
+   "body": "thin sheet",
+   "strike": "E-W",
+   "inclination_deg": 90.0,
+   "expected_depth_m": 1000.0,
+   "recovered_depth_m": 1000.15,
+   "error_pct": 0.015,
+   "peak_offset_m": 0.0
+  },
+  {
+   "body": "horizontal cylinder",
+   "strike": "N-S",
+   "inclination_deg": -10.44,
+   "expected_depth_m": 1000.0,
+   "recovered_depth_m": 1000.09,
+   "error_pct": 0.009,
+   "peak_offset_m": 0.0
+  },
+  {
+   "body": "horizontal cylinder",
+   "strike": "N-S",
+   "inclination_deg": 90.0,
+   "expected_depth_m": 1000.0,
+   "recovered_depth_m": 1000.09,
+   "error_pct": 0.009,
+   "peak_offset_m": 0.0
+  },
+  {
+   "body": "horizontal cylinder",
+   "strike": "E-W",
+   "inclination_deg": -10.44,
+   "expected_depth_m": 1000.0,
+   "recovered_depth_m": 1000.09,
+   "error_pct": 0.009,
+   "peak_offset_m": 0.0
+  },
+  {
+   "body": "horizontal cylinder",
+   "strike": "E-W",
+   "inclination_deg": 90.0,
+   "expected_depth_m": 1000.0,
+   "recovered_depth_m": 1000.09,
+   "error_pct": 0.009,
+   "peak_offset_m": 0.0
+  }
+ ],
+ "convergence_ns_contact_itakpe": [
+  {
+   "body_size_km": 50,
+   "error_pct": -19.106
+  },
+  {
+   "body_size_km": 200,
+   "error_pct": -6.059
+  },
+  {
+   "body_size_km": 500,
+   "error_pct": -2.509
+  },
+  {
+   "body_size_km": 2000,
+   "error_pct": -0.636
+  },
+  {
+   "body_size_km": 5000,
+   "error_pct": -0.254
+  }
+ ]
+}

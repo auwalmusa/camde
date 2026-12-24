@@ -1,0 +1,163 @@
+rescore_6k.py (task 6k); python 3.13.18, numpy 2.5.3, scipy 1.18.1, harmonica v0.7.0, verde v1.9.0, xrft 1.0.1
+
+M1 EULER. Depth below ground; true top 1,200 m. Old rule: median of all accepted solutions (output/m1_euler_results.json). Rule v2 (post hoc): median in the zone (within 1,200 m of the outline).
+pipeline   SI  window accepted  old recomputed  old stored in zone  v2 estimate  v2 error spurious  spurious median
+control     1  1.75km       31        1483.5 m    1483.5 m      16      906.2 m    -24.5%       15           3749 m
+control     1  2.50km       21        1216.0 m    1216.0 m      11      815.3 m    -32.1%       10           3695 m
+control     1  3.50km       15         805.4 m     805.4 m       9      728.1 m    -39.3%        6           5561 m
+control     1  4.50km       10        1045.4 m    1045.4 m       6      633.4 m    -47.2%        4           4351 m
+control     2  1.75km        4        1386.3 m    1386.3 m       4     1386.3 m    +15.5%        0                 
+control     2  2.50km        8        1365.2 m    1365.2 m       8     1365.2 m    +13.8%        0                 
+control     2  3.50km        4        1312.2 m    1312.2 m       4     1312.2 m     +9.4%        0                 
+control     2  4.50km        4        1290.5 m    1290.5 m       4     1290.5 m     +7.5%        0                 
+control     3  1.75km        4        1914.9 m    1914.9 m       4     1914.9 m    +59.6%        0                 
+control     3  2.50km        2        1927.9 m    1927.9 m       2     1927.9 m    +60.7%        0                 
+control     3  3.50km        4        1992.9 m    1992.9 m       4     1992.9 m    +66.1%        0                 
+control     3  4.50km        4        2016.8 m    2016.8 m       4     2016.8 m    +68.1%        0                 
+realistic   1  1.75km       29        1440.3 m    1440.3 m      16      912.6 m    -24.0%       13           3499 m
+realistic   1  2.50km       19        1206.3 m    1206.3 m      11      814.0 m    -32.2%        8           3003 m
+realistic   1  3.50km       14         785.9 m     785.9 m       9      734.1 m    -38.8%        5           5134 m
+realistic   1  4.50km       10        1053.6 m    1053.6 m       6      638.2 m    -46.8%        4           4030 m
+realistic   2  1.75km        4        1390.8 m    1390.8 m       4     1390.8 m    +15.9%        0                 
+realistic   2  2.50km        8        1369.5 m    1369.5 m       8     1369.5 m    +14.1%        0                 
+realistic   2  3.50km        4        1317.8 m    1317.8 m       4     1317.8 m     +9.8%        0                 
+realistic   2  4.50km        4        1296.3 m    1296.3 m       4     1296.3 m     +8.0%        0                 
+realistic   3  1.75km        4        1921.8 m    1921.8 m       4     1921.8 m    +60.2%        0                 
+realistic   3  2.50km        2        1935.5 m    1935.5 m       2     1935.5 m    +61.3%        0                 
+realistic   3  3.50km        4        1999.6 m    1999.6 m       4     1999.6 m    +66.6%        0                 
+realistic   3  4.50km        4        2023.5 m    2023.5 m       4     2023.5 m    +68.6%        0                 
+Control (old rule) against output/m1_euler_results.json: 24 of 24 medians reproduced; largest absolute difference 0.000e+00 m
+Window sweep, 1.75 to 4.5 km: range of the estimate across windows, old rule and rule v2
+  control    SI 1: old 805 to 1483 m (-33% to +24%, spread 678 m); v2 633 to 906 m (-47% to -24%, spread 273 m)
+  control    SI 2: old 1291 to 1386 m (+8% to +16%, spread 96 m); v2 1291 to 1386 m (+8% to +16%, spread 96 m)
+  control    SI 3: old 1915 to 2017 m (+60% to +68%, spread 102 m); v2 1915 to 2017 m (+60% to +68%, spread 102 m)
+  realistic  SI 1: old 786 to 1440 m (-35% to +20%, spread 654 m); v2 638 to 913 m (-47% to -24%, spread 274 m)
+  realistic  SI 2: old 1296 to 1391 m (+8% to +16%, spread 95 m); v2 1296 to 1391 m (+8% to +16%, spread 95 m)
+  realistic  SI 3: old 1922 to 2024 m (+60% to +69%, spread 102 m); v2 1922 to 2024 m (+60% to +69%, spread 102 m)
+  SI 1: largest |control - realistic| across windows, rule v2: 6.4 m
+  SI 2: largest |control - realistic| across windows, rule v2: 5.8 m
+  SI 3: largest |control - realistic| across windows, rule v2: 7.6 m
+
+M1 SPI. Depth below ground; true top 1,200 m. Old rule: strongest level-4 peak in the region (output/m1_spi_results.json). New: frozen SPI rule, strongest accepted crest in the rule v2 zone.
+input              model                  old recomputed  old stored accepted in zone  new estimate  new error  SE(d)/d spurious
+control TMI        contact                       462.5 m     462.5 m        1       1       428.9 m     -64.3%    0.049        0
+control TMI        thin sheet                   1005.1 m    1005.1 m        1       1      1001.0 m     -16.6%    0.002        0
+control TMI        horizontal cylinder          1547.6 m    1547.6 m        1       1      1561.7 m     +30.1%    0.007        0
+control ideal RTP  contact                       928.1 m     928.1 m        1       1       903.9 m     -24.7%    0.014        0
+control ideal RTP  thin sheet                   1936.2 m    1936.2 m        1       1      1931.0 m     +60.9%    0.002        0
+control ideal RTP  horizontal cylinder          2944.4 m    2944.4 m        1       1      2949.2 m    +145.8%    0.000        0
+realistic TMI      contact                       446.3 m     446.3 m        4       2       418.3 m     -65.1%    0.090        2
+realistic TMI      thin sheet                    972.5 m     972.5 m        2       2      1011.2 m     -15.7%    0.014        0
+realistic TMI      horizontal cylinder          1498.8 m    1498.8 m        1       1      1601.1 m     +33.4%    0.024        0
+realistic FFT RTP  contact                       528.1 m     528.1 m       11       7       901.4 m     -24.9%    0.131        4
+realistic FFT RTP  thin sheet                   1136.1 m    1136.1 m        7       4      1921.2 m     +60.1%    0.095        3
+realistic FFT RTP  horizontal cylinder          1744.2 m    1744.2 m        2       1      2982.2 m    +148.5%    0.057        1
+Control (old rule) against output/m1_spi_results.json: 32 of 32 stored values reproduced (values stored to 0.1 m; largest absolute difference 0.050 m)
+Cross-check (new rule) against output/spi_rule_validation.json B_M1: 6 of 6 strongest-in-zone depths, accepted and in-zone counts reproduced; largest absolute difference 0.000e+00 m
+
+M1 Euler versus SPI, realistic pipeline, 2.5 km window, raw TMI. Depth below ground.
+pair                                  old Euler  old SPI  old differ  new Euler  new SPI  new differ  Euler err  SPI err
+Euler SI 1 vs SPI thin sheet             1206 m    972 m      -234 m      814 m   1011 m      +197 m     -386 m   -189 m
+                                    difference as % of the true top: old -19.5%, new +16.4%
+Euler SI 2 vs SPI horizontal cylinder     1370 m   1499 m      +129 m     1370 m   1601 m      +232 m     +170 m   +401 m
+                                    difference as % of the true top: old +10.8%, new +19.3%
+wrote output/m1_scores_v2.json
+
+M2 d/z = 2 done (24 s)
+M2 d/z = 3 done (50 s)
+M2 d/z = 4 done (71 s)
+M2 d/z = 6 done (95 s)
+M2 d/z = 10 done (113 s)
+
+Control (old rules) against output/m2_scores.json: 240 of 240 rows reproduced (rules v1 and v2, Euler and SPI; values stored to 0.1 m; largest absolute difference 0.000 m); Euler spurious 30 of 30; Euler versus SPI pairs 20 of 20
+
+M2 SPI, REALISTIC pipeline, scoring rule v2 (post hoc) with the frozen SPI solution rule (task 6h, baselines.spi_solutions). Depth below ground with both sources (interference = together - alone); old = output/m2_scores.json rule v2
+source  method                                       d/z = 2                   d/z = 3                   d/z = 4                   d/z = 6                  d/z = 10
+A 1200  SPI contact                        572 -> 556 (+123)          541 -> 509 (+83)          494 -> 461 (+45)          457 -> 430 (+15)          459 -> 424 (-12)
+A 1200  SPI thin sheet                   1223 -> 1294 (+254)       1162 -> 1166 (+154)        1068 -> 1091 (+92)         995 -> 1033 (+32)          998 -> 1013 (-5)
+A 1200  SPI horizontal cylinder          1875 -> 2019 (+375)            1783 -> MISSED       1641 -> 1697 (+124)        1532 -> 1628 (+46)         1537 -> 1587 (+4)
+B 2400  SPI contact                       1010 -> 1040 (+86)         970 -> 1016 (+52)         1007 -> 994 (+56)          977 -> 946 (+10)           972 -> 943 (+1)
+B 2400  SPI thin sheet                   2101 -> 2201 (+169)       2019 -> 2173 (+129)        2095 -> 2109 (+75)        2033 -> 2049 (+20)         2024 -> 2043 (+3)
+B 2400  SPI horizontal cylinder          3191 -> 3354 (+252)        3068 -> 3313 (n/a)       3182 -> 3215 (+100)        3090 -> 3136 (+29)         3076 -> 3128 (+4)
+
+M2 SPI, CONTROL pipeline, scoring rule v2 (post hoc) with the frozen SPI solution rule (task 6h, baselines.spi_solutions). Depth below ground with both sources (interference = together - alone); old = output/m2_scores.json rule v2
+source  method                                       d/z = 2                   d/z = 3                   d/z = 4                   d/z = 6                  d/z = 10
+A 1200  SPI contact                        574 -> 545 (+116)          532 -> 502 (+73)          503 -> 471 (+42)          476 -> 443 (+14)           465 -> 431 (+2)
+A 1200  SPI thin sheet                   1227 -> 1231 (+229)       1144 -> 1146 (+144)        1086 -> 1085 (+84)        1032 -> 1030 (+28)         1010 -> 1006 (+5)
+A 1200  SPI horizontal cylinder          1880 -> 1905 (+343)       1757 -> 1780 (+217)       1668 -> 1688 (+126)        1589 -> 1605 (+43)         1555 -> 1569 (+8)
+B 2400  SPI contact                         MISSED -> MISSED        1044 -> 1023 (+67)         1013 -> 993 (+36)          987 -> 967 (+11)           978 -> 958 (+1)
+B 2400  SPI thin sheet                      MISSED -> MISSED       2168 -> 2165 (+131)        2107 -> 2105 (+71)        2054 -> 2054 (+20)         2036 -> 2036 (+3)
+B 2400  SPI horizontal cylinder             MISSED -> MISSED       3292 -> 3299 (+197)       3200 -> 3209 (+106)        3122 -> 3131 (+29)         3094 -> 3106 (+4)
+
+M2 SPI accepted crests outside every zone (spurious), both sources present: count
+realistic  SPI contact                      1       2       2       2       3
+realistic  SPI thin sheet                   0       0       0       0       1
+realistic  SPI horizontal cylinder          0       0       0       0       0
+control    SPI contact                      0       0       0       2       1
+control    SPI thin sheet                   0       0       0       0       0
+control    SPI horizontal cylinder          0       0       0       0       0
+
+Cross-check (new rule) against output/spi_rule_validation.json C_M2: 10 of 10 rows reproduced (thin sheet, control and realistic, spurious counts); largest absolute difference 0.000e+00 m
+M2 SPI, control: new minus old (both sources present) over 27 rows: median |change| 14.4 m, median change -0.8 m, largest |change| 33.6 m
+M2 SPI, realistic: new minus old (both sources present) over 29 rows: median |change| 32.9 m, median change +30.2 m, largest |change| 244.1 m
+
+M2 pooled summary (Euler rule v2 rows unchanged; SPI rows old = stored rule v2, new = frozen SPI rule)
+  pooled        toward_other_dz_le_4                           old 39                                       new 35
+  pooled        of                                             old 69                                       new 67
+  pooled        A_toward_other_dz_le_4                         old 36                                       new 35
+  pooled        A_of                                           old 36                                       new 35
+  pooled        B_toward_other_dz_le_4                         old 3                                        new 0
+  pooled        B_of                                           old 33                                       new 32
+  pooled        realistic_A_toward_other                       old 18                                       new 17
+  pooled        realistic_A_of                                 old 18                                       new 17
+  pooled        realistic_B_toward_other                       old 3                                        new 0
+  pooled        realistic_B_of                                 old 18                                       new 17
+  pooled        B_toward_other_largest_abs_shift_m             old 5.9                                      new None
+  pooled        median_abs_interference_dz_le_4_m              old 165.0                                    new 166.3
+  pooled        median_abs_interference_dz_le_4_realistic_m    old 163.7                                    new 164.3
+  pooled        median_abs_interference_dz_10_m                old 3.5                                      new 3.8
+  pooled        missed_together                                old ['control B SPI contact d/z=2', 'control B SPI thin sheet d/z=2', 'control B SPI horizontal cylinder d/z=2'] new ['control B SPI contact d/z=2', 'control B SPI thin sheet d/z=2', 'control B SPI horizontal cylinder d/z=2', 'realistic A SPI horizontal cylinder d/z=3']
+  pooled        missed_alone                                   old []                                       new ['realistic B SPI horizontal cylinder d/z=3']
+  SPI rows only toward_other_dz_le_4                           old 21                                       new 17
+  SPI rows only of                                             old 33                                       new 31
+  SPI rows only A_toward_other_dz_le_4                         old 18                                       new 17
+  SPI rows only A_of                                           old 18                                       new 17
+  SPI rows only B_toward_other_dz_le_4                         old 3                                        new 0
+  SPI rows only B_of                                           old 15                                       new 14
+  SPI rows only realistic_A_toward_other                       old 9                                        new 8
+  SPI rows only realistic_A_of                                 old 9                                        new 8
+  SPI rows only realistic_B_toward_other                       old 3                                        new 0
+  SPI rows only realistic_B_of                                 old 9                                        new 8
+  SPI rows only B_toward_other_largest_abs_shift_m             old 5.9                                      new None
+  SPI rows only median_abs_interference_dz_le_4_m              old 110.6                                    new 116.1
+  SPI rows only median_abs_interference_dz_le_4_realistic_m    old 100.9                                    new 111.8
+  SPI rows only median_abs_interference_dz_10_m                old 3.3                                      new 3.8
+  SPI rows only missed_together                                old ['control B SPI contact d/z=2', 'control B SPI thin sheet d/z=2', 'control B SPI horizontal cylinder d/z=2'] new ['control B SPI contact d/z=2', 'control B SPI thin sheet d/z=2', 'control B SPI horizontal cylinder d/z=2', 'realistic A SPI horizontal cylinder d/z=3']
+  SPI rows only missed_alone                                   old []                                       new ['realistic B SPI horizontal cylinder d/z=3']
+
+M2 Euler versus SPI, realistic, both sources present. Euler rule v2 (unchanged); SPI old -> new. Depth below ground.
+source pair                           d/z   Euler  SPI old  SPI new  differ old  differ new  Euler err  SPI err new
+A      SI 1 vs thin sheet               2    1127     1223     1294         +96        +166        -73          +94
+A      SI 1 vs thin sheet               3    1008     1162     1166        +154        +157       -192          -34
+A      SI 1 vs thin sheet               4     904     1068     1091        +163        +186       -296         -109
+A      SI 1 vs thin sheet               6     797      995     1033        +198        +236       -403         -167
+A      SI 1 vs thin sheet              10     852      998     1013        +146        +160       -348         -187
+A      SI 2 vs horizontal cylinder      2    1824     1875     2019         +51        +195       +624         +819
+A      SI 2 vs horizontal cylinder      3    1639     1783   MISSED        +144         n/a       +439          n/a
+A      SI 2 vs horizontal cylinder      4    1533     1641     1697        +108        +164       +333         +497
+A      SI 2 vs horizontal cylinder      6    1447     1532     1628         +85        +180       +247         +428
+A      SI 2 vs horizontal cylinder     10    1364     1537     1587        +173        +223       +164         +387
+B      SI 1 vs thin sheet               2    1978     2101     2201        +123        +223       -422         -199
+B      SI 1 vs thin sheet               3    1996     2019     2173         +23        +177       -404         -227
+B      SI 1 vs thin sheet               4    2050     2095     2109         +44         +59       -350         -291
+B      SI 1 vs thin sheet               6    1954     2033     2049         +79         +95       -446         -351
+B      SI 1 vs thin sheet              10    1873     2024     2043        +151        +171       -527         -357
+B      SI 2 vs horizontal cylinder      2    3010     3191     3354        +181        +344       +610         +954
+B      SI 2 vs horizontal cylinder      3    3060     3068     3313          +9        +253       +660         +913
+B      SI 2 vs horizontal cylinder      4    2973     3182     3215        +209        +242       +573         +815
+B      SI 2 vs horizontal cylinder      6    2932     3090     3136        +158        +203       +532         +736
+B      SI 2 vs horizontal cylinder     10    2818     3076     3128        +258        +310       +418         +728
+Source A, Euler SI 2 vs SPI horizontal cylinder: closest agreement +164 m at d/z = 4 (Euler +28%, SPI +41% against the true top)
+wrote output/m2_spi_rescored.json
+
+Runtimes: M1 7 s; M2 113 s; total 120 s

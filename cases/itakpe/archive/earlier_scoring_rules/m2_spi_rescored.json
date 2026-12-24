@@ -1,0 +1,4141 @@
+{
+ "model": "M2",
+ "case": "CAMDE-Itakpe",
+ "rules": "Restate M1 and M2 under the frozen rules. Re-scoring only: no model is regenerated and no existing\nscript or output is changed.\n\nTwo rules were adopted after M1 and M2 were first scored:\n  1  Scoring rule v2 (post hoc: written after the first M2 run, see scripts/baselines/score_m2.py). A source's zone is every point\n     within the source's true depth to top (horizontally, depth below ground) of its outline, inside its Voronoi\n     cell (nearer centre). Euler estimate per source: median depth of the accepted solutions in the zone. A source\n     with nothing in its zone is MISSED, with no depth. Solutions outside every zone are spurious (count and median\n     depth). M1 has one source, so its Voronoi cell is the whole map and its zone is every point within 1,200 m of\n     the 1 km square outline.\n  2  The frozen SPI solution rule: baselines.spi_solutions, after the USGS LOCDEP procedure\n     (5 x 5 crest maximum; strike from the narrowest of 4 grid directions; least-squares fit of the local-wavenumber\n     curve across strike; accept if SE(d)/d is at most 15%, d > 0 and |h0| within two node steps). Per-source estimate: fitted depth of the strongest\n     accepted crest (largest local wavenumber at the crest) in the rule v2 zone, as in scripts/baselines/score_m3.py and scripts/baselines/score_m5.py.\n\nWhat is re-scored:\n  M1 Euler    SI 1, 2, 3, control and realistic pipelines, the four windows of scripts/baselines/score_m1_euler.py (1.75, 2.5, 3.5, 4.5 km;\n              2.5 km is the frozen window, the other three are M1's reported window sweep): old rule (median of all\n              accepted solutions) and rule v2.\n  M1 SPI      the four inputs of scripts/baselines/score_m1_spi.py (control TMI, control ideal RTP, realistic TMI, realistic FFT RTP),\n              contact, thin sheet and horizontal cylinder: old rule (strongest Blakely & Simpson level-4 peak in the\n              region; median of all such peaks) and the frozen SPI rule under rule v2.\n  M1 pairs    Euler versus SPI under the same source assumption (SI 1 / thin sheet, SI 2 / horizontal cylinder),\n              realistic pipeline, 2.5 km window, raw TMI, as stored in cases/itakpe/baselines/m1_spi_results.json.\n  M2 SPI      every SPI row of cases/itakpe/baselines/m2_scores.json under rule v2, re-scored with the frozen SPI rule. M2 Euler is\n              already scored under rule v2; it is re-run only as a control and is not changed.\n  M2 summary  the pooled interference statistics and the Euler versus SPI pairs that scripts/baselines/score_m2.py prints, recomputed\n              with the new SPI rows (Euler rule v2 rows unchanged).\n\nNot changed: every setting of scripts/baselines/score_m1_euler.py, scripts/baselines/score_m1_spi.py and scripts/baselines/score_m2.py (grids, pipelines, masks, windows, acceptance,\nstructural indices). SI 0 is not added: M1 and M2 were run with SI 1 to 3, and this task re-scores, it does not extend.\n\nControls (old rules; they must reproduce the stored outputs before any new number is read):\n  cases/itakpe/baselines/m1_euler_results.json (every median), cases/itakpe/baselines/m1_spi_results.json (every primary and secondary value, peak\n  count and strongest-peak position), cases/itakpe/baselines/m2_scores.json (every row, rules v1 and v2, Euler and SPI; the Euler\n  spurious counts; the Euler versus SPI pairs).\nCross-checks of the new rule against cases/itakpe/validation/spi_rule_validation.json (scripts/validation/validate_spi_rule.py, parts B and C).\n\nDepths: every depth in the outputs is below ground (sensor clearance 80 m) unless its key says below_sensor.\nEvery routine is imported unchanged from src/camde/core.py, src/camde/baselines.py, src/camde/gridding.py and src/camde/itakpe/m2.py. Steps of scripts/baselines/score_m1_euler.py,\nscripts/baselines/score_m1_spi.py and scripts/baselines/score_m2.py are copied line for line here, because those scripts run on import and would overwrite\ntheir own outputs.\n\nWrites (new files only): cases/itakpe/baselines/m1_scores_v2.json, cases/itakpe/baselines/m2_spi_rescored.json, cases/itakpe/baselines/rescore_m1_m2.log.\nRun: python3 scripts/baselines/rescore_m1_m2.py   (about 3 minutes on two cores)\n\nAmendment (post hoc, 17 Dec 2026): the gradient cutoff is removed from Euler and SPI. It was\n2%: Euler skipped a window whose largest gradient was under 2% of the map maximum (baselines.windowed_euler), and the\nSPI region of scripts/baselines/score_m1_spi.py and scripts/baselines/score_m2.py kept only nodes where the analytic signal was at least 2% of its maximum. Now\nno window is skipped for low gradient and the SPI region is |e|, |n| <= 7.5 km (M1) or 11 km (M2) only\n(AS_FRACTION = 0.0). Every other setting above is unchanged. Controls and cross-checks that compare with historical\nfiles made with the former 2% cutoff (cases/itakpe/baselines/m1_spi_results.json; cases/itakpe/validation/spi_rule_validation.json parts B and C) can\nnow mismatch; the two expected to (M1 SPI old rule, and C_M2) carry a stored note on each entry. Results under the\nformer 2% cutoff are in cases/itakpe/archive/frozen_cutoff_2pct/.\n",
+ "rule_label": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+ "gradient_cutoff": 0.0,
+ "gradient_cutoff_note": "removed post hoc on 17 Dec 2026; results under the former 2% cutoff in cases/itakpe/archive/frozen_cutoff_2pct/",
+ "depth_frame": "every depth is below ground (sensor clearance 80 m) unless the key says below_sensor",
+ "true_top_below_ground_m": {
+  "A": 1200.0,
+  "B": 2400.0
+ },
+ "sensor_clearance_m": 80.0,
+ "settings_unchanged_from": "scripts/baselines/score_m2.py: 125 m grid over +/-14 km; SPI region |e|, |n| <= 11 km; rule v2 zones (Voronoi cell and within the source's true depth to top of its outline). scripts/baselines/score_m2.py also required analytic signal >= 2% of its maximum for SPI and skipped Euler windows under 2% of the map maximum gradient: both were removed post hoc on 17 Dec 2026; results under them in cases/itakpe/archive/frozen_cutoff_2pct/",
+ "controls": {
+  "old_rules_vs_m2_scores_json": {
+   "rows_reproduced": 240,
+   "rows_total": 240,
+   "rows_largest_abs_difference_m": 0.0,
+   "euler_spurious_v2_reproduced": 30,
+   "euler_spurious_v2_total": 30,
+   "euler_vs_spi_reproduced": 20,
+   "euler_vs_spi_total": 20,
+   "tolerance_m": "stored values are rounded to 0.1 m; reproduced if within 0.05 m"
+  },
+  "new_rule_vs_spi_rule_validation_json_C_M2": [
+   {
+    "d_over_z": 2,
+    "source": "A",
+    "match": true,
+    "abs_difference_m": 0.0,
+    "note": "historical file made with the former 2% cutoff; mismatch expected after its removal"
+   },
+   {
+    "d_over_z": 2,
+    "source": "B",
+    "match": true,
+    "abs_difference_m": 0.0,
+    "note": "historical file made with the former 2% cutoff; mismatch expected after its removal"
+   },
+   {
+    "d_over_z": 3,
+    "source": "A",
+    "match": false,
+    "abs_difference_m": 0.0,
+    "note": "historical file made with the former 2% cutoff; mismatch expected after its removal"
+   },
+   {
+    "d_over_z": 3,
+    "source": "B",
+    "match": false,
+    "abs_difference_m": 0.0,
+    "note": "historical file made with the former 2% cutoff; mismatch expected after its removal"
+   },
+   {
+    "d_over_z": 4,
+    "source": "A",
+    "match": true,
+    "abs_difference_m": 0.0,
+    "note": "historical file made with the former 2% cutoff; mismatch expected after its removal"
+   },
+   {
+    "d_over_z": 4,
+    "source": "B",
+    "match": true,
+    "abs_difference_m": 0.0,
+    "note": "historical file made with the former 2% cutoff; mismatch expected after its removal"
+   },
+   {
+    "d_over_z": 6,
+    "source": "A",
+    "match": true,
+    "abs_difference_m": 0.0,
+    "note": "historical file made with the former 2% cutoff; mismatch expected after its removal"
+   },
+   {
+    "d_over_z": 6,
+    "source": "B",
+    "match": true,
+    "abs_difference_m": 0.0,
+    "note": "historical file made with the former 2% cutoff; mismatch expected after its removal"
+   },
+   {
+    "d_over_z": 10,
+    "source": "A",
+    "match": false,
+    "abs_difference_m": 0.0,
+    "note": "historical file made with the former 2% cutoff; mismatch expected after its removal"
+   },
+   {
+    "d_over_z": 10,
+    "source": "B",
+    "match": false,
+    "abs_difference_m": 0.0,
+    "note": "historical file made with the former 2% cutoff; mismatch expected after its removal"
+   }
+  ]
+ },
+ "rows": [
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "control",
+   "source": "A",
+   "method": "SPI contact",
+   "d_over_z": 2,
+   "together_m": 545.283234333013,
+   "alone_m": 429.2229686585903,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -654.716765666987,
+   "interference_m": 116.06026567442268,
+   "toward_other": true,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 545.283234333013,
+    "estimate_below_sensor_m": 625.283234333013,
+    "crest_easting_northing_m": [
+     -1250.0,
+     497.0396925219557
+    ],
+    "crest_rel_se": 0.029009701036356493,
+    "crest_k_per_km": 1.5302662001444096,
+    "median_in_zone_m": 545.283234333013
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 429.2229686585903,
+    "estimate_below_sensor_m": 509.2229686585903,
+    "crest_easting_northing_m": [
+     -1250.0,
+     512.9975266038629
+    ],
+    "crest_rel_se": 0.04840892702895061,
+    "crest_k_per_km": 1.8420322257027761,
+    "median_in_zone_m": 429.2229686585903
+   },
+   "old_stored": {
+    "together_m": 573.5,
+    "alone_m": 462.9,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 110.6,
+    "toward_other": true
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=control, source=A, method=SPI contact, d_over_z=2]",
+   "together_new_minus_old_m": -28.216765666987044
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "control",
+   "source": "A",
+   "method": "SPI contact",
+   "d_over_z": 3,
+   "together_m": 502.13216943281657,
+   "alone_m": 429.38189581108617,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -697.8678305671834,
+   "interference_m": 72.7502736217304,
+   "toward_other": true,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 502.13216943281657,
+    "estimate_below_sensor_m": 582.1321694328166,
+    "crest_easting_northing_m": [
+     -1875.0,
+     502.92784256197643
+    ],
+    "crest_rel_se": 0.034702840896421276,
+    "crest_k_per_km": 1.6333579539135406,
+    "median_in_zone_m": 502.13216943281657
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 429.38189581108617,
+    "estimate_below_sensor_m": 509.38189581108617,
+    "crest_easting_northing_m": [
+     -1750.0,
+     513.1888908764423
+    ],
+    "crest_rel_se": 0.0484004696687084,
+    "crest_k_per_km": 1.8414139941762748,
+    "median_in_zone_m": 429.38189581108617
+   },
+   "old_stored": {
+    "together_m": 532.2,
+    "alone_m": 463.1,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 69.2,
+    "toward_other": true
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=control, source=A, method=SPI contact, d_over_z=3]",
+   "together_new_minus_old_m": -30.067830567183478
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "control",
+   "source": "A",
+   "method": "SPI contact",
+   "d_over_z": 4,
+   "together_m": 470.93045853368403,
+   "alone_m": 429.010710330376,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -729.069541466316,
+   "interference_m": 41.91974820330802,
+   "toward_other": true,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 470.93045853368403,
+    "estimate_below_sensor_m": 550.930458533684,
+    "crest_easting_northing_m": [
+     -2375.0,
+     504.6140429848114
+    ],
+    "crest_rel_se": 0.040277900712618296,
+    "crest_k_per_km": 1.7158546921865978,
+    "median_in_zone_m": 470.93045853368403
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 429.010710330376,
+    "estimate_below_sensor_m": 509.010710330376,
+    "crest_easting_northing_m": [
+     -2375.0,
+     512.9982382580154
+    ],
+    "crest_rel_se": 0.048495110658652175,
+    "crest_k_per_km": 1.8426381089135824,
+    "median_in_zone_m": 429.010710330376
+   },
+   "old_stored": {
+    "together_m": 502.8,
+    "alone_m": 462.7,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 40.1,
+    "toward_other": true
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=control, source=A, method=SPI contact, d_over_z=4]",
+   "together_new_minus_old_m": -31.86954146631598
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "control",
+   "source": "A",
+   "method": "SPI contact",
+   "d_over_z": 6,
+   "together_m": 443.14644221060723,
+   "alone_m": 428.93142802407533,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -756.8535577893928,
+   "interference_m": 14.215014186531903,
+   "toward_other": true,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 443.14644221060723,
+    "estimate_below_sensor_m": 523.1464422106072,
+    "crest_easting_northing_m": [
+     -3625.0,
+     510.8409156130778
+    ],
+    "crest_rel_se": 0.045516340977074674,
+    "crest_k_per_km": 1.7977308097793971,
+    "median_in_zone_m": 443.14644221060723
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 428.93142802407533,
+    "estimate_below_sensor_m": 508.93142802407533,
+    "crest_easting_northing_m": [
+     -3625.0,
+     512.9028214426055
+    ],
+    "crest_rel_se": 0.048499266070351495,
+    "crest_k_per_km": 1.8429469238624627,
+    "median_in_zone_m": 428.93142802407533
+   },
+   "old_stored": {
+    "together_m": 476.3,
+    "alone_m": 462.6,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 13.6,
+    "toward_other": true
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=control, source=A, method=SPI contact, d_over_z=6]",
+   "together_new_minus_old_m": -33.15355778939278
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "control",
+   "source": "A",
+   "method": "SPI contact",
+   "d_over_z": 10,
+   "together_m": 431.34096922063566,
+   "alone_m": 428.86065562406503,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -768.6590307793643,
+   "interference_m": 2.4803135965706247,
+   "toward_other": true,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 431.34096922063566,
+    "estimate_below_sensor_m": 511.34096922063566,
+    "crest_easting_northing_m": [
+     -6000.0,
+     512.5348591267497
+    ],
+    "crest_rel_se": 0.04800571957423726,
+    "crest_k_per_km": 1.8350554107578996,
+    "median_in_zone_m": 431.34096922063566
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 428.86065562406503,
+    "estimate_below_sensor_m": 508.86065562406503,
+    "crest_easting_northing_m": [
+     -6000.0,
+     512.9030396000394
+    ],
+    "crest_rel_se": 0.04852804967342789,
+    "crest_k_per_km": 1.8431490873061065,
+    "median_in_zone_m": 428.86065562406503
+   },
+   "old_stored": {
+    "together_m": 464.9,
+    "alone_m": 462.5,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 2.4,
+    "toward_other": true
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=control, source=A, method=SPI contact, d_over_z=10]",
+   "together_new_minus_old_m": -33.55903077936432
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "control",
+   "source": "A",
+   "method": "SPI thin sheet",
+   "d_over_z": 2,
+   "together_m": 1230.634461104267,
+   "alone_m": 1001.7051102775274,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": 30.634461104267075,
+   "interference_m": 228.92935082673966,
+   "toward_other": true,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 1230.634461104267,
+    "estimate_below_sensor_m": 1310.634461104267,
+    "crest_easting_northing_m": [
+     -1250.0,
+     488.95280907428975
+    ],
+    "crest_rel_se": 0.001640901364658135,
+    "crest_k_per_km": 1.5302662001444096,
+    "median_in_zone_m": 1230.634461104267
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 1001.7051102775274,
+    "estimate_below_sensor_m": 1081.7051102775274,
+    "crest_easting_northing_m": [
+     -1250.0,
+     543.0680434792689
+    ],
+    "crest_rel_se": 0.0016252741378787487,
+    "crest_k_per_km": 1.8420322257027761,
+    "median_in_zone_m": 1001.7051102775274
+   },
+   "old_stored": {
+    "together_m": 1227.0,
+    "alone_m": 1005.8,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 221.2,
+    "toward_other": true
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=control, source=A, method=SPI thin sheet, d_over_z=2]",
+   "together_new_minus_old_m": 3.634461104267075
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "control",
+   "source": "A",
+   "method": "SPI thin sheet",
+   "d_over_z": 3,
+   "together_m": 1146.2548704484711,
+   "alone_m": 1001.9761632061602,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -53.74512955152886,
+   "interference_m": 144.27870724231093,
+   "toward_other": true,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 1146.2548704484711,
+    "estimate_below_sensor_m": 1226.2548704484711,
+    "crest_easting_northing_m": [
+     -1875.0,
+     509.86006093173216
+    ],
+    "crest_rel_se": 0.0011137711149409432,
+    "crest_k_per_km": 1.6333579539135406,
+    "median_in_zone_m": 1146.2548704484711
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 1001.9761632061602,
+    "estimate_below_sensor_m": 1081.9761632061602,
+    "crest_easting_northing_m": [
+     -1750.0,
+     543.714656232477
+    ],
+    "crest_rel_se": 0.0016417599168803115,
+    "crest_k_per_km": 1.8414139941762748,
+    "median_in_zone_m": 1001.9761632061602
+   },
+   "old_stored": {
+    "together_m": 1144.5,
+    "alone_m": 1006.1,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 138.3,
+    "toward_other": true
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=control, source=A, method=SPI thin sheet, d_over_z=3]",
+   "together_new_minus_old_m": 1.754870448471138
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "control",
+   "source": "A",
+   "method": "SPI thin sheet",
+   "d_over_z": 4,
+   "together_m": 1084.8136379029563,
+   "alone_m": 1001.2730295213103,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -115.18636209704368,
+   "interference_m": 83.54060838164605,
+   "toward_other": true,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 1084.8136379029563,
+    "estimate_below_sensor_m": 1164.8136379029563,
+    "crest_easting_northing_m": [
+     -2375.0,
+     515.4115480283533
+    ],
+    "crest_rel_se": 0.0009955136055794613,
+    "crest_k_per_km": 1.7158546921865978,
+    "median_in_zone_m": 1084.8136379029563
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 1001.2730295213103,
+    "estimate_below_sensor_m": 1081.2730295213103,
+    "crest_easting_northing_m": [
+     -2375.0,
+     543.057464754929
+    ],
+    "crest_rel_se": 0.0016591137599161446,
+    "crest_k_per_km": 1.8426381089135824,
+    "median_in_zone_m": 1001.2730295213103
+   },
+   "old_stored": {
+    "together_m": 1085.6,
+    "alone_m": 1005.4,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 80.2,
+    "toward_other": true
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=control, source=A, method=SPI thin sheet, d_over_z=4]",
+   "together_new_minus_old_m": -0.7863620970435932
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "control",
+   "source": "A",
+   "method": "SPI thin sheet",
+   "d_over_z": 6,
+   "together_m": 1029.5061665733813,
+   "alone_m": 1001.1376341517805,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -170.49383342661872,
+   "interference_m": 28.368532421600776,
+   "toward_other": true,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 1029.5061665733813,
+    "estimate_below_sensor_m": 1109.5061665733813,
+    "crest_easting_northing_m": [
+     -3625.0,
+     536.2371584658723
+    ],
+    "crest_rel_se": 0.0013824823267624216,
+    "crest_k_per_km": 1.7977308097793971,
+    "median_in_zone_m": 1029.5061665733813
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 1001.1376341517805,
+    "estimate_below_sensor_m": 1081.1376341517805,
+    "crest_easting_northing_m": [
+     -3625.0,
+     542.7351602486453
+    ],
+    "crest_rel_se": 0.0016507779910303977,
+    "crest_k_per_km": 1.8429469238624627,
+    "median_in_zone_m": 1001.1376341517805
+   },
+   "old_stored": {
+    "together_m": 1032.5,
+    "alone_m": 1005.2,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 27.3,
+    "toward_other": true
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=control, source=A, method=SPI thin sheet, d_over_z=6]",
+   "together_new_minus_old_m": -2.993833426618721
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "control",
+   "source": "A",
+   "method": "SPI thin sheet",
+   "d_over_z": 10,
+   "together_m": 1005.9484574796402,
+   "alone_m": 1000.9935537022786,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -194.05154252035982,
+   "interference_m": 4.954903777361551,
+   "toward_other": true,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 1005.9484574796402,
+    "estimate_below_sensor_m": 1085.9484574796402,
+    "crest_easting_northing_m": [
+     -6000.0,
+     541.5817121680724
+    ],
+    "crest_rel_se": 0.0016238243832915585,
+    "crest_k_per_km": 1.8350554107578996,
+    "median_in_zone_m": 1005.9484574796402
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 1000.9935537022786,
+    "estimate_below_sensor_m": 1080.9935537022786,
+    "crest_easting_northing_m": [
+     -6000.0,
+     542.7315829435134
+    ],
+    "crest_rel_se": 0.0016621105044067025,
+    "crest_k_per_km": 1.8431490873061065,
+    "median_in_zone_m": 1000.9935537022786
+   },
+   "old_stored": {
+    "together_m": 1009.9,
+    "alone_m": 1005.1,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 4.8,
+    "toward_other": true
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=control, source=A, method=SPI thin sheet, d_over_z=10]",
+   "together_new_minus_old_m": -3.9515425203597943
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "control",
+   "source": "A",
+   "method": "SPI horizontal cylinder",
+   "d_over_z": 2,
+   "together_m": 1905.2477408333598,
+   "alone_m": 1562.673675684501,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": 705.2477408333598,
+   "interference_m": 342.57406514885884,
+   "toward_other": true,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 1905.2477408333598,
+    "estimate_below_sensor_m": 1985.2477408333598,
+    "crest_easting_northing_m": [
+     -1250.0,
+     475.35728235612
+    ],
+    "crest_rel_se": 0.006438995429400411,
+    "crest_k_per_km": 1.5302662001444096,
+    "median_in_zone_m": 1905.2477408333598
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 1562.673675684501,
+    "estimate_below_sensor_m": 1642.673675684501,
+    "crest_easting_northing_m": [
+     -1250.0,
+     594.3759209115256
+    ],
+    "crest_rel_se": 0.00675631474822334,
+    "crest_k_per_km": 1.8420322257027761,
+    "median_in_zone_m": 1562.673675684501
+   },
+   "old_stored": {
+    "together_m": 1880.4,
+    "alone_m": 1548.6,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 331.8,
+    "toward_other": true
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=control, source=A, method=SPI horizontal cylinder, d_over_z=2]",
+   "together_new_minus_old_m": 24.847740833359694
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "control",
+   "source": "A",
+   "method": "SPI horizontal cylinder",
+   "d_over_z": 3,
+   "together_m": 1779.9068711495993,
+   "alone_m": 1562.9859284319048,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": 579.9068711495993,
+   "interference_m": 216.92094271769452,
+   "toward_other": true,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 1779.9068711495993,
+    "estimate_below_sensor_m": 1859.9068711495993,
+    "crest_easting_northing_m": [
+     -1875.0,
+     521.6339813667448
+    ],
+    "crest_rel_se": 0.006439667868000428,
+    "crest_k_per_km": 1.6333579539135406,
+    "median_in_zone_m": 1779.9068711495993
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 1562.9859284319048,
+    "estimate_below_sensor_m": 1642.9859284319048,
+    "crest_easting_northing_m": [
+     -1750.0,
+     595.792303946401
+    ],
+    "crest_rel_se": 0.006750734416641824,
+    "crest_k_per_km": 1.8414139941762748,
+    "median_in_zone_m": 1562.9859284319048
+   },
+   "old_stored": {
+    "together_m": 1756.7,
+    "alone_m": 1549.2,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 207.5,
+    "toward_other": true
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=control, source=A, method=SPI horizontal cylinder, d_over_z=3]",
+   "together_new_minus_old_m": 23.206871149599237
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "control",
+   "source": "A",
+   "method": "SPI horizontal cylinder",
+   "d_over_z": 4,
+   "together_m": 1688.4465644475817,
+   "alone_m": 1562.0307806099609,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": 488.44656444758175,
+   "interference_m": 126.41578383762089,
+   "toward_other": true,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 1688.4465644475817,
+    "estimate_below_sensor_m": 1768.4465644475817,
+    "crest_easting_northing_m": [
+     -2375.0,
+     533.801369893637
+    ],
+    "crest_rel_se": 0.006045873608009526,
+    "crest_k_per_km": 1.7158546921865978,
+    "median_in_zone_m": 1688.4465644475817
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 1562.0307806099609,
+    "estimate_below_sensor_m": 1642.0307806099609,
+    "crest_easting_northing_m": [
+     -2375.0,
+     594.3487822797053
+    ],
+    "crest_rel_se": 0.006722016421934422,
+    "crest_k_per_km": 1.8426381089135824,
+    "median_in_zone_m": 1562.0307806099609
+   },
+   "old_stored": {
+    "together_m": 1668.4,
+    "alone_m": 1548.1,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 120.3,
+    "toward_other": true
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=control, source=A, method=SPI horizontal cylinder, d_over_z=4]",
+   "together_new_minus_old_m": 20.04656444758166
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "control",
+   "source": "A",
+   "method": "SPI horizontal cylinder",
+   "d_over_z": 6,
+   "together_m": 1604.7589835133929,
+   "alone_m": 1561.8742516416278,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": 404.7589835133929,
+   "interference_m": 42.8847318717651,
+   "toward_other": true,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 1604.7589835133929,
+    "estimate_below_sensor_m": 1684.7589835133929,
+    "crest_easting_northing_m": [
+     -3625.0,
+     579.5135729220249
+    ],
+    "crest_rel_se": 0.0064845029000333105,
+    "crest_k_per_km": 1.7977308097793971,
+    "median_in_zone_m": 1604.7589835133929
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 1561.8742516416278,
+    "estimate_below_sensor_m": 1641.8742516416278,
+    "crest_easting_northing_m": [
+     -3625.0,
+     593.6427383604856
+    ],
+    "crest_rel_se": 0.0067249724315847186,
+    "crest_k_per_km": 1.8429469238624627,
+    "median_in_zone_m": 1561.8742516416278
+   },
+   "old_stored": {
+    "together_m": 1588.8,
+    "alone_m": 1547.8,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 40.9,
+    "toward_other": true
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=control, source=A, method=SPI horizontal cylinder, d_over_z=6]",
+   "together_new_minus_old_m": 15.958983513392923
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "control",
+   "source": "A",
+   "method": "SPI horizontal cylinder",
+   "d_over_z": 10,
+   "together_m": 1569.1611789088824,
+   "alone_m": 1561.6598798853836,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": 369.16117890888245,
+   "interference_m": 7.501299023498859,
+   "toward_other": true,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 1569.1611789088824,
+    "estimate_below_sensor_m": 1649.1611789088824,
+    "crest_easting_northing_m": [
+     -6000.0,
+     591.1373551237409
+    ],
+    "crest_rel_se": 0.006654539632988019,
+    "crest_k_per_km": 1.8350554107578996,
+    "median_in_zone_m": 1569.1611789088824
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 1561.6598798853836,
+    "estimate_below_sensor_m": 1641.6598798853836,
+    "crest_easting_northing_m": [
+     -6000.0,
+     593.6335838497388
+    ],
+    "crest_rel_se": 0.006713537403433604,
+    "crest_k_per_km": 1.8431490873061065,
+    "median_in_zone_m": 1561.6598798853836
+   },
+   "old_stored": {
+    "together_m": 1554.8,
+    "alone_m": 1547.6,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 7.2,
+    "toward_other": true
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=control, source=A, method=SPI horizontal cylinder, d_over_z=10]",
+   "together_new_minus_old_m": 14.361178908882493
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "control",
+   "source": "B",
+   "method": "SPI contact",
+   "d_over_z": 2,
+   "together_m": null,
+   "alone_m": 956.4983479431505,
+   "missed_together": true,
+   "missed_alone": false,
+   "error_together_m": null,
+   "interference_m": null,
+   "toward_other": null,
+   "together_detail": {
+    "in_zone": 0,
+    "missed": true,
+    "estimate_m": null,
+    "estimate_below_sensor_m": null,
+    "crest_easting_northing_m": null,
+    "crest_rel_se": null,
+    "crest_k_per_km": null,
+    "median_in_zone_m": null
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 956.4983479431505,
+    "estimate_below_sensor_m": 1036.4983479431505,
+    "crest_easting_northing_m": [
+     1250.0,
+     1117.7400006221021
+    ],
+    "crest_rel_se": 0.01062692755738107,
+    "crest_k_per_km": 0.946055793723924,
+    "median_in_zone_m": 956.4983479431505
+   },
+   "old_stored": {
+    "together_m": null,
+    "alone_m": 977.0,
+    "missed_together": true,
+    "missed_alone": false,
+    "interference_m": null,
+    "toward_other": null
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=control, source=B, method=SPI contact, d_over_z=2]",
+   "together_new_minus_old_m": null
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "control",
+   "source": "B",
+   "method": "SPI contact",
+   "d_over_z": 3,
+   "together_m": 1022.9189240355195,
+   "alone_m": 956.3644259800001,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -1377.0810759644805,
+   "interference_m": 66.55449805551939,
+   "toward_other": false,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 1022.9189240355195,
+    "estimate_below_sensor_m": 1102.9189240355195,
+    "crest_easting_northing_m": [
+     1875.0,
+     999.4911155163732
+    ],
+    "crest_rel_se": 0.010089092982936898,
+    "crest_k_per_km": 0.8897665624822837,
+    "median_in_zone_m": 1022.9189240355195
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 956.3644259800001,
+    "estimate_below_sensor_m": 1036.36442598,
+    "crest_easting_northing_m": [
+     1750.0,
+     1117.5445116969338
+    ],
+    "crest_rel_se": 0.010627490361063256,
+    "crest_k_per_km": 0.9461756783271362,
+    "median_in_zone_m": 956.3644259800001
+   },
+   "old_stored": {
+    "together_m": 1043.9,
+    "alone_m": 976.9,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 67.0,
+    "toward_other": false
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=control, source=B, method=SPI contact, d_over_z=3]",
+   "together_new_minus_old_m": -20.981075964480624
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "control",
+   "source": "B",
+   "method": "SPI contact",
+   "d_over_z": 4,
+   "together_m": 992.6621326672189,
+   "alone_m": 956.2459385038296,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -1407.3378673327811,
+   "interference_m": 36.416194163389264,
+   "toward_other": false,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 992.6621326672189,
+    "estimate_below_sensor_m": 1072.6621326672189,
+    "crest_easting_northing_m": [
+     2500.0,
+     1009.383773780336
+    ],
+    "crest_rel_se": 0.010304764738511116,
+    "crest_k_per_km": 0.9145480282670877,
+    "median_in_zone_m": 992.6621326672189
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 956.2459385038296,
+    "estimate_below_sensor_m": 1036.2459385038296,
+    "crest_easting_northing_m": [
+     2375.0,
+     1117.5479906315181
+    ],
+    "crest_rel_se": 0.010631595567851123,
+    "crest_k_per_km": 0.946277243686404,
+    "median_in_zone_m": 956.2459385038296
+   },
+   "old_stored": {
+    "together_m": 1013.4,
+    "alone_m": 976.8,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 36.7,
+    "toward_other": false
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=control, source=B, method=SPI contact, d_over_z=4]",
+   "together_new_minus_old_m": -20.737867332781093
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "control",
+   "source": "B",
+   "method": "SPI contact",
+   "d_over_z": 6,
+   "together_m": 966.816301166539,
+   "alone_m": 956.312865613864,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -1433.183698833461,
+   "interference_m": 10.503435552675,
+   "toward_other": false,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 966.816301166539,
+    "estimate_below_sensor_m": 1046.816301166539,
+    "crest_easting_northing_m": [
+     3625.0,
+     1112.1786599122986
+    ],
+    "crest_rel_se": 0.010403434113244065,
+    "crest_k_per_km": 0.9370042301584967,
+    "median_in_zone_m": 966.816301166539
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 956.312865613864,
+    "estimate_below_sensor_m": 1036.312865613864,
+    "crest_easting_northing_m": [
+     3625.0,
+     1117.6456882803018
+    ],
+    "crest_rel_se": 0.010631314366271523,
+    "crest_k_per_km": 0.9462173201754136,
+    "median_in_zone_m": 956.312865613864
+   },
+   "old_stored": {
+    "together_m": 987.2,
+    "alone_m": 976.8,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 10.4,
+    "toward_other": false
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=control, source=B, method=SPI contact, d_over_z=6]",
+   "together_new_minus_old_m": -20.38369883346104
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "control",
+   "source": "B",
+   "method": "SPI contact",
+   "d_over_z": 10,
+   "together_m": 957.5437545412321,
+   "alone_m": 956.22874575621,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -1442.4562454587679,
+   "interference_m": 1.3150087850222008,
+   "toward_other": false,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 957.5437545412321,
+    "estimate_below_sensor_m": 1037.5437545412321,
+    "crest_easting_northing_m": [
+     6000.0,
+     1116.8193544033813
+    ],
+    "crest_rel_se": 0.01059967614798309,
+    "crest_k_per_km": 0.9451363476637682,
+    "median_in_zone_m": 957.5437545412321
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 956.22874575621,
+    "estimate_below_sensor_m": 1036.22874575621,
+    "crest_easting_northing_m": [
+     6000.0,
+     1117.5817097410202
+    ],
+    "crest_rel_se": 0.01063287097475726,
+    "crest_k_per_km": 0.9462911334790298,
+    "median_in_zone_m": 956.22874575621
+   },
+   "old_stored": {
+    "together_m": 978.0,
+    "alone_m": 976.8,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 1.3,
+    "toward_other": false
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=control, source=B, method=SPI contact, d_over_z=10]",
+   "together_new_minus_old_m": -20.456245458767853
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "control",
+   "source": "B",
+   "method": "SPI thin sheet",
+   "d_over_z": 2,
+   "together_m": null,
+   "alone_m": 2034.467724087097,
+   "missed_together": true,
+   "missed_alone": false,
+   "error_together_m": null,
+   "interference_m": null,
+   "toward_other": null,
+   "together_detail": {
+    "in_zone": 0,
+    "missed": true,
+    "estimate_m": null,
+    "estimate_below_sensor_m": null,
+    "crest_easting_northing_m": null,
+    "crest_rel_se": null,
+    "crest_k_per_km": null,
+    "median_in_zone_m": null
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 2034.467724087097,
+    "estimate_below_sensor_m": 2114.467724087097,
+    "crest_easting_northing_m": [
+     1250.0,
+     1096.8888715184341
+    ],
+    "crest_rel_se": 0.0002169403130726915,
+    "crest_k_per_km": 0.946055793723924,
+    "median_in_zone_m": 2034.467724087097
+   },
+   "old_stored": {
+    "together_m": null,
+    "alone_m": 2034.0,
+    "missed_together": true,
+    "missed_alone": false,
+    "interference_m": null,
+    "toward_other": null
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=control, source=B, method=SPI thin sheet, d_over_z=2]",
+   "together_new_minus_old_m": null
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "control",
+   "source": "B",
+   "method": "SPI thin sheet",
+   "d_over_z": 3,
+   "together_m": 2165.3110149442573,
+   "alone_m": 2034.1899273692675,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -234.6889850557427,
+   "interference_m": 131.12108757498982,
+   "toward_other": false,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 2165.3110149442573,
+    "estimate_below_sensor_m": 2245.3110149442573,
+    "crest_easting_northing_m": [
+     1875.0,
+     997.977843891668
+    ],
+    "crest_rel_se": 0.0005521672211072326,
+    "crest_k_per_km": 0.8897665624822837,
+    "median_in_zone_m": 2165.3110149442573
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 2034.1899273692675,
+    "estimate_below_sensor_m": 2114.1899273692675,
+    "crest_easting_northing_m": [
+     1750.0,
+     1096.1341861567394
+    ],
+    "crest_rel_se": 0.0002191474422509755,
+    "crest_k_per_km": 0.9461756783271362,
+    "median_in_zone_m": 2034.1899273692675
+   },
+   "old_stored": {
+    "together_m": 2167.8,
+    "alone_m": 2033.8,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 134.0,
+    "toward_other": false
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=control, source=B, method=SPI thin sheet, d_over_z=3]",
+   "together_new_minus_old_m": -2.488985055742887
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "control",
+   "source": "B",
+   "method": "SPI thin sheet",
+   "d_over_z": 4,
+   "together_m": 2105.3669728225195,
+   "alone_m": 2033.956882028146,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -294.63302717748047,
+   "interference_m": 71.41009079437345,
+   "toward_other": false,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 2105.3669728225195,
+    "estimate_below_sensor_m": 2185.3669728225195,
+    "crest_easting_northing_m": [
+     2500.0,
+     1036.2675031740737
+    ],
+    "crest_rel_se": 0.00024211049563505028,
+    "crest_k_per_km": 0.9145480282670877,
+    "median_in_zone_m": 2105.3669728225195
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 2033.956882028146,
+    "estimate_below_sensor_m": 2113.956882028146,
+    "crest_easting_northing_m": [
+     2375.0,
+     1096.1478123964334
+    ],
+    "crest_rel_se": 0.00021791136758773772,
+    "crest_k_per_km": 0.946277243686404,
+    "median_in_zone_m": 2033.956882028146
+   },
+   "old_stored": {
+    "together_m": 2106.9,
+    "alone_m": 2033.5,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 73.3,
+    "toward_other": false
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=control, source=B, method=SPI thin sheet, d_over_z=4]",
+   "together_new_minus_old_m": -1.5330271774805624
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "control",
+   "source": "B",
+   "method": "SPI thin sheet",
+   "d_over_z": 6,
+   "together_m": 2054.190281871419,
+   "alone_m": 2034.0957564075698,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -345.80971812858115,
+   "interference_m": 20.094525463849095,
+   "toward_other": false,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 2054.190281871419,
+    "estimate_below_sensor_m": 2134.190281871419,
+    "crest_easting_northing_m": [
+     3625.0,
+     1075.38312953784
+    ],
+    "crest_rel_se": 0.00023526027602390961,
+    "crest_k_per_km": 0.9370042301584967,
+    "median_in_zone_m": 2054.190281871419
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 2034.0957564075698,
+    "estimate_below_sensor_m": 2114.0957564075698,
+    "crest_easting_northing_m": [
+     3625.0,
+     1096.5249673201458
+    ],
+    "crest_rel_se": 0.00021680868186689693,
+    "crest_k_per_km": 0.9462173201754136,
+    "median_in_zone_m": 2034.0957564075698
+   },
+   "old_stored": {
+    "together_m": 2054.5,
+    "alone_m": 2033.7,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 20.8,
+    "toward_other": false
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=control, source=B, method=SPI thin sheet, d_over_z=6]",
+   "together_new_minus_old_m": -0.309718128581153
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "control",
+   "source": "B",
+   "method": "SPI thin sheet",
+   "d_over_z": 10,
+   "together_m": 2036.451161452313,
+   "alone_m": 2033.9254901303357,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -363.54883854768696,
+   "interference_m": 2.52567132197737,
+   "toward_other": false,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 2036.451161452313,
+    "estimate_below_sensor_m": 2116.451161452313,
+    "crest_easting_northing_m": [
+     6000.0,
+     1093.331001087254
+    ],
+    "crest_rel_se": 0.0002228535282534789,
+    "crest_k_per_km": 0.9451363476637682,
+    "median_in_zone_m": 2036.451161452313
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 2033.9254901303357,
+    "estimate_below_sensor_m": 2113.9254901303357,
+    "crest_easting_northing_m": [
+     6000.0,
+     1096.2780465875971
+    ],
+    "crest_rel_se": 0.00021713227465817186,
+    "crest_k_per_km": 0.9462911334790298,
+    "median_in_zone_m": 2033.9254901303357
+   },
+   "old_stored": {
+    "together_m": 2036.1,
+    "alone_m": 2033.5,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 2.6,
+    "toward_other": false
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=control, source=B, method=SPI thin sheet, d_over_z=10]",
+   "together_new_minus_old_m": 0.35116145231313567
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "control",
+   "source": "B",
+   "method": "SPI horizontal cylinder",
+   "d_over_z": 2,
+   "together_m": null,
+   "alone_m": 3103.214060123305,
+   "missed_together": true,
+   "missed_alone": false,
+   "error_together_m": null,
+   "interference_m": null,
+   "toward_other": null,
+   "together_detail": {
+    "in_zone": 0,
+    "missed": true,
+    "estimate_m": null,
+    "estimate_below_sensor_m": null,
+    "crest_easting_northing_m": null,
+    "crest_rel_se": null,
+    "crest_k_per_km": null,
+    "median_in_zone_m": null
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 3103.214060123305,
+    "estimate_below_sensor_m": 3183.214060123305,
+    "crest_easting_northing_m": [
+     1250.0,
+     1062.0938321684591
+    ],
+    "crest_rel_se": 0.002179730275406316,
+    "crest_k_per_km": 0.946055793723924,
+    "median_in_zone_m": 3103.214060123305
+   },
+   "old_stored": {
+    "together_m": null,
+    "alone_m": 3091.1,
+    "missed_together": true,
+    "missed_alone": false,
+    "interference_m": null,
+    "toward_other": null
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=control, source=B, method=SPI horizontal cylinder, d_over_z=2]",
+   "together_new_minus_old_m": null
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "control",
+   "source": "B",
+   "method": "SPI horizontal cylinder",
+   "d_over_z": 3,
+   "together_m": 3299.426697490325,
+   "alone_m": 3102.7617570971343,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": 899.4266974903248,
+   "interference_m": 196.6649403931906,
+   "toward_other": false,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 3299.426697490325,
+    "estimate_below_sensor_m": 3379.426697490325,
+    "crest_easting_northing_m": [
+     1875.0,
+     995.4538420535833
+    ],
+    "crest_rel_se": 0.0011248817070827616,
+    "crest_k_per_km": 0.8897665624822837,
+    "median_in_zone_m": 3299.426697490325
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 3102.7617570971343,
+    "estimate_below_sensor_m": 3182.7617570971343,
+    "crest_easting_northing_m": [
+     1750.0,
+     1060.4065758830461
+    ],
+    "crest_rel_se": 0.002189209078607784,
+    "crest_k_per_km": 0.9461756783271362,
+    "median_in_zone_m": 3102.7617570971343
+   },
+   "old_stored": {
+    "together_m": 3291.7,
+    "alone_m": 3090.7,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 201.0,
+    "toward_other": false
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=control, source=B, method=SPI horizontal cylinder, d_over_z=3]",
+   "together_new_minus_old_m": 7.726697490325023
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "control",
+   "source": "B",
+   "method": "SPI horizontal cylinder",
+   "d_over_z": 4,
+   "together_m": 3208.738477780521,
+   "alone_m": 3102.414029269038,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": 808.738477780521,
+   "interference_m": 106.32444851148284,
+   "toward_other": false,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 3208.738477780521,
+    "estimate_below_sensor_m": 3288.738477780521,
+    "crest_easting_northing_m": [
+     2500.0,
+     1081.1164457437283
+    ],
+    "crest_rel_se": 0.0017021018313198365,
+    "crest_k_per_km": 0.9145480282670877,
+    "median_in_zone_m": 3208.738477780521
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 3102.414029269038,
+    "estimate_below_sensor_m": 3182.414029269038,
+    "crest_easting_northing_m": [
+     2375.0,
+     1060.4371029063814
+    ],
+    "crest_rel_se": 0.002187942039900652,
+    "crest_k_per_km": 0.946277243686404,
+    "median_in_zone_m": 3102.414029269038
+   },
+   "old_stored": {
+    "together_m": 3200.3,
+    "alone_m": 3090.3,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 110.0,
+    "toward_other": false
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=control, source=B, method=SPI horizontal cylinder, d_over_z=4]",
+   "together_new_minus_old_m": 8.43847778052077
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "control",
+   "source": "B",
+   "method": "SPI horizontal cylinder",
+   "d_over_z": 6,
+   "together_m": 3131.2616939354984,
+   "alone_m": 3102.640252601765,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": 731.2616939354984,
+   "interference_m": 28.6214413337334,
+   "toward_other": false,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 3131.2616939354984,
+    "estimate_below_sensor_m": 3211.2616939354984,
+    "crest_easting_northing_m": [
+     3625.0,
+     1014.0263477467221
+    ],
+    "crest_rel_se": 0.002393821974237055,
+    "crest_k_per_km": 0.9370042301584967,
+    "median_in_zone_m": 3131.2616939354984
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 3102.640252601765,
+    "estimate_below_sensor_m": 3182.640252601765,
+    "crest_easting_northing_m": [
+     3625.0,
+     1061.28030257867
+    ],
+    "crest_rel_se": 0.002183185483781206,
+    "crest_k_per_km": 0.9462173201754136,
+    "median_in_zone_m": 3102.640252601765
+   },
+   "old_stored": {
+    "together_m": 3121.7,
+    "alone_m": 3090.5,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 31.2,
+    "toward_other": false
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=control, source=B, method=SPI horizontal cylinder, d_over_z=6]",
+   "together_new_minus_old_m": 9.561693935498624
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "control",
+   "source": "B",
+   "method": "SPI horizontal cylinder",
+   "d_over_z": 10,
+   "together_m": 3105.9950499257975,
+   "alone_m": 3102.373550849347,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": 705.9950499257975,
+   "interference_m": 3.6214990764506183,
+   "toward_other": false,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 3105.9950499257975,
+    "estimate_below_sensor_m": 3185.9950499257975,
+    "crest_easting_northing_m": [
+     6000.0,
+     1054.1386838078397
+    ],
+    "crest_rel_se": 0.002213805850308847,
+    "crest_k_per_km": 0.9451363476637682,
+    "median_in_zone_m": 3105.9950499257975
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 3102.373550849347,
+    "estimate_below_sensor_m": 3182.373550849347,
+    "crest_easting_northing_m": [
+     6000.0,
+     1060.7282846220264
+    ],
+    "crest_rel_se": 0.002185929512815821,
+    "crest_k_per_km": 0.9462911334790298,
+    "median_in_zone_m": 3102.373550849347
+   },
+   "old_stored": {
+    "together_m": 3094.1,
+    "alone_m": 3090.3,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 3.9,
+    "toward_other": false
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=control, source=B, method=SPI horizontal cylinder, d_over_z=10]",
+   "together_new_minus_old_m": 11.895049925797593
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "realistic",
+   "source": "A",
+   "method": "SPI contact",
+   "d_over_z": 2,
+   "together_m": 555.8723472282929,
+   "alone_m": 432.39136135606304,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -644.1276527717071,
+   "interference_m": 123.4809858722299,
+   "toward_other": true,
+   "together_detail": {
+    "in_zone": 2,
+    "missed": false,
+    "estimate_m": 555.8723472282929,
+    "estimate_below_sensor_m": 635.8723472282929,
+    "crest_easting_northing_m": [
+     -1499.8469338537707,
+     625.1530661462292
+    ],
+    "crest_rel_se": 0.048428234918066575,
+    "crest_k_per_km": 1.5345782427876322,
+    "median_in_zone_m": 852.2460562430393
+   },
+   "alone_detail": {
+    "in_zone": 2,
+    "missed": false,
+    "estimate_m": 432.39136135606304,
+    "estimate_below_sensor_m": 512.391361356063,
+    "crest_easting_northing_m": [
+     -1499.6415837310278,
+     625.3584162689722
+    ],
+    "crest_rel_se": 0.08803383680550288,
+    "crest_k_per_km": 1.8576342489097817,
+    "median_in_zone_m": 429.2497612830738
+   },
+   "old_stored": {
+    "together_m": 571.6,
+    "alone_m": 458.3,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 113.3,
+    "toward_other": true
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=realistic, source=A, method=SPI contact, d_over_z=2]",
+   "together_new_minus_old_m": -15.727652771707085
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "realistic",
+   "source": "A",
+   "method": "SPI contact",
+   "d_over_z": 3,
+   "together_m": 509.31652528369364,
+   "alone_m": 426.35805675952497,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -690.6834747163064,
+   "interference_m": 82.95846852416867,
+   "toward_other": true,
+   "together_detail": {
+    "in_zone": 2,
+    "missed": false,
+    "estimate_m": 509.31652528369364,
+    "estimate_below_sensor_m": 589.3165252836936,
+    "crest_easting_northing_m": [
+     -1685.1901170181586,
+     689.8098829818413
+    ],
+    "crest_rel_se": 0.05986661708819406,
+    "crest_k_per_km": 1.6104518430683332,
+    "median_in_zone_m": 510.11075660888963
+   },
+   "alone_detail": {
+    "in_zone": 3,
+    "missed": false,
+    "estimate_m": 426.35805675952497,
+    "estimate_below_sensor_m": 506.35805675952497,
+    "crest_easting_northing_m": [
+     -1669.640309030055,
+     705.359690969945
+    ],
+    "crest_rel_se": 0.08899882048940713,
+    "crest_k_per_km": 1.8571525459657414,
+    "median_in_zone_m": 435.34619670517736
+   },
+   "old_stored": {
+    "together_m": 540.9,
+    "alone_m": 458.5,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 82.5,
+    "toward_other": true
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=realistic, source=A, method=SPI contact, d_over_z=3]",
+   "together_new_minus_old_m": -31.58347471630634
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "realistic",
+   "source": "A",
+   "method": "SPI contact",
+   "d_over_z": 4,
+   "together_m": 460.8156043836218,
+   "alone_m": 415.35330656286743,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -739.1843956163782,
+   "interference_m": 45.46229782075437,
+   "toward_other": true,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 460.8156043836218,
+    "estimate_below_sensor_m": 540.8156043836218,
+    "crest_easting_northing_m": [
+     -2280.944343480796,
+     594.0556565192039
+    ],
+    "crest_rel_se": 0.07502397857171884,
+    "crest_k_per_km": 1.7429602689535877,
+    "median_in_zone_m": 460.8156043836218
+   },
+   "alone_detail": {
+    "in_zone": 2,
+    "missed": false,
+    "estimate_m": 415.35330656286743,
+    "estimate_below_sensor_m": 495.35330656286743,
+    "crest_easting_northing_m": [
+     -2270.999357105567,
+     604.0006428944328
+    ],
+    "crest_rel_se": 0.09702138578320099,
+    "crest_k_per_km": 1.8887773825886025,
+    "median_in_zone_m": 510.51283624563405
+   },
+   "old_stored": {
+    "together_m": 493.7,
+    "alone_m": 449.4,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 44.3,
+    "toward_other": true
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=realistic, source=A, method=SPI contact, d_over_z=4]",
+   "together_new_minus_old_m": -32.884395616378185
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "realistic",
+   "source": "A",
+   "method": "SPI contact",
+   "d_over_z": 6,
+   "together_m": 429.6873714915804,
+   "alone_m": 414.9271581825553,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -770.3126285084196,
+   "interference_m": 14.760213309025119,
+   "toward_other": true,
+   "together_detail": {
+    "in_zone": 3,
+    "missed": false,
+    "estimate_m": 429.6873714915804,
+    "estimate_below_sensor_m": 509.6873714915804,
+    "crest_easting_northing_m": [
+     -3642.261742084391,
+     607.7382579156091
+    ],
+    "crest_rel_se": 0.08801930650762975,
+    "crest_k_per_km": 1.861018084733067,
+    "median_in_zone_m": 626.9943675594334
+   },
+   "alone_detail": {
+    "in_zone": 3,
+    "missed": false,
+    "estimate_m": 414.9271581825553,
+    "estimate_below_sensor_m": 494.9271581825553,
+    "crest_easting_northing_m": [
+     -3640.4404186056718,
+     609.5595813943283
+    ],
+    "crest_rel_se": 0.0964020661601387,
+    "crest_k_per_km": 1.9094859796516133,
+    "median_in_zone_m": 604.4612757572731
+   },
+   "old_stored": {
+    "together_m": 457.3,
+    "alone_m": 443.7,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 13.6,
+    "toward_other": true
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=realistic, source=A, method=SPI contact, d_over_z=6]",
+   "together_new_minus_old_m": -27.61262850841962
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "realistic",
+   "source": "A",
+   "method": "SPI contact",
+   "d_over_z": 10,
+   "together_m": 423.88628236373023,
+   "alone_m": 435.7307950090019,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -776.1137176362697,
+   "interference_m": -11.844512645271664,
+   "toward_other": false,
+   "together_detail": {
+    "in_zone": 2,
+    "missed": false,
+    "estimate_m": 423.88628236373023,
+    "estimate_below_sensor_m": 503.88628236373023,
+    "crest_easting_northing_m": [
+     -5777.855490975655,
+     597.1445090243449
+    ],
+    "crest_rel_se": 0.09613247589730982,
+    "crest_k_per_km": 1.8554418373184962,
+    "median_in_zone_m": 511.5238210499839
+   },
+   "alone_detail": {
+    "in_zone": 2,
+    "missed": false,
+    "estimate_m": 435.7307950090019,
+    "estimate_below_sensor_m": 515.7307950090019,
+    "crest_easting_northing_m": [
+     -5750.0,
+     605.5592190411779
+    ],
+    "crest_rel_se": 0.031621308849376646,
+    "crest_k_per_km": 1.8648470307820997,
+    "median_in_zone_m": 516.1099730059677
+   },
+   "old_stored": {
+    "together_m": 459.0,
+    "alone_m": 456.2,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 2.7,
+    "toward_other": true
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=realistic, source=A, method=SPI contact, d_over_z=10]",
+   "together_new_minus_old_m": -35.11371763626977
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "realistic",
+   "source": "A",
+   "method": "SPI thin sheet",
+   "d_over_z": 2,
+   "together_m": 1293.9226210025079,
+   "alone_m": 1039.9109636915507,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": 93.92262100250787,
+   "interference_m": 254.01165731095716,
+   "toward_other": true,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 1293.9226210025079,
+    "estimate_below_sensor_m": 1373.9226210025079,
+    "crest_easting_northing_m": [
+     -1493.0533443752108,
+     631.9466556247892
+    ],
+    "crest_rel_se": 0.02074161382665599,
+    "crest_k_per_km": 1.5345782427876322,
+    "median_in_zone_m": 1293.9226210025079
+   },
+   "alone_detail": {
+    "in_zone": 2,
+    "missed": false,
+    "estimate_m": 1039.9109636915507,
+    "estimate_below_sensor_m": 1119.9109636915507,
+    "crest_easting_northing_m": [
+     -1492.7966120642477,
+     632.2033879357523
+    ],
+    "crest_rel_se": 0.017389026211865513,
+    "crest_k_per_km": 1.8576342489097817,
+    "median_in_zone_m": 1028.0270795286974
+   },
+   "old_stored": {
+    "together_m": 1223.3,
+    "alone_m": 996.6,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 226.7,
+    "toward_other": true
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=realistic, source=A, method=SPI thin sheet, d_over_z=2]",
+   "together_new_minus_old_m": 70.62262100250791
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "realistic",
+   "source": "A",
+   "method": "SPI thin sheet",
+   "d_over_z": 3,
+   "together_m": 1165.706278809199,
+   "alone_m": 1011.4242464084789,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -34.29372119080108,
+   "interference_m": 154.28203240072003,
+   "toward_other": true,
+   "together_detail": {
+    "in_zone": 2,
+    "missed": false,
+    "estimate_m": 1165.706278809199,
+    "estimate_below_sensor_m": 1245.706278809199,
+    "crest_easting_northing_m": [
+     -1808.5006123411447,
+     566.4993876588553
+    ],
+    "crest_rel_se": 0.02021744414740458,
+    "crest_k_per_km": 1.6104518430683332,
+    "median_in_zone_m": 1177.391419012571
+   },
+   "alone_detail": {
+    "in_zone": 3,
+    "missed": false,
+    "estimate_m": 1011.4242464084789,
+    "estimate_below_sensor_m": 1091.424246408479,
+    "crest_easting_northing_m": [
+     -1748.9056717016176,
+     626.0943282983823
+    ],
+    "crest_rel_se": 0.01618195300528135,
+    "crest_k_per_km": 1.8571525459657414,
+    "median_in_zone_m": 1034.6092346163364
+   },
+   "old_stored": {
+    "together_m": 1161.9,
+    "alone_m": 996.9,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 165.0,
+    "toward_other": true
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=realistic, source=A, method=SPI thin sheet, d_over_z=3]",
+   "together_new_minus_old_m": 3.8062788091988295
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "realistic",
+   "source": "A",
+   "method": "SPI thin sheet",
+   "d_over_z": 4,
+   "together_m": 1090.7689221068515,
+   "alone_m": 998.3564658352336,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -109.2310778931485,
+   "interference_m": 92.41245627161788,
+   "toward_other": true,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 1090.7689221068515,
+    "estimate_below_sensor_m": 1170.7689221068515,
+    "crest_easting_northing_m": [
+     -2340.8912034595837,
+     534.1087965404165
+    ],
+    "crest_rel_se": 0.011782710562736705,
+    "crest_k_per_km": 1.7429602689535877,
+    "median_in_zone_m": 1090.7689221068515
+   },
+   "alone_detail": {
+    "in_zone": 2,
+    "missed": false,
+    "estimate_m": 998.3564658352336,
+    "estimate_below_sensor_m": 1078.3564658352336,
+    "crest_easting_northing_m": [
+     -2307.5799284171962,
+     567.4200715828036
+    ],
+    "crest_rel_se": 0.009174848131674858,
+    "crest_k_per_km": 1.8887773825886025,
+    "median_in_zone_m": 1189.789560026201
+   },
+   "old_stored": {
+    "together_m": 1067.5,
+    "alone_m": 978.9,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 88.6,
+    "toward_other": true
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=realistic, source=A, method=SPI thin sheet, d_over_z=4]",
+   "together_new_minus_old_m": 23.268922106851505
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "realistic",
+   "source": "A",
+   "method": "SPI thin sheet",
+   "d_over_z": 6,
+   "together_m": 1032.5007871570003,
+   "alone_m": 1000.6801980712698,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -167.49921284299967,
+   "interference_m": 31.82058908573049,
+   "toward_other": true,
+   "together_detail": {
+    "in_zone": 3,
+    "missed": false,
+    "estimate_m": 1032.5007871570003,
+    "estimate_below_sensor_m": 1112.5007871570003,
+    "crest_easting_northing_m": [
+     -3670.2549197338567,
+     579.7450802661432
+    ],
+    "crest_rel_se": 0.015215303006689282,
+    "crest_k_per_km": 1.861018084733067,
+    "median_in_zone_m": 1390.9630866757736
+   },
+   "alone_detail": {
+    "in_zone": 3,
+    "missed": false,
+    "estimate_m": 1000.6801980712698,
+    "estimate_below_sensor_m": 1080.6801980712698,
+    "crest_easting_northing_m": [
+     -3663.9819649128094,
+     586.0180350871905
+    ],
+    "crest_rel_se": 0.014404896619022091,
+    "crest_k_per_km": 1.9094859796516133,
+    "median_in_zone_m": 1366.830242589636
+   },
+   "old_stored": {
+    "together_m": 994.7,
+    "alone_m": 967.4,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 27.3,
+    "toward_other": true
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=realistic, source=A, method=SPI thin sheet, d_over_z=6]",
+   "together_new_minus_old_m": 37.800787157000286
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "realistic",
+   "source": "A",
+   "method": "SPI thin sheet",
+   "d_over_z": 10,
+   "together_m": 1012.6586166964055,
+   "alone_m": 1017.9562250906176,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -187.3413833035945,
+   "interference_m": -5.297608394212148,
+   "toward_other": false,
+   "together_detail": {
+    "in_zone": 2,
+    "missed": false,
+    "estimate_m": 1012.6586166964055,
+    "estimate_below_sensor_m": 1092.6586166964055,
+    "crest_easting_northing_m": [
+     -5825.783373047259,
+     549.2166269527405
+    ],
+    "crest_rel_se": 0.010524951924635694,
+    "crest_k_per_km": 1.8554418373184962,
+    "median_in_zone_m": 1190.675214095049
+   },
+   "alone_detail": {
+    "in_zone": 2,
+    "missed": false,
+    "estimate_m": 1017.9562250906176,
+    "estimate_below_sensor_m": 1097.9562250906176,
+    "crest_easting_northing_m": [
+     -5750.0,
+     554.3753209482168
+    ],
+    "crest_rel_se": 0.015304658579406315,
+    "crest_k_per_km": 1.8648470307820997,
+    "median_in_zone_m": 1191.1728949047442
+   },
+   "old_stored": {
+    "together_m": 997.9,
+    "alone_m": 992.5,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 5.4,
+    "toward_other": true
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=realistic, source=A, method=SPI thin sheet, d_over_z=10]",
+   "together_new_minus_old_m": 14.758616696405511
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "realistic",
+   "source": "A",
+   "method": "SPI horizontal cylinder",
+   "d_over_z": 2,
+   "together_m": 2018.8394309105397,
+   "alone_m": 1643.9346940119433,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": 818.8394309105397,
+   "interference_m": 374.9047368985964,
+   "toward_other": true,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 2018.8394309105397,
+    "estimate_below_sensor_m": 2098.8394309105397,
+    "crest_easting_northing_m": [
+     -1482.3648153108688,
+     642.635184689131
+    ],
+    "crest_rel_se": 0.02653434526081674,
+    "crest_k_per_km": 1.5345782427876322,
+    "median_in_zone_m": 2018.8394309105397
+   },
+   "alone_detail": {
+    "in_zone": 2,
+    "missed": false,
+    "estimate_m": 1643.9346940119433,
+    "estimate_below_sensor_m": 1723.9346940119433,
+    "crest_easting_northing_m": [
+     -1482.1058330824847,
+     642.8941669175152
+    ],
+    "crest_rel_se": 0.024405010042002927,
+    "crest_k_per_km": 1.8576342489097817,
+    "median_in_zone_m": 1618.950344596538
+   },
+   "old_stored": {
+    "together_m": 1874.9,
+    "alone_m": 1535.0,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 340.0,
+    "toward_other": true
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=realistic, source=A, method=SPI horizontal cylinder, d_over_z=2]",
+   "together_new_minus_old_m": 143.9394309105396
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "realistic",
+   "source": "A",
+   "method": "SPI horizontal cylinder",
+   "d_over_z": 3,
+   "together_m": null,
+   "alone_m": 1609.8112371382826,
+   "missed_together": true,
+   "missed_alone": false,
+   "error_together_m": null,
+   "interference_m": null,
+   "toward_other": null,
+   "together_detail": {
+    "in_zone": 0,
+    "missed": true,
+    "estimate_m": null,
+    "estimate_below_sensor_m": null,
+    "crest_easting_northing_m": null,
+    "crest_rel_se": null,
+    "crest_k_per_km": null,
+    "median_in_zone_m": null
+   },
+   "alone_detail": {
+    "in_zone": 2,
+    "missed": false,
+    "estimate_m": 1609.8112371382826,
+    "estimate_below_sensor_m": 1689.8112371382826,
+    "crest_easting_northing_m": [
+     -1918.9738748004766,
+     706.0261251995234
+    ],
+    "crest_rel_se": 0.028295536095308847,
+    "crest_k_per_km": 1.809509642251953,
+    "median_in_zone_m": 1869.3163026521713
+   },
+   "old_stored": {
+    "together_m": 1782.8,
+    "alone_m": 1535.4,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 247.5,
+    "toward_other": true
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=realistic, source=A, method=SPI horizontal cylinder, d_over_z=3]",
+   "together_new_minus_old_m": null
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "realistic",
+   "source": "A",
+   "method": "SPI horizontal cylinder",
+   "d_over_z": 4,
+   "together_m": 1696.6684116127385,
+   "alone_m": 1573.0801407691704,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": 496.6684116127385,
+   "interference_m": 123.58827084356813,
+   "toward_other": true,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 1696.6684116127385,
+    "estimate_below_sensor_m": 1776.6684116127385,
+    "crest_easting_northing_m": [
+     -2445.238035116813,
+     429.76196488318703
+    ],
+    "crest_rel_se": 0.02823181759237766,
+    "crest_k_per_km": 1.7429602689535877,
+    "median_in_zone_m": 1696.6684116127385
+   },
+   "alone_detail": {
+    "in_zone": 2,
+    "missed": false,
+    "estimate_m": 1573.0801407691704,
+    "estimate_below_sensor_m": 1653.0801407691704,
+    "crest_easting_northing_m": [
+     -2373.442564680136,
+     501.55743531986394
+    ],
+    "crest_rel_se": 0.021347172053715197,
+    "crest_k_per_km": 1.8887773825886025,
+    "median_in_zone_m": 1851.9888481240746
+   },
+   "old_stored": {
+    "together_m": 1641.2,
+    "alone_m": 1508.3,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 132.9,
+    "toward_other": true
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=realistic, source=A, method=SPI horizontal cylinder, d_over_z=4]",
+   "together_new_minus_old_m": 55.468411612738464
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "realistic",
+   "source": "A",
+   "method": "SPI horizontal cylinder",
+   "d_over_z": 6,
+   "together_m": 1627.7533996797367,
+   "alone_m": 1582.0868826721774,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": 427.75339967973673,
+   "interference_m": 45.66651700755938,
+   "toward_other": true,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 1627.7533996797367,
+    "estimate_below_sensor_m": 1707.7533996797367,
+    "crest_easting_northing_m": [
+     -3721.2755173985993,
+     528.7244826014006
+    ],
+    "crest_rel_se": 0.02528743414018599,
+    "crest_k_per_km": 1.861018084733067,
+    "median_in_zone_m": 1627.7533996797367
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 1582.0868826721774,
+    "estimate_below_sensor_m": 1662.0868826721774,
+    "crest_easting_northing_m": [
+     -3707.521330626709,
+     542.478669373291
+    ],
+    "crest_rel_se": 0.02345317092254985,
+    "crest_k_per_km": 1.9094859796516133,
+    "median_in_zone_m": 1582.0868826721774
+   },
+   "old_stored": {
+    "together_m": 1532.0,
+    "alone_m": 1491.1,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 40.9,
+    "toward_other": true
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=realistic, source=A, method=SPI horizontal cylinder, d_over_z=6]",
+   "together_new_minus_old_m": 95.75339967973673
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "realistic",
+   "source": "A",
+   "method": "SPI horizontal cylinder",
+   "d_over_z": 10,
+   "together_m": 1587.0967675284744,
+   "alone_m": 1583.0101579324416,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": 387.0967675284744,
+   "interference_m": 4.086609596032758,
+   "toward_other": true,
+   "together_detail": {
+    "in_zone": 2,
+    "missed": false,
+    "estimate_m": 1587.0967675284744,
+    "estimate_below_sensor_m": 1667.0967675284744,
+    "crest_easting_northing_m": [
+     -5911.499543019169,
+     463.50045698083045
+    ],
+    "crest_rel_se": 0.02155530120011268,
+    "crest_k_per_km": 1.8554418373184962,
+    "median_in_zone_m": 1852.4544242905458
+   },
+   "alone_detail": {
+    "in_zone": 2,
+    "missed": false,
+    "estimate_m": 1583.0101579324416,
+    "estimate_below_sensor_m": 1663.0101579324416,
+    "crest_easting_northing_m": [
+     -5750.0,
+     468.2991011095089
+    ],
+    "crest_rel_se": 0.026558612115369154,
+    "crest_k_per_km": 1.8648470307820997,
+    "median_in_zone_m": 1848.373439741194
+   },
+   "old_stored": {
+    "together_m": 1536.9,
+    "alone_m": 1528.7,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 8.2,
+    "toward_other": true
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=realistic, source=A, method=SPI horizontal cylinder, d_over_z=10]",
+   "together_new_minus_old_m": 50.19676752847431
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "realistic",
+   "source": "B",
+   "method": "SPI contact",
+   "d_over_z": 2,
+   "together_m": 1040.4872562929902,
+   "alone_m": 954.8711484444484,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -1359.5127437070098,
+   "interference_m": 85.61610784854179,
+   "toward_other": false,
+   "together_detail": {
+    "in_zone": 2,
+    "missed": false,
+    "estimate_m": 1040.4872562929902,
+    "estimate_below_sensor_m": 1120.4872562929902,
+    "crest_easting_northing_m": [
+     1372.4383517256438,
+     1250.0
+    ],
+    "crest_rel_se": 0.01227297910061818,
+    "crest_k_per_km": 0.9171810790056629,
+    "median_in_zone_m": 1301.9220850765255
+   },
+   "alone_detail": {
+    "in_zone": 2,
+    "missed": false,
+    "estimate_m": 954.8711484444484,
+    "estimate_below_sensor_m": 1034.8711484444484,
+    "crest_easting_northing_m": [
+     1375.8679214626254,
+     1250.0
+    ],
+    "crest_rel_se": 0.009401673524942755,
+    "crest_k_per_km": 0.9743635674326402,
+    "median_in_zone_m": 1221.5476778614384
+   },
+   "old_stored": {
+    "together_m": 1010.3,
+    "alone_m": 946.3,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 64.0,
+    "toward_other": false
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=realistic, source=B, method=SPI contact, d_over_z=2]",
+   "together_new_minus_old_m": 30.18725629299024
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "realistic",
+   "source": "B",
+   "method": "SPI contact",
+   "d_over_z": 3,
+   "together_m": 1015.7066880415655,
+   "alone_m": 963.5786854286448,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -1384.2933119584345,
+   "interference_m": 52.12800261292068,
+   "toward_other": false,
+   "together_detail": {
+    "in_zone": 2,
+    "missed": false,
+    "estimate_m": 1015.7066880415655,
+    "estimate_below_sensor_m": 1095.7066880415655,
+    "crest_easting_northing_m": [
+     2087.637415064162,
+     1212.6374150641616
+    ],
+    "crest_rel_se": 0.019978072441663733,
+    "crest_k_per_km": 0.8899725051458224,
+    "median_in_zone_m": 1022.9059596625549
+   },
+   "alone_detail": {
+    "in_zone": 2,
+    "missed": false,
+    "estimate_m": 963.5786854286448,
+    "estimate_below_sensor_m": 1043.5786854286448,
+    "crest_easting_northing_m": [
+     1500.0,
+     1093.7803478299304
+    ],
+    "crest_rel_se": 0.00550465977949575,
+    "crest_k_per_km": 0.9510737537359477,
+    "median_in_zone_m": 955.5350552044358
+   },
+   "old_stored": {
+    "together_m": 969.5,
+    "alone_m": 971.4,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": -2.0,
+    "toward_other": true
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=realistic, source=B, method=SPI contact, d_over_z=3]",
+   "together_new_minus_old_m": 46.206688041565485
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "realistic",
+   "source": "B",
+   "method": "SPI contact",
+   "d_over_z": 4,
+   "together_m": 994.0964264272445,
+   "alone_m": 938.1064936472095,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -1405.9035735727555,
+   "interference_m": 55.98993278003502,
+   "toward_other": false,
+   "together_detail": {
+    "in_zone": 3,
+    "missed": false,
+    "estimate_m": 994.0964264272445,
+    "estimate_below_sensor_m": 1074.0964264272445,
+    "crest_easting_northing_m": [
+     2375.0,
+     993.1919086402324
+    ],
+    "crest_rel_se": 0.007428859044100899,
+    "crest_k_per_km": 0.9196889718630584,
+    "median_in_zone_m": 1153.8517113915705
+   },
+   "alone_detail": {
+    "in_zone": 3,
+    "missed": false,
+    "estimate_m": 938.1064936472095,
+    "estimate_below_sensor_m": 1018.1064936472095,
+    "crest_easting_northing_m": [
+     2252.1513261494392,
+     1127.1513261494392
+    ],
+    "crest_rel_se": 0.02343402297298869,
+    "crest_k_per_km": 0.9544246220930463,
+    "median_in_zone_m": 1286.8837968120401
+   },
+   "old_stored": {
+    "together_m": 1007.3,
+    "alone_m": 967.8,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 39.6,
+    "toward_other": false
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=realistic, source=B, method=SPI contact, d_over_z=4]",
+   "together_new_minus_old_m": -13.203573572755431
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "realistic",
+   "source": "B",
+   "method": "SPI contact",
+   "d_over_z": 6,
+   "together_m": 946.2494873742098,
+   "alone_m": 935.8547256286734,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -1453.7505126257902,
+   "interference_m": 10.39476174553647,
+   "toward_other": false,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 946.2494873742098,
+    "estimate_below_sensor_m": 1026.2494873742098,
+    "crest_easting_northing_m": [
+     3615.813238575009,
+     1115.8132385750089
+    ],
+    "crest_rel_se": 0.02292664712344507,
+    "crest_k_per_km": 0.9463954674568757,
+    "median_in_zone_m": 946.2494873742098
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 935.8547256286734,
+    "estimate_below_sensor_m": 1015.8547256286734,
+    "crest_easting_northing_m": [
+     3617.72857128214,
+     1117.7285712821401
+    ],
+    "crest_rel_se": 0.023325663590697092,
+    "crest_k_per_km": 0.9556484195078536,
+    "median_in_zone_m": 935.8547256286734
+   },
+   "old_stored": {
+    "together_m": 976.6,
+    "alone_m": 966.4,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 10.2,
+    "toward_other": false
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=realistic, source=B, method=SPI contact, d_over_z=6]",
+   "together_new_minus_old_m": -30.350512625790202
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "realistic",
+   "source": "B",
+   "method": "SPI contact",
+   "d_over_z": 10,
+   "together_m": 942.9083917751383,
+   "alone_m": 941.570779293548,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -1457.0916082248618,
+   "interference_m": 1.3376124815903268,
+   "toward_other": false,
+   "together_detail": {
+    "in_zone": 7,
+    "missed": false,
+    "estimate_m": 942.9083917751383,
+    "estimate_below_sensor_m": 1022.9083917751383,
+    "crest_easting_northing_m": [
+     5755.08287160021,
+     1130.0828716002093
+    ],
+    "crest_rel_se": 0.022663330167505342,
+    "crest_k_per_km": 0.950651528532722,
+    "median_in_zone_m": 1305.8153287163996
+   },
+   "alone_detail": {
+    "in_zone": 7,
+    "missed": false,
+    "estimate_m": 941.570779293548,
+    "estimate_below_sensor_m": 1021.570779293548,
+    "crest_easting_northing_m": [
+     5755.562315341022,
+     1130.562315341022
+    ],
+    "crest_rel_se": 0.02270084187329887,
+    "crest_k_per_km": 0.9518485764996862,
+    "median_in_zone_m": 1304.9776002231
+   },
+   "old_stored": {
+    "together_m": 971.9,
+    "alone_m": 970.6,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 1.3,
+    "toward_other": false
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=realistic, source=B, method=SPI contact, d_over_z=10]",
+   "together_new_minus_old_m": -28.991608224861693
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "realistic",
+   "source": "B",
+   "method": "SPI thin sheet",
+   "d_over_z": 2,
+   "together_m": 2201.417727646715,
+   "alone_m": 2032.5451897541725,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -198.58227235328513,
+   "interference_m": 168.87253789254237,
+   "toward_other": false,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 2201.417727646715,
+    "estimate_below_sensor_m": 2281.417727646715,
+    "crest_easting_northing_m": [
+     1362.9038052529836,
+     1250.0
+    ],
+    "crest_rel_se": 0.014202090528553098,
+    "crest_k_per_km": 0.9171810790056629,
+    "median_in_zone_m": 2201.417727646715
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 2032.5451897541725,
+    "estimate_below_sensor_m": 2112.5451897541725,
+    "crest_easting_northing_m": [
+     1376.954424724127,
+     1250.0
+    ],
+    "crest_rel_se": 0.008995840193018996,
+    "crest_k_per_km": 0.9743635674326402,
+    "median_in_zone_m": 2032.5451897541725
+   },
+   "old_stored": {
+    "together_m": 2100.6,
+    "alone_m": 1972.6,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 128.0,
+    "toward_other": false
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=realistic, source=B, method=SPI thin sheet, d_over_z=2]",
+   "together_new_minus_old_m": 100.81772764671496
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "realistic",
+   "source": "B",
+   "method": "SPI thin sheet",
+   "d_over_z": 3,
+   "together_m": 2173.336687374811,
+   "alone_m": 2044.5670709242831,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -226.66331262518906,
+   "interference_m": 128.7696164505278,
+   "toward_other": false,
+   "together_detail": {
+    "in_zone": 2,
+    "missed": false,
+    "estimate_m": 2173.336687374811,
+    "estimate_below_sensor_m": 2253.336687374811,
+    "crest_easting_northing_m": [
+     1986.728895385841,
+     1111.728895385841
+    ],
+    "crest_rel_se": 0.005085252993355143,
+    "crest_k_per_km": 0.8899725051458224,
+    "median_in_zone_m": 2175.474193899753
+   },
+   "alone_detail": {
+    "in_zone": 2,
+    "missed": false,
+    "estimate_m": 2044.5670709242831,
+    "estimate_below_sensor_m": 2124.567070924283,
+    "crest_easting_northing_m": [
+     1500.0,
+     1003.697915899299
+    ],
+    "crest_rel_se": 0.006571123529484355,
+    "crest_k_per_km": 0.9510737537359477,
+    "median_in_zone_m": 2043.0169956066482
+   },
+   "old_stored": {
+    "together_m": 2019.0,
+    "alone_m": 2022.9,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": -3.9,
+    "toward_other": true
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=realistic, source=B, method=SPI thin sheet, d_over_z=3]",
+   "together_new_minus_old_m": 154.33668737481094
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "realistic",
+   "source": "B",
+   "method": "SPI thin sheet",
+   "d_over_z": 4,
+   "together_m": 2108.9225038608497,
+   "alone_m": 2033.763322076447,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -291.0774961391503,
+   "interference_m": 75.15918178440279,
+   "toward_other": false,
+   "together_detail": {
+    "in_zone": 2,
+    "missed": false,
+    "estimate_m": 2108.9225038608497,
+    "estimate_below_sensor_m": 2188.9225038608497,
+    "crest_easting_northing_m": [
+     2375.0,
+     973.1003875154483
+    ],
+    "crest_rel_se": 0.0028292624308918907,
+    "crest_k_per_km": 0.9196889718630584,
+    "median_in_zone_m": 3001.55418259789
+   },
+   "alone_detail": {
+    "in_zone": 3,
+    "missed": false,
+    "estimate_m": 2033.763322076447,
+    "estimate_below_sensor_m": 2113.763322076447,
+    "crest_easting_northing_m": [
+     2259.38283299827,
+     1134.38283299827
+    ],
+    "crest_rel_se": 0.00417675890748275,
+    "crest_k_per_km": 0.9544246220930463,
+    "median_in_zone_m": 2687.072936411534
+   },
+   "old_stored": {
+    "together_m": 2094.6,
+    "alone_m": 2015.5,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 79.1,
+    "toward_other": false
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=realistic, source=B, method=SPI thin sheet, d_over_z=4]",
+   "together_new_minus_old_m": 14.322503860849793
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "realistic",
+   "source": "B",
+   "method": "SPI thin sheet",
+   "d_over_z": 6,
+   "together_m": 2048.964595187291,
+   "alone_m": 2028.9947010774276,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -351.0354048127092,
+   "interference_m": 19.969894109863162,
+   "toward_other": false,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 2048.964595187291,
+    "estimate_below_sensor_m": 2128.964595187291,
+    "crest_easting_northing_m": [
+     3591.5799631719324,
+     1091.5799631719321
+    ],
+    "crest_rel_se": 0.0033468754300790752,
+    "crest_k_per_km": 0.9463954674568757,
+    "median_in_zone_m": 2048.964595187291
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 2028.9947010774276,
+    "estimate_below_sensor_m": 2108.9947010774276,
+    "crest_easting_northing_m": [
+     3598.723906515386,
+     1098.7239065153856
+    ],
+    "crest_rel_se": 0.00332537237993028,
+    "crest_k_per_km": 0.9556484195078536,
+    "median_in_zone_m": 2028.9947010774276
+   },
+   "old_stored": {
+    "together_m": 2033.3,
+    "alone_m": 2012.8,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 20.5,
+    "toward_other": false
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=realistic, source=B, method=SPI thin sheet, d_over_z=6]",
+   "together_new_minus_old_m": 15.664595187290843
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "realistic",
+   "source": "B",
+   "method": "SPI thin sheet",
+   "d_over_z": 10,
+   "together_m": 2043.093371506618,
+   "alone_m": 2040.443116480103,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": -356.90662849338196,
+   "interference_m": 2.6502550265149694,
+   "toward_other": false,
+   "together_detail": {
+    "in_zone": 6,
+    "missed": false,
+    "estimate_m": 2043.093371506618,
+    "estimate_below_sensor_m": 2123.093371506618,
+    "crest_easting_northing_m": [
+     5769.722930581652,
+     1144.7229305816522
+    ],
+    "crest_rel_se": 0.0036729470486959654,
+    "crest_k_per_km": 0.950651528532722,
+    "median_in_zone_m": 2616.6363890269868
+   },
+   "alone_detail": {
+    "in_zone": 6,
+    "missed": false,
+    "estimate_m": 2040.443116480103,
+    "estimate_below_sensor_m": 2120.443116480103,
+    "crest_easting_northing_m": [
+     5771.495341251504,
+     1146.4953412515042
+    ],
+    "crest_rel_se": 0.003678351514872818,
+    "crest_k_per_km": 0.9518485764996862,
+    "median_in_zone_m": 2617.339361155462
+   },
+   "old_stored": {
+    "together_m": 2023.8,
+    "alone_m": 2021.2,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 2.6,
+    "toward_other": false
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=realistic, source=B, method=SPI thin sheet, d_over_z=10]",
+   "together_new_minus_old_m": 19.293371506618087
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "realistic",
+   "source": "B",
+   "method": "SPI horizontal cylinder",
+   "d_over_z": 2,
+   "together_m": 3353.691634330956,
+   "alone_m": 3101.287668928998,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": 953.6916343309558,
+   "interference_m": 252.40396540195798,
+   "toward_other": false,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 3353.691634330956,
+    "estimate_below_sensor_m": 3433.691634330956,
+    "crest_easting_northing_m": [
+     1347.0531318848298,
+     1250.0
+    ],
+    "crest_rel_se": 0.015201689814720996,
+    "crest_k_per_km": 0.9171810790056629,
+    "median_in_zone_m": 3353.691634330956
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 3101.287668928998,
+    "estimate_below_sensor_m": 3181.287668928998,
+    "crest_easting_northing_m": [
+     1378.8132340419752,
+     1250.0
+    ],
+    "crest_rel_se": 0.010115587102816521,
+    "crest_k_per_km": 0.9743635674326402,
+    "median_in_zone_m": 3101.287668928998
+   },
+   "old_stored": {
+    "together_m": 3190.9,
+    "alone_m": 2998.9,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 192.0,
+    "toward_other": false
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=realistic, source=B, method=SPI horizontal cylinder, d_over_z=2]",
+   "together_new_minus_old_m": 162.79163433095573
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "realistic",
+   "source": "B",
+   "method": "SPI horizontal cylinder",
+   "d_over_z": 3,
+   "together_m": 3312.5538103248673,
+   "alone_m": null,
+   "missed_together": false,
+   "missed_alone": true,
+   "error_together_m": 912.5538103248673,
+   "interference_m": null,
+   "toward_other": null,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 3312.5538103248673,
+    "estimate_below_sensor_m": 3392.5538103248673,
+    "crest_easting_northing_m": [
+     1625.0,
+     818.5702691066439
+    ],
+    "crest_rel_se": 0.004013536609725417,
+    "crest_k_per_km": 0.8889168229181197,
+    "median_in_zone_m": 3312.5538103248673
+   },
+   "alone_detail": {
+    "in_zone": 0,
+    "missed": true,
+    "estimate_m": null,
+    "estimate_below_sensor_m": null,
+    "crest_easting_northing_m": null,
+    "crest_rel_se": null,
+    "crest_k_per_km": null,
+    "median_in_zone_m": null
+   },
+   "old_stored": {
+    "together_m": 3068.5,
+    "alone_m": 3074.3,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": -5.9,
+    "toward_other": true
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=realistic, source=B, method=SPI horizontal cylinder, d_over_z=3]",
+   "together_new_minus_old_m": 244.0538103248673
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "realistic",
+   "source": "B",
+   "method": "SPI horizontal cylinder",
+   "d_over_z": 4,
+   "together_m": 3214.6852680098937,
+   "alone_m": 3114.5958139352438,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": 814.6852680098937,
+   "interference_m": 100.0894540746499,
+   "toward_other": false,
+   "together_detail": {
+    "in_zone": 2,
+    "missed": false,
+    "estimate_m": 3214.6852680098937,
+    "estimate_below_sensor_m": 3294.6852680098937,
+    "crest_easting_northing_m": [
+     2375.0,
+     939.5925089926887
+    ],
+    "crest_rel_se": 0.004693988790595766,
+    "crest_k_per_km": 0.9196889718630584,
+    "median_in_zone_m": 4551.435454462163
+   },
+   "alone_detail": {
+    "in_zone": 2,
+    "missed": false,
+    "estimate_m": 3114.5958139352438,
+    "estimate_below_sensor_m": 3194.5958139352438,
+    "crest_easting_northing_m": [
+     2271.419703452453,
+     1146.4197034524534
+    ],
+    "crest_rel_se": 0.005492378985534184,
+    "crest_k_per_km": 0.9544246220930463,
+    "median_in_zone_m": 3597.2914955832402
+   },
+   "old_stored": {
+    "together_m": 3182.0,
+    "alone_m": 3063.3,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 118.7,
+    "toward_other": false
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=realistic, source=B, method=SPI horizontal cylinder, d_over_z=4]",
+   "together_new_minus_old_m": 32.68526800989366
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "realistic",
+   "source": "B",
+   "method": "SPI horizontal cylinder",
+   "d_over_z": 6,
+   "together_m": 3135.541683849351,
+   "alone_m": 3106.5119889256957,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": 735.5416838493511,
+   "interference_m": 29.02969492365537,
+   "toward_other": false,
+   "together_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 3135.541683849351,
+    "estimate_below_sensor_m": 3215.541683849351,
+    "crest_easting_northing_m": [
+     3550.925423302788,
+     1050.9254233027882
+    ],
+    "crest_rel_se": 0.005162395526936336,
+    "crest_k_per_km": 0.9463954674568757,
+    "median_in_zone_m": 3135.541683849351
+   },
+   "alone_detail": {
+    "in_zone": 1,
+    "missed": false,
+    "estimate_m": 3106.5119889256957,
+    "estimate_below_sensor_m": 3186.5119889256957,
+    "crest_easting_northing_m": [
+     3566.8122382294014,
+     1066.8122382294011
+    ],
+    "crest_rel_se": 0.005128768028053303,
+    "crest_k_per_km": 0.9556484195078536,
+    "median_in_zone_m": 3106.5119889256957
+   },
+   "old_stored": {
+    "together_m": 3089.9,
+    "alone_m": 3059.2,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 30.7,
+    "toward_other": false
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=realistic, source=B, method=SPI horizontal cylinder, d_over_z=6]",
+   "together_new_minus_old_m": 45.64168384935101
+  },
+  {
+   "rule": "scoring rule v2 (post hoc) with the frozen SPI solution rule (baselines.spi_solutions)",
+   "pipeline": "realistic",
+   "source": "B",
+   "method": "SPI horizontal cylinder",
+   "d_over_z": 10,
+   "together_m": 3128.023608445539,
+   "alone_m": 3123.9538762160137,
+   "missed_together": false,
+   "missed_alone": false,
+   "error_together_m": 728.0236084455391,
+   "interference_m": 4.069732229525471,
+   "toward_other": false,
+   "together_detail": {
+    "in_zone": 2,
+    "missed": false,
+    "estimate_m": 3128.023608445539,
+    "estimate_below_sensor_m": 3208.023608445539,
+    "crest_easting_northing_m": [
+     5794.215752664799,
+     1169.2157526647993
+    ],
+    "crest_rel_se": 0.005508145670829129,
+    "crest_k_per_km": 0.950651528532722,
+    "median_in_zone_m": 4258.649537811609
+   },
+   "alone_detail": {
+    "in_zone": 2,
+    "missed": false,
+    "estimate_m": 3123.9538762160137,
+    "estimate_below_sensor_m": 3203.9538762160137,
+    "crest_easting_northing_m": [
+     5798.15549926082,
+     1173.1554992608196
+    ],
+    "crest_rel_se": 0.005559567272627672,
+    "crest_k_per_km": 0.9518485764996862,
+    "median_in_zone_m": 4113.878556920665
+   },
+   "old_stored": {
+    "together_m": 3075.7,
+    "alone_m": 3071.8,
+    "missed_together": false,
+    "missed_alone": false,
+    "interference_m": 4.0,
+    "toward_other": false
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json rows[rule=v2, pipeline=realistic, source=B, method=SPI horizontal cylinder, d_over_z=10]",
+   "together_new_minus_old_m": 52.32360844553932
+  }
+ ],
+ "spi_spurious": {
+  "control|A alone|SPI contact|r2": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|A alone|SPI contact|r3": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|A alone|SPI contact|r4": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|A alone|SPI contact|r6": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|A alone|SPI contact|r10": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|A alone|SPI thin sheet|r2": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|A alone|SPI thin sheet|r3": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|A alone|SPI thin sheet|r4": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|A alone|SPI thin sheet|r6": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|A alone|SPI thin sheet|r10": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|A alone|SPI horizontal cylinder|r2": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|A alone|SPI horizontal cylinder|r3": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|A alone|SPI horizontal cylinder|r4": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|A alone|SPI horizontal cylinder|r6": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|A alone|SPI horizontal cylinder|r10": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|B alone|SPI contact|r2": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|B alone|SPI contact|r3": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|B alone|SPI contact|r4": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|B alone|SPI contact|r6": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|B alone|SPI contact|r10": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|B alone|SPI thin sheet|r2": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|B alone|SPI thin sheet|r3": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|B alone|SPI thin sheet|r4": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|B alone|SPI thin sheet|r6": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|B alone|SPI thin sheet|r10": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|B alone|SPI horizontal cylinder|r2": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|B alone|SPI horizontal cylinder|r3": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|B alone|SPI horizontal cylinder|r4": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|B alone|SPI horizontal cylinder|r6": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|B alone|SPI horizontal cylinder|r10": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|together|SPI contact|r2": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|together|SPI contact|r3": {
+   "accepted": 2,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|together|SPI contact|r4": {
+   "accepted": 2,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|together|SPI contact|r6": {
+   "accepted": 4,
+   "spurious": 2,
+   "spurious_median_m": 1390.08410918136
+  },
+  "control|together|SPI contact|r10": {
+   "accepted": 4,
+   "spurious": 2,
+   "spurious_median_m": 1376.624057429428
+  },
+  "control|together|SPI thin sheet|r2": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|together|SPI thin sheet|r3": {
+   "accepted": 2,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|together|SPI thin sheet|r4": {
+   "accepted": 2,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|together|SPI thin sheet|r6": {
+   "accepted": 2,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|together|SPI thin sheet|r10": {
+   "accepted": 3,
+   "spurious": 1,
+   "spurious_median_m": 3226.0804659117453
+  },
+  "control|together|SPI horizontal cylinder|r2": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|together|SPI horizontal cylinder|r3": {
+   "accepted": 2,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|together|SPI horizontal cylinder|r4": {
+   "accepted": 2,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|together|SPI horizontal cylinder|r6": {
+   "accepted": 2,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "control|together|SPI horizontal cylinder|r10": {
+   "accepted": 2,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|A alone|SPI contact|r2": {
+   "accepted": 5,
+   "spurious": 3,
+   "spurious_median_m": 1563.056606008715
+  },
+  "realistic|A alone|SPI contact|r3": {
+   "accepted": 4,
+   "spurious": 1,
+   "spurious_median_m": 2678.3211916342375
+  },
+  "realistic|A alone|SPI contact|r4": {
+   "accepted": 2,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|A alone|SPI contact|r6": {
+   "accepted": 5,
+   "spurious": 2,
+   "spurious_median_m": 1069.1871669567195
+  },
+  "realistic|A alone|SPI contact|r10": {
+   "accepted": 2,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|A alone|SPI thin sheet|r2": {
+   "accepted": 4,
+   "spurious": 2,
+   "spurious_median_m": 3465.6497632728633
+  },
+  "realistic|A alone|SPI thin sheet|r3": {
+   "accepted": 3,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|A alone|SPI thin sheet|r4": {
+   "accepted": 2,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|A alone|SPI thin sheet|r6": {
+   "accepted": 3,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|A alone|SPI thin sheet|r10": {
+   "accepted": 2,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|A alone|SPI horizontal cylinder|r2": {
+   "accepted": 3,
+   "spurious": 1,
+   "spurious_median_m": 5592.075525356512
+  },
+  "realistic|A alone|SPI horizontal cylinder|r3": {
+   "accepted": 2,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|A alone|SPI horizontal cylinder|r4": {
+   "accepted": 2,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|A alone|SPI horizontal cylinder|r6": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|A alone|SPI horizontal cylinder|r10": {
+   "accepted": 2,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|B alone|SPI contact|r2": {
+   "accepted": 5,
+   "spurious": 3,
+   "spurious_median_m": 2102.6288170863927
+  },
+  "realistic|B alone|SPI contact|r3": {
+   "accepted": 5,
+   "spurious": 3,
+   "spurious_median_m": 1989.2971619160812
+  },
+  "realistic|B alone|SPI contact|r4": {
+   "accepted": 5,
+   "spurious": 2,
+   "spurious_median_m": 4646.088943899581
+  },
+  "realistic|B alone|SPI contact|r6": {
+   "accepted": 2,
+   "spurious": 1,
+   "spurious_median_m": 4024.7325777577407
+  },
+  "realistic|B alone|SPI contact|r10": {
+   "accepted": 7,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|B alone|SPI thin sheet|r2": {
+   "accepted": 2,
+   "spurious": 1,
+   "spurious_median_m": 4183.1262217505355
+  },
+  "realistic|B alone|SPI thin sheet|r3": {
+   "accepted": 2,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|B alone|SPI thin sheet|r4": {
+   "accepted": 3,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|B alone|SPI thin sheet|r6": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|B alone|SPI thin sheet|r10": {
+   "accepted": 6,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|B alone|SPI horizontal cylinder|r2": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|B alone|SPI horizontal cylinder|r3": {
+   "accepted": 0,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|B alone|SPI horizontal cylinder|r4": {
+   "accepted": 2,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|B alone|SPI horizontal cylinder|r6": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|B alone|SPI horizontal cylinder|r10": {
+   "accepted": 2,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|together|SPI contact|r2": {
+   "accepted": 5,
+   "spurious": 1,
+   "spurious_median_m": 2063.9431573547977
+  },
+  "realistic|together|SPI contact|r3": {
+   "accepted": 7,
+   "spurious": 3,
+   "spurious_median_m": 2087.1132921831154
+  },
+  "realistic|together|SPI contact|r4": {
+   "accepted": 6,
+   "spurious": 2,
+   "spurious_median_m": 2325.9970102577836
+  },
+  "realistic|together|SPI contact|r6": {
+   "accepted": 7,
+   "spurious": 3,
+   "spurious_median_m": 1619.967732529042
+  },
+  "realistic|together|SPI contact|r10": {
+   "accepted": 13,
+   "spurious": 4,
+   "spurious_median_m": 1886.489926679314
+  },
+  "realistic|together|SPI thin sheet|r2": {
+   "accepted": 2,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|together|SPI thin sheet|r3": {
+   "accepted": 5,
+   "spurious": 1,
+   "spurious_median_m": 9040.94366911588
+  },
+  "realistic|together|SPI thin sheet|r4": {
+   "accepted": 3,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|together|SPI thin sheet|r6": {
+   "accepted": 4,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|together|SPI thin sheet|r10": {
+   "accepted": 9,
+   "spurious": 1,
+   "spurious_median_m": 4155.972168902822
+  },
+  "realistic|together|SPI horizontal cylinder|r2": {
+   "accepted": 2,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|together|SPI horizontal cylinder|r3": {
+   "accepted": 1,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|together|SPI horizontal cylinder|r4": {
+   "accepted": 3,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|together|SPI horizontal cylinder|r6": {
+   "accepted": 2,
+   "spurious": 0,
+   "spurious_median_m": null
+  },
+  "realistic|together|SPI horizontal cylinder|r10": {
+   "accepted": 4,
+   "spurious": 0,
+   "spurious_median_m": null
+  }
+ },
+ "spi_change_together_new_minus_old": {
+  "control": {
+   "rows_with_both": 27,
+   "median_abs_change_m": 14.361178908882493,
+   "largest_abs_change_m": 33.55903077936432,
+   "median_change_m": -0.7863620970435932
+  },
+  "realistic": {
+   "rows_with_both": 29,
+   "median_abs_change_m": 32.884395616378185,
+   "largest_abs_change_m": 244.0538103248673,
+   "median_change_m": 30.18725629299024
+  }
+ },
+ "summary": {
+  "pooled_old_stored_v2": {
+   "toward_other_dz_le_4": 39,
+   "of": 69,
+   "A_toward_other_dz_le_4": 36,
+   "A_of": 36,
+   "B_toward_other_dz_le_4": 3,
+   "B_of": 33,
+   "realistic_A_toward_other": 18,
+   "realistic_A_of": 18,
+   "realistic_B_toward_other": 3,
+   "realistic_B_of": 18,
+   "B_toward_other_largest_abs_shift_m": 5.9,
+   "median_abs_interference_dz_le_4_m": 165.0,
+   "median_abs_interference_dz_le_4_realistic_m": 163.65,
+   "median_abs_interference_dz_10_m": 3.45,
+   "missed_together": [
+    "control B SPI contact d/z=2",
+    "control B SPI thin sheet d/z=2",
+    "control B SPI horizontal cylinder d/z=2"
+   ],
+   "missed_alone": []
+  },
+  "pooled_new": {
+   "toward_other_dz_le_4": 35,
+   "of": 67,
+   "A_toward_other_dz_le_4": 35,
+   "A_of": 35,
+   "B_toward_other_dz_le_4": 0,
+   "B_of": 32,
+   "realistic_A_toward_other": 17,
+   "realistic_A_of": 17,
+   "realistic_B_toward_other": 0,
+   "realistic_B_of": 17,
+   "B_toward_other_largest_abs_shift_m": null,
+   "median_abs_interference_dz_le_4_m": 166.3,
+   "median_abs_interference_dz_le_4_realistic_m": 164.3,
+   "median_abs_interference_dz_10_m": 3.8456156529880445,
+   "missed_together": [
+    "control B SPI contact d/z=2",
+    "control B SPI thin sheet d/z=2",
+    "control B SPI horizontal cylinder d/z=2",
+    "realistic A SPI horizontal cylinder d/z=3"
+   ],
+   "missed_alone": [
+    "realistic B SPI horizontal cylinder d/z=3"
+   ]
+  },
+  "spi_rows_only_old_stored_v2": {
+   "toward_other_dz_le_4": 21,
+   "of": 33,
+   "A_toward_other_dz_le_4": 18,
+   "A_of": 18,
+   "B_toward_other_dz_le_4": 3,
+   "B_of": 15,
+   "realistic_A_toward_other": 9,
+   "realistic_A_of": 9,
+   "realistic_B_toward_other": 3,
+   "realistic_B_of": 9,
+   "B_toward_other_largest_abs_shift_m": 5.9,
+   "median_abs_interference_dz_le_4_m": 110.6,
+   "median_abs_interference_dz_le_4_realistic_m": 100.94999999999999,
+   "median_abs_interference_dz_10_m": 3.3,
+   "missed_together": [
+    "control B SPI contact d/z=2",
+    "control B SPI thin sheet d/z=2",
+    "control B SPI horizontal cylinder d/z=2"
+   ],
+   "missed_alone": []
+  },
+  "spi_rows_only_new": {
+   "toward_other_dz_le_4": 17,
+   "of": 31,
+   "A_toward_other_dz_le_4": 17,
+   "A_of": 17,
+   "B_toward_other_dz_le_4": 0,
+   "B_of": 14,
+   "realistic_A_toward_other": 8,
+   "realistic_A_of": 8,
+   "realistic_B_toward_other": 0,
+   "realistic_B_of": 8,
+   "B_toward_other_largest_abs_shift_m": null,
+   "median_abs_interference_dz_le_4_m": 116.06026567442268,
+   "median_abs_interference_dz_le_4_realistic_m": 111.7852199734399,
+   "median_abs_interference_dz_10_m": 3.8456156529880445,
+   "missed_together": [
+    "control B SPI contact d/z=2",
+    "control B SPI thin sheet d/z=2",
+    "control B SPI horizontal cylinder d/z=2",
+    "realistic A SPI horizontal cylinder d/z=3"
+   ],
+   "missed_alone": [
+    "realistic B SPI horizontal cylinder d/z=3"
+   ]
+  },
+  "note": "pooled = Euler SI 1 to 3 rule v2 rows (unchanged, reproduced from cases/itakpe/baselines/m2_scores.json) plus the 30 SPI rows per pipeline; as scripts/baselines/score_m2.py prints"
+ },
+ "euler_vs_spi": [
+  {
+   "source": "A",
+   "euler_si": 1,
+   "spi_model": "thin sheet",
+   "d_over_z": 2,
+   "euler_m": 1127.4710411989918,
+   "spi_m": 1293.9226210025079,
+   "difference_m": 166.4515798035161,
+   "euler_error_m": -72.52895880100823,
+   "spi_error_m": 93.92262100250787,
+   "old_stored": {
+    "source": "A",
+    "euler_si": 1,
+    "spi_model": "thin sheet",
+    "d_over_z": 2,
+    "euler_m": 1127.5,
+    "spi_m": 1223.3,
+    "difference_m": 95.8,
+    "euler_error_m": -72.5,
+    "spi_error_m": 23.3
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json euler_vs_spi"
+  },
+  {
+   "source": "A",
+   "euler_si": 1,
+   "spi_model": "thin sheet",
+   "d_over_z": 3,
+   "euler_m": 1008.2230313259944,
+   "spi_m": 1165.706278809199,
+   "difference_m": 157.48324748320454,
+   "euler_error_m": -191.77696867400562,
+   "spi_error_m": -34.29372119080108,
+   "old_stored": {
+    "source": "A",
+    "euler_si": 1,
+    "spi_model": "thin sheet",
+    "d_over_z": 3,
+    "euler_m": 1008.2,
+    "spi_m": 1161.9,
+    "difference_m": 153.7,
+    "euler_error_m": -191.8,
+    "spi_error_m": -38.1
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json euler_vs_spi"
+  },
+  {
+   "source": "A",
+   "euler_si": 1,
+   "spi_model": "thin sheet",
+   "d_over_z": 4,
+   "euler_m": 904.4279626081371,
+   "spi_m": 1090.7689221068515,
+   "difference_m": 186.34095949871437,
+   "euler_error_m": -295.57203739186286,
+   "spi_error_m": -109.2310778931485,
+   "old_stored": {
+    "source": "A",
+    "euler_si": 1,
+    "spi_model": "thin sheet",
+    "d_over_z": 4,
+    "euler_m": 904.4,
+    "spi_m": 1067.5,
+    "difference_m": 163.0,
+    "euler_error_m": -295.6,
+    "spi_error_m": -132.5
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json euler_vs_spi"
+  },
+  {
+   "source": "A",
+   "euler_si": 1,
+   "spi_model": "thin sheet",
+   "d_over_z": 6,
+   "euler_m": 796.9239514147665,
+   "spi_m": 1032.5007871570003,
+   "difference_m": 235.5768357422338,
+   "euler_error_m": -403.0760485852335,
+   "spi_error_m": -167.49921284299967,
+   "old_stored": {
+    "source": "A",
+    "euler_si": 1,
+    "spi_model": "thin sheet",
+    "d_over_z": 6,
+    "euler_m": 796.9,
+    "spi_m": 994.7,
+    "difference_m": 197.8,
+    "euler_error_m": -403.1,
+    "spi_error_m": -205.3
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json euler_vs_spi"
+  },
+  {
+   "source": "A",
+   "euler_si": 1,
+   "spi_model": "thin sheet",
+   "d_over_z": 10,
+   "euler_m": 852.2112195127921,
+   "spi_m": 1012.6586166964055,
+   "difference_m": 160.44739718361336,
+   "euler_error_m": -347.7887804872079,
+   "spi_error_m": -187.3413833035945,
+   "old_stored": {
+    "source": "A",
+    "euler_si": 1,
+    "spi_model": "thin sheet",
+    "d_over_z": 10,
+    "euler_m": 852.2,
+    "spi_m": 997.9,
+    "difference_m": 145.7,
+    "euler_error_m": -347.8,
+    "spi_error_m": -202.1
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json euler_vs_spi"
+  },
+  {
+   "source": "A",
+   "euler_si": 2,
+   "spi_model": "horizontal cylinder",
+   "d_over_z": 2,
+   "euler_m": 1824.0696136246818,
+   "spi_m": 2018.8394309105397,
+   "difference_m": 194.76981728585793,
+   "euler_error_m": 624.0696136246818,
+   "spi_error_m": 818.8394309105397,
+   "old_stored": {
+    "source": "A",
+    "euler_si": 2,
+    "spi_model": "horizontal cylinder",
+    "d_over_z": 2,
+    "euler_m": 1824.1,
+    "spi_m": 1874.9,
+    "difference_m": 50.9,
+    "euler_error_m": 624.1,
+    "spi_error_m": 674.9
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json euler_vs_spi"
+  },
+  {
+   "source": "A",
+   "euler_si": 2,
+   "spi_model": "horizontal cylinder",
+   "d_over_z": 3,
+   "euler_m": 1638.6556087570002,
+   "spi_m": null,
+   "difference_m": null,
+   "euler_error_m": 438.6556087570002,
+   "spi_error_m": null,
+   "old_stored": {
+    "source": "A",
+    "euler_si": 2,
+    "spi_model": "horizontal cylinder",
+    "d_over_z": 3,
+    "euler_m": 1638.7,
+    "spi_m": 1782.8,
+    "difference_m": 144.2,
+    "euler_error_m": 438.7,
+    "spi_error_m": 582.8
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json euler_vs_spi"
+  },
+  {
+   "source": "A",
+   "euler_si": 2,
+   "spi_model": "horizontal cylinder",
+   "d_over_z": 4,
+   "euler_m": 1533.1642768544648,
+   "spi_m": 1696.6684116127385,
+   "difference_m": 163.50413475827372,
+   "euler_error_m": 333.1642768544648,
+   "spi_error_m": 496.6684116127385,
+   "old_stored": {
+    "source": "A",
+    "euler_si": 2,
+    "spi_model": "horizontal cylinder",
+    "d_over_z": 4,
+    "euler_m": 1533.2,
+    "spi_m": 1641.2,
+    "difference_m": 108.0,
+    "euler_error_m": 333.2,
+    "spi_error_m": 441.2
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json euler_vs_spi"
+  },
+  {
+   "source": "A",
+   "euler_si": 2,
+   "spi_model": "horizontal cylinder",
+   "d_over_z": 6,
+   "euler_m": 1447.2985066073336,
+   "spi_m": 1627.7533996797367,
+   "difference_m": 180.45489307240314,
+   "euler_error_m": 247.2985066073336,
+   "spi_error_m": 427.75339967973673,
+   "old_stored": {
+    "source": "A",
+    "euler_si": 2,
+    "spi_model": "horizontal cylinder",
+    "d_over_z": 6,
+    "euler_m": 1447.3,
+    "spi_m": 1532.0,
+    "difference_m": 84.7,
+    "euler_error_m": 247.3,
+    "spi_error_m": 332.0
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json euler_vs_spi"
+  },
+  {
+   "source": "A",
+   "euler_si": 2,
+   "spi_model": "horizontal cylinder",
+   "d_over_z": 10,
+   "euler_m": 1363.7786751325157,
+   "spi_m": 1587.0967675284744,
+   "difference_m": 223.31809239595873,
+   "euler_error_m": 163.77867513251567,
+   "spi_error_m": 387.0967675284744,
+   "old_stored": {
+    "source": "A",
+    "euler_si": 2,
+    "spi_model": "horizontal cylinder",
+    "d_over_z": 10,
+    "euler_m": 1363.8,
+    "spi_m": 1536.9,
+    "difference_m": 173.1,
+    "euler_error_m": 163.8,
+    "spi_error_m": 336.9
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json euler_vs_spi"
+  },
+  {
+   "source": "B",
+   "euler_si": 1,
+   "spi_model": "thin sheet",
+   "d_over_z": 2,
+   "euler_m": 1977.9863701147794,
+   "spi_m": 2201.417727646715,
+   "difference_m": 223.43135753193542,
+   "euler_error_m": -422.01362988522055,
+   "spi_error_m": -198.58227235328513,
+   "old_stored": {
+    "source": "B",
+    "euler_si": 1,
+    "spi_model": "thin sheet",
+    "d_over_z": 2,
+    "euler_m": 1978.0,
+    "spi_m": 2100.6,
+    "difference_m": 122.6,
+    "euler_error_m": -422.0,
+    "spi_error_m": -299.4
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json euler_vs_spi"
+  },
+  {
+   "source": "B",
+   "euler_si": 1,
+   "spi_model": "thin sheet",
+   "d_over_z": 3,
+   "euler_m": 1995.9848384265078,
+   "spi_m": 2173.336687374811,
+   "difference_m": 177.3518489483031,
+   "euler_error_m": -404.01516157349215,
+   "spi_error_m": -226.66331262518906,
+   "old_stored": {
+    "source": "B",
+    "euler_si": 1,
+    "spi_model": "thin sheet",
+    "d_over_z": 3,
+    "euler_m": 1996.0,
+    "spi_m": 2019.0,
+    "difference_m": 23.0,
+    "euler_error_m": -404.0,
+    "spi_error_m": -381.0
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json euler_vs_spi"
+  },
+  {
+   "source": "B",
+   "euler_si": 1,
+   "spi_model": "thin sheet",
+   "d_over_z": 4,
+   "euler_m": 2050.2241619531464,
+   "spi_m": 2108.9225038608497,
+   "difference_m": 58.69834190770325,
+   "euler_error_m": -349.77583804685355,
+   "spi_error_m": -291.0774961391503,
+   "old_stored": {
+    "source": "B",
+    "euler_si": 1,
+    "spi_model": "thin sheet",
+    "d_over_z": 4,
+    "euler_m": 2050.2,
+    "spi_m": 2094.6,
+    "difference_m": 44.4,
+    "euler_error_m": -349.8,
+    "spi_error_m": -305.4
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json euler_vs_spi"
+  },
+  {
+   "source": "B",
+   "euler_si": 1,
+   "spi_model": "thin sheet",
+   "d_over_z": 6,
+   "euler_m": 1953.8414513875027,
+   "spi_m": 2048.964595187291,
+   "difference_m": 95.12314379978807,
+   "euler_error_m": -446.15854861249727,
+   "spi_error_m": -351.0354048127092,
+   "old_stored": {
+    "source": "B",
+    "euler_si": 1,
+    "spi_model": "thin sheet",
+    "d_over_z": 6,
+    "euler_m": 1953.8,
+    "spi_m": 2033.3,
+    "difference_m": 79.4,
+    "euler_error_m": -446.2,
+    "spi_error_m": -366.7
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json euler_vs_spi"
+  },
+  {
+   "source": "B",
+   "euler_si": 1,
+   "spi_model": "thin sheet",
+   "d_over_z": 10,
+   "euler_m": 1872.535314290371,
+   "spi_m": 2043.093371506618,
+   "difference_m": 170.5580572162471,
+   "euler_error_m": -527.4646857096291,
+   "spi_error_m": -356.90662849338196,
+   "old_stored": {
+    "source": "B",
+    "euler_si": 1,
+    "spi_model": "thin sheet",
+    "d_over_z": 10,
+    "euler_m": 1872.5,
+    "spi_m": 2023.8,
+    "difference_m": 151.3,
+    "euler_error_m": -527.5,
+    "spi_error_m": -376.2
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json euler_vs_spi"
+  },
+  {
+   "source": "B",
+   "euler_si": 2,
+   "spi_model": "horizontal cylinder",
+   "d_over_z": 2,
+   "euler_m": 3009.7098770258335,
+   "spi_m": 3353.691634330956,
+   "difference_m": 343.9817573051223,
+   "euler_error_m": 609.7098770258335,
+   "spi_error_m": 953.6916343309558,
+   "old_stored": {
+    "source": "B",
+    "euler_si": 2,
+    "spi_model": "horizontal cylinder",
+    "d_over_z": 2,
+    "euler_m": 3009.7,
+    "spi_m": 3190.9,
+    "difference_m": 181.2,
+    "euler_error_m": 609.7,
+    "spi_error_m": 790.9
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json euler_vs_spi"
+  },
+  {
+   "source": "B",
+   "euler_si": 2,
+   "spi_model": "horizontal cylinder",
+   "d_over_z": 3,
+   "euler_m": 3059.6661411149944,
+   "spi_m": 3312.5538103248673,
+   "difference_m": 252.8876692098729,
+   "euler_error_m": 659.6661411149944,
+   "spi_error_m": 912.5538103248673,
+   "old_stored": {
+    "source": "B",
+    "euler_si": 2,
+    "spi_model": "horizontal cylinder",
+    "d_over_z": 3,
+    "euler_m": 3059.7,
+    "spi_m": 3068.5,
+    "difference_m": 8.8,
+    "euler_error_m": 659.7,
+    "spi_error_m": 668.5
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json euler_vs_spi"
+  },
+  {
+   "source": "B",
+   "euler_si": 2,
+   "spi_model": "horizontal cylinder",
+   "d_over_z": 4,
+   "euler_m": 2972.9376541345055,
+   "spi_m": 3214.6852680098937,
+   "difference_m": 241.7476138753882,
+   "euler_error_m": 572.9376541345055,
+   "spi_error_m": 814.6852680098937,
+   "old_stored": {
+    "source": "B",
+    "euler_si": 2,
+    "spi_model": "horizontal cylinder",
+    "d_over_z": 4,
+    "euler_m": 2972.9,
+    "spi_m": 3182.0,
+    "difference_m": 209.0,
+    "euler_error_m": 572.9,
+    "spi_error_m": 782.0
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json euler_vs_spi"
+  },
+  {
+   "source": "B",
+   "euler_si": 2,
+   "spi_model": "horizontal cylinder",
+   "d_over_z": 6,
+   "euler_m": 2932.0429508882426,
+   "spi_m": 3135.541683849351,
+   "difference_m": 203.49873296110854,
+   "euler_error_m": 532.0429508882426,
+   "spi_error_m": 735.5416838493511,
+   "old_stored": {
+    "source": "B",
+    "euler_si": 2,
+    "spi_model": "horizontal cylinder",
+    "d_over_z": 6,
+    "euler_m": 2932.0,
+    "spi_m": 3089.9,
+    "difference_m": 157.9,
+    "euler_error_m": 532.0,
+    "spi_error_m": 689.9
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json euler_vs_spi"
+  },
+  {
+   "source": "B",
+   "euler_si": 2,
+   "spi_model": "horizontal cylinder",
+   "d_over_z": 10,
+   "euler_m": 2818.256927707093,
+   "spi_m": 3128.023608445539,
+   "difference_m": 309.7666807384462,
+   "euler_error_m": 418.2569277070929,
+   "spi_error_m": 728.0236084455391,
+   "old_stored": {
+    "source": "B",
+    "euler_si": 2,
+    "spi_model": "horizontal cylinder",
+    "d_over_z": 10,
+    "euler_m": 2818.3,
+    "spi_m": 3075.7,
+    "difference_m": 257.5,
+    "euler_error_m": 418.3,
+    "spi_error_m": 675.7
+   },
+   "old_stored_file_key": "cases/itakpe/baselines/m2_scores.json euler_vs_spi"
+  }
+ ],
+ "euler_vs_spi_A_SI2_cylinder_closest": {
+  "d_over_z": 4,
+  "difference_m": 163.50413475827372,
+  "euler_error_pct": 27.763689737872063,
+  "spi_error_pct": 41.38903430106154
+ },
+ "provenance": {
+  "script": "scripts/baselines/rescore_m1_m2.py",
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "harmonica": "v0.7.0",
+  "verde": "v1.9.0",
+  "xrft": "1.0.1",
+  "inputs_sha256": {
+   "cases/itakpe/data/m2_truth.json": "54e04651026426a363be690d320e4b512774b0ad3f9aef590d9f1395c7605141",
+   "cases/itakpe/data/m2_survey.npz": "bbae50af13dd965378dc4735e6ed5d930b15aba5e53914b45e6e338839627051",
+   "cases/itakpe/baselines/m2_scores.json": "c388e1c1b9d1286f08756b40078347f3aea09e7792d608aee949b00cc6e612ae",
+   "cases/itakpe/validation/spi_rule_validation.json": "f74ae7ffe203a3d26211ccc1cbcb2216c861338f8d0dfea331bc4c65f8614320"
+  },
+  "code_sha256": {
+   "scripts/baselines/rescore_m1_m2.py": "6d851c19d7a2381c46b270de1672f51e60f192de16f61c6f33a763e0f5868449",
+   "src/camde/baselines.py": "ab7684ae80b9876ddfffce1826f367fd3b6d312ddd4067e5d8fbef379e47b422",
+   "src/camde/gridding.py": "7d7ca2d41f2fbd10746bed95fea60b074d178a2e0b91a2e201d9d3a313993ae8",
+   "src/camde/core.py": "8265c6b004438c42651a6ff03a00dc87c495fa906fde1070b4c0a9d109ba937a",
+   "src/camde/itakpe/m2.py": "96a70978e68a0b94a84ca9c68e4d74d03b489684f1bae090644da6aca569695b",
+   "src/camde/scoring.py": "d9ae9a4bf2f27500661cca9bdf11441c89ff98e82949f78a109d7dbb1fc3a509",
+   "src/camde/itakpe/sources.py": "68170c2077ae7c65c43abe1d3a66664892cfd7bdea32eaa3e2ce470aab39f11a"
+  }
+ }
+}

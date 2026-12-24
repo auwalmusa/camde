@@ -1,0 +1,72 @@
+{
+ "model": "M4",
+ "case": "CAMDE-Itakpe",
+ "depth_frame": "every depth is below ground unless the key says below_sensor",
+ "what_it_tests": "Stationarity (dipping basement)",
+ "field": {
+  "total_nT": 33277.24374931932,
+  "inclination_deg": -10.435863931355218,
+  "declination_deg": -0.5210427550239147,
+  "epoch": 2025.0
+ },
+ "seed": 20261215,
+ "susceptibility_std_SI": 0.01,
+ "block_m": 1000.0,
+ "extent_m": 20000.0,
+ "top_depth_at_centre_m": 3000.0,
+ "bottom_depth_m": 15000.0,
+ "dips_deg": [
+  0.0,
+  2.0,
+  4.0,
+  6.0
+ ],
+ "sensor_height_above_ground_m": 80.0,
+ "n_prisms": 1600,
+ "susceptibility_sample": {
+  "mean": 1.5140111261922085e-05,
+  "std": 0.010193011710782181
+ },
+ "per_dip": {
+  "0": {
+   "top_range_in_survey_m": [
+    3000.0,
+    3000.0
+   ],
+   "anomaly_range_nT": [
+    -12.201874329525545,
+    17.450957897009303
+   ]
+  },
+  "2": {
+   "top_range_in_survey_m": [
+    2511.1092271155317,
+    3488.8907728844683
+   ],
+   "anomaly_range_nT": [
+    -13.016618528754503,
+    20.564825163605644
+   ]
+  },
+  "4": {
+   "top_range_in_survey_m": [
+    2021.0246327908542,
+    3978.9753672091456
+   ],
+   "anomaly_range_nT": [
+    -15.827530521357085,
+    25.001500710079224
+   ]
+  },
+  "6": {
+   "top_range_in_survey_m": [
+    1528.5407062805293,
+    4471.45929371947
+   ],
+   "anomaly_range_nT": [
+    -20.203011522940464,
+    33.22600742852964
+   ]
+  }
+ }
+}

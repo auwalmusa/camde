@@ -1,0 +1,46 @@
+{
+ "model": "M5",
+ "case": "CAMDE-Itakpe",
+ "depth_frame": "every depth is below ground unless the key says below_sensor",
+ "what_it_tests": "Structural index choice: thin sheet vs thick block",
+ "field": {
+  "total_nT": 33277.24374931932,
+  "inclination_deg": -10.435863931355218,
+  "declination_deg": -0.5210427550239147,
+  "epoch": 2025.0
+ },
+ "strike_azimuth_deg": 45.0,
+ "sensor_height_above_ground_m": 80.0,
+ "depth_to_top_m": 1000.0,
+ "depth_to_bottom_m": 10000.0,
+ "bodies_local_frame": {
+  "band": [
+   -6025.0,
+   -5975.0,
+   -4000.0,
+   4000.0,
+   -10000.0,
+   -1000.0
+  ],
+  "block": [
+   2000.0,
+   8000.0,
+   -4000.0,
+   4000.0,
+   -10000.0,
+   -1000.0
+  ]
+ },
+ "susceptibility_SI": {
+  "block": 0.05,
+  "band_equivalent": 0.5
+ },
+ "correct_structural_index": {
+  "band": 1,
+  "block_edges": 0
+ },
+ "peaks_abs_nT": {
+  "band": 56.414382250983536,
+  "block": 280.40485165700244
+ }
+}

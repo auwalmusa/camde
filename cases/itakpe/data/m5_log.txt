@@ -1,0 +1,1 @@
+Band equivalent susceptibility 0.500 SI (block 0.05 SI). Peaks over the survey: band 56.41 nT, block 280.40 nT

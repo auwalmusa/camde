@@ -1,0 +1,535 @@
+{
+ "rules": "Euler and SPI on CAMDE-Itakpe M4 (dipping random-block basement), scored against the local basement depth.\n\nRules fixed before the first run (frozen rules; only the T2-style scoring below is new, and it is fixed here):\n  pipelines   control = the exact field on the 125 m grid, derivatives by the same grid operators as the\n              realistic pipeline (finite differences across, FFT upward). Exact derivatives, as in M1 to M3,\n              would cost 35 forward runs of 1,600 prisms per dip. The control here removes survey sampling\n              and gridding error only. realistic = survey lines, block median, minimum curvature.\n  Euler       standard, SI 0 to 3, 2.5 km windows, 50% overlap, frozen acceptance\n  SPI         frozen solution rule (USGS LOCDEP procedure); fitted depth of every accepted crest\n  scoring     every solution within 11 km of the origin is scored against the model's own basement top at\n              its location (m4.true_top). Relative error = (estimate - truth) / truth.\n              Per method and dip: number of solutions, median relative error (bias), median absolute\n              relative error, share within +/-15%.\n  dip effect  median relative error at each dip minus the same at 0 deg (the stationary reference)\n  agreement   matched pairs (Euler SI 0 / SPI contact, SI 1 / SPI thin sheet): difference of their median\n              relative errors (agreement) beside each one's median relative error (accuracy)\nThe spectral centroid baseline, the method M4 was built to expose, is not built yet (Checklist item 10).\nAdded AFTER the first run, as a description (not a pre-set metric): coverage, the share of solutions over\nthe deeper half of the basement (true depth above the 3,000 m centre value), and the deepest true depth at\nwhich any solution was found. The first-run figure showed solutions only where the basement was shallow.\n",
+ "results": {
+  "0.0|control": {
+   "Euler SI 0": {
+    "n": 159,
+    "median_rel_err": -0.5441153774872812,
+    "median_abs_rel_err": 0.5441153774872812,
+    "within_15pct": 0.03773584905660377,
+    "share_over_deep_half": 0.0,
+    "deepest_truth_m": 3000.0
+   },
+   "Euler SI 1": {
+    "n": 95,
+    "median_rel_err": -0.1482038942955084,
+    "median_abs_rel_err": 0.17497873238160627,
+    "within_15pct": 0.4,
+    "share_over_deep_half": 0.0,
+    "deepest_truth_m": 3000.0
+   },
+   "Euler SI 2": {
+    "n": 56,
+    "median_rel_err": 0.2728952834666789,
+    "median_abs_rel_err": 0.29909675295503235,
+    "within_15pct": 0.26785714285714285,
+    "share_over_deep_half": 0.0,
+    "deepest_truth_m": 3000.0
+   },
+   "Euler SI 3": {
+    "n": 33,
+    "median_rel_err": 0.7035934152738218,
+    "median_abs_rel_err": 0.7035934152738218,
+    "within_15pct": 0.0,
+    "share_over_deep_half": 0.0,
+    "deepest_truth_m": 3000.0
+   },
+   "SPI contact": {
+    "n": 14,
+    "median_rel_err": -0.578758294807465,
+    "median_abs_rel_err": 0.578758294807465,
+    "within_15pct": 0.07142857142857142,
+    "share_over_deep_half": 0.0,
+    "deepest_truth_m": 3000.0
+   },
+   "SPI thin sheet": {
+    "n": 10,
+    "median_rel_err": -0.11111411252428322,
+    "median_abs_rel_err": 0.19874964346613236,
+    "within_15pct": 0.3,
+    "share_over_deep_half": 0.0,
+    "deepest_truth_m": 3000.0
+   },
+   "SPI horizontal cylinder": {
+    "n": 10,
+    "median_rel_err": 0.3497136427234111,
+    "median_abs_rel_err": 0.3497136427234111,
+    "within_15pct": 0.0,
+    "share_over_deep_half": 0.0,
+    "deepest_truth_m": 3000.0
+   }
+  },
+  "0.0|realistic": {
+   "Euler SI 0": {
+    "n": 159,
+    "median_rel_err": -0.5457007263470289,
+    "median_abs_rel_err": 0.5457007263470289,
+    "within_15pct": 0.03773584905660377,
+    "share_over_deep_half": 0.0,
+    "deepest_truth_m": 3000.0
+   },
+   "Euler SI 1": {
+    "n": 95,
+    "median_rel_err": -0.14810554808912518,
+    "median_abs_rel_err": 0.1749341396243379,
+    "within_15pct": 0.4,
+    "share_over_deep_half": 0.0,
+    "deepest_truth_m": 3000.0
+   },
+   "Euler SI 2": {
+    "n": 56,
+    "median_rel_err": 0.2720804454392757,
+    "median_abs_rel_err": 0.29787443761724103,
+    "within_15pct": 0.26785714285714285,
+    "share_over_deep_half": 0.0,
+    "deepest_truth_m": 3000.0
+   },
+   "Euler SI 3": {
+    "n": 33,
+    "median_rel_err": 0.7031921106559985,
+    "median_abs_rel_err": 0.7031921106559985,
+    "within_15pct": 0.0,
+    "share_over_deep_half": 0.0,
+    "deepest_truth_m": 3000.0
+   },
+   "SPI contact": {
+    "n": 32,
+    "median_rel_err": -0.5967660291566119,
+    "median_abs_rel_err": 0.5967660291566119,
+    "within_15pct": 0.0,
+    "share_over_deep_half": 0.0,
+    "deepest_truth_m": 3000.0
+   },
+   "SPI thin sheet": {
+    "n": 21,
+    "median_rel_err": -0.15388551746416154,
+    "median_abs_rel_err": 0.15994707004061942,
+    "within_15pct": 0.2857142857142857,
+    "share_over_deep_half": 0.0,
+    "deepest_truth_m": 3000.0
+   },
+   "SPI horizontal cylinder": {
+    "n": 14,
+    "median_rel_err": 0.2658404720205438,
+    "median_abs_rel_err": 0.2658404720205438,
+    "within_15pct": 0.07142857142857142,
+    "share_over_deep_half": 0.0,
+    "deepest_truth_m": 3000.0
+   }
+  },
+  "2.0|control": {
+   "Euler SI 0": {
+    "n": 148,
+    "median_rel_err": -0.5424538357926996,
+    "median_abs_rel_err": 0.5424538357926996,
+    "within_15pct": 0.0472972972972973,
+    "share_over_deep_half": 0.5202702702702703,
+    "deepest_truth_m": 3366.6680796633514
+   },
+   "Euler SI 1": {
+    "n": 89,
+    "median_rel_err": -0.1439893958922215,
+    "median_abs_rel_err": 0.1757213256579277,
+    "within_15pct": 0.43820224719101125,
+    "share_over_deep_half": 0.47191011235955055,
+    "deepest_truth_m": 3366.6680796633514
+   },
+   "Euler SI 2": {
+    "n": 54,
+    "median_rel_err": 0.3055262033312598,
+    "median_abs_rel_err": 0.3353633492769751,
+    "within_15pct": 0.2222222222222222,
+    "share_over_deep_half": 0.42592592592592593,
+    "deepest_truth_m": 3366.6680796633514
+   },
+   "Euler SI 3": {
+    "n": 35,
+    "median_rel_err": 0.7528547802394152,
+    "median_abs_rel_err": 0.7528547802394152,
+    "within_15pct": 0.0,
+    "share_over_deep_half": 0.34285714285714286,
+    "deepest_truth_m": 3366.6680796633514
+   },
+   "SPI contact": {
+    "n": 8,
+    "median_rel_err": -0.5768140875289078,
+    "median_abs_rel_err": 0.5768140875289078,
+    "within_15pct": 0.125,
+    "share_over_deep_half": 0.375,
+    "deepest_truth_m": 3226.98500169636
+   },
+   "SPI thin sheet": {
+    "n": 6,
+    "median_rel_err": -0.16371960868430144,
+    "median_abs_rel_err": 0.20989220903001982,
+    "within_15pct": 0.3333333333333333,
+    "share_over_deep_half": 0.5,
+    "deepest_truth_m": 3226.98500169636
+   },
+   "SPI horizontal cylinder": {
+    "n": 6,
+    "median_rel_err": 0.2730182963312169,
+    "median_abs_rel_err": 0.2730182963312169,
+    "within_15pct": 0.16666666666666666,
+    "share_over_deep_half": 0.5,
+    "deepest_truth_m": 3226.98500169636
+   }
+  },
+  "2.0|realistic": {
+   "Euler SI 0": {
+    "n": 148,
+    "median_rel_err": -0.542668377177087,
+    "median_abs_rel_err": 0.542668377177087,
+    "within_15pct": 0.04054054054054054,
+    "share_over_deep_half": 0.5202702702702703,
+    "deepest_truth_m": 3366.6680796633514
+   },
+   "Euler SI 1": {
+    "n": 89,
+    "median_rel_err": -0.14393488712397967,
+    "median_abs_rel_err": 0.1755235691695411,
+    "within_15pct": 0.43820224719101125,
+    "share_over_deep_half": 0.47191011235955055,
+    "deepest_truth_m": 3366.6680796633514
+   },
+   "Euler SI 2": {
+    "n": 54,
+    "median_rel_err": 0.3047802203028509,
+    "median_abs_rel_err": 0.3354739596213022,
+    "within_15pct": 0.2222222222222222,
+    "share_over_deep_half": 0.42592592592592593,
+    "deepest_truth_m": 3366.6680796633514
+   },
+   "Euler SI 3": {
+    "n": 35,
+    "median_rel_err": 0.7533841622273373,
+    "median_abs_rel_err": 0.7533841622273373,
+    "within_15pct": 0.0,
+    "share_over_deep_half": 0.34285714285714286,
+    "deepest_truth_m": 3366.6680796633514
+   },
+   "SPI contact": {
+    "n": 23,
+    "median_rel_err": -0.5848283388296803,
+    "median_abs_rel_err": 0.5848283388296803,
+    "within_15pct": 0.08695652173913043,
+    "share_over_deep_half": 0.391304347826087,
+    "deepest_truth_m": 3331.747310171603
+   },
+   "SPI thin sheet": {
+    "n": 14,
+    "median_rel_err": -0.15541430295428132,
+    "median_abs_rel_err": 0.18926629862978328,
+    "within_15pct": 0.35714285714285715,
+    "share_over_deep_half": 0.5714285714285714,
+    "deepest_truth_m": 3331.747310171603
+   },
+   "SPI horizontal cylinder": {
+    "n": 10,
+    "median_rel_err": 0.2096903258974616,
+    "median_abs_rel_err": 0.2096903258974616,
+    "within_15pct": 0.4,
+    "share_over_deep_half": 0.5,
+    "deepest_truth_m": 3122.222693221117
+   }
+  },
+  "4.0|control": {
+   "Euler SI 0": {
+    "n": 129,
+    "median_rel_err": -0.5369697315954255,
+    "median_abs_rel_err": 0.5369697315954255,
+    "within_15pct": 0.05426356589147287,
+    "share_over_deep_half": 0.3875968992248062,
+    "deepest_truth_m": 3524.451089576328
+   },
+   "Euler SI 1": {
+    "n": 73,
+    "median_rel_err": -0.10403966525452353,
+    "median_abs_rel_err": 0.1823016666948842,
+    "within_15pct": 0.4520547945205479,
+    "share_over_deep_half": 0.3698630136986301,
+    "deepest_truth_m": 3594.3779015198384
+   },
+   "Euler SI 2": {
+    "n": 51,
+    "median_rel_err": 0.3308294355067198,
+    "median_abs_rel_err": 0.34005929407740804,
+    "within_15pct": 0.23529411764705882,
+    "share_over_deep_half": 0.29411764705882354,
+    "deepest_truth_m": 3384.5974656893072
+   },
+   "Euler SI 3": {
+    "n": 33,
+    "median_rel_err": 0.7621478709878737,
+    "median_abs_rel_err": 0.7621478709878737,
+    "within_15pct": 0.030303030303030304,
+    "share_over_deep_half": 0.21212121212121213,
+    "deepest_truth_m": 3314.6706537457967
+   },
+   "SPI contact": {
+    "n": 7,
+    "median_rel_err": -0.5636684353134471,
+    "median_abs_rel_err": 0.5636684353134471,
+    "within_15pct": 0.14285714285714285,
+    "share_over_deep_half": 0.14285714285714285,
+    "deepest_truth_m": 3104.8902179152656
+   },
+   "SPI thin sheet": {
+    "n": 6,
+    "median_rel_err": -0.13391793979272537,
+    "median_abs_rel_err": 0.1951004397281017,
+    "within_15pct": 0.16666666666666666,
+    "share_over_deep_half": 0.16666666666666666,
+    "deepest_truth_m": 3104.8902179152656
+   },
+   "SPI horizontal cylinder": {
+    "n": 3,
+    "median_rel_err": 0.24766206983409236,
+    "median_abs_rel_err": 0.24766206983409236,
+    "within_15pct": 0.0,
+    "share_over_deep_half": 0.3333333333333333,
+    "deepest_truth_m": 3104.8902179152656
+   }
+  },
+  "4.0|realistic": {
+   "Euler SI 0": {
+    "n": 129,
+    "median_rel_err": -0.5379919237511067,
+    "median_abs_rel_err": 0.5379919237511067,
+    "within_15pct": 0.05426356589147287,
+    "share_over_deep_half": 0.3875968992248062,
+    "deepest_truth_m": 3524.451089576328
+   },
+   "Euler SI 1": {
+    "n": 73,
+    "median_rel_err": -0.10419014629774409,
+    "median_abs_rel_err": 0.18375430703849885,
+    "within_15pct": 0.4520547945205479,
+    "share_over_deep_half": 0.3698630136986301,
+    "deepest_truth_m": 3594.3779015198384
+   },
+   "Euler SI 2": {
+    "n": 51,
+    "median_rel_err": 0.3302331781845643,
+    "median_abs_rel_err": 0.340736638695755,
+    "within_15pct": 0.23529411764705882,
+    "share_over_deep_half": 0.29411764705882354,
+    "deepest_truth_m": 3384.5974656893072
+   },
+   "Euler SI 3": {
+    "n": 33,
+    "median_rel_err": 0.7621253859575301,
+    "median_abs_rel_err": 0.7621253859575301,
+    "within_15pct": 0.030303030303030304,
+    "share_over_deep_half": 0.21212121212121213,
+    "deepest_truth_m": 3314.6706537457967
+   },
+   "SPI contact": {
+    "n": 10,
+    "median_rel_err": -0.5892948465365364,
+    "median_abs_rel_err": 0.5892948465365364,
+    "within_15pct": 0.2,
+    "share_over_deep_half": 0.1,
+    "deepest_truth_m": 3174.817029858776
+   },
+   "SPI thin sheet": {
+    "n": 8,
+    "median_rel_err": -0.17668838769805534,
+    "median_abs_rel_err": 0.18951834259836425,
+    "within_15pct": 0.25,
+    "share_over_deep_half": 0.125,
+    "deepest_truth_m": 3174.817029858776
+   },
+   "SPI horizontal cylinder": {
+    "n": 4,
+    "median_rel_err": 0.30734834027399216,
+    "median_abs_rel_err": 0.30734834027399216,
+    "within_15pct": 0.25,
+    "share_over_deep_half": 0.25,
+    "deepest_truth_m": 3174.817029858776
+   }
+  },
+  "6.0|control": {
+   "Euler SI 0": {
+    "n": 102,
+    "median_rel_err": -0.5567314157337813,
+    "median_abs_rel_err": 0.5567314157337813,
+    "within_15pct": 0.049019607843137254,
+    "share_over_deep_half": 0.2549019607843137,
+    "deepest_truth_m": 3472.969058695544
+   },
+   "Euler SI 1": {
+    "n": 69,
+    "median_rel_err": -0.13867166316594584,
+    "median_abs_rel_err": 0.2078192533732057,
+    "within_15pct": 0.4057971014492754,
+    "share_over_deep_half": 0.2318840579710145,
+    "deepest_truth_m": 3472.969058695544
+   },
+   "Euler SI 2": {
+    "n": 47,
+    "median_rel_err": 0.26759263605032424,
+    "median_abs_rel_err": 0.29857219322419287,
+    "within_15pct": 0.3617021276595745,
+    "share_over_deep_half": 0.1702127659574468,
+    "deepest_truth_m": 3472.969058695544
+   },
+   "Euler SI 3": {
+    "n": 31,
+    "median_rel_err": 0.6518133004910901,
+    "median_abs_rel_err": 0.6518133004910901,
+    "within_15pct": 0.0,
+    "share_over_deep_half": 0.0967741935483871,
+    "deepest_truth_m": 3262.760588164191
+   },
+   "SPI contact": {
+    "n": 6,
+    "median_rel_err": -0.21728827853121802,
+    "median_abs_rel_err": 0.21728827853121802,
+    "within_15pct": 0.5,
+    "share_over_deep_half": 0.16666666666666666,
+    "deepest_truth_m": 3052.5521176328384
+   },
+   "SPI thin sheet": {
+    "n": 5,
+    "median_rel_err": 0.39053463587248866,
+    "median_abs_rel_err": 0.39053463587248866,
+    "within_15pct": 0.4,
+    "share_over_deep_half": 0.2,
+    "deepest_truth_m": 3052.5521176328384
+   },
+   "SPI horizontal cylinder": {
+    "n": 5,
+    "median_rel_err": 1.1105459902762163,
+    "median_abs_rel_err": 1.1105459902762163,
+    "within_15pct": 0.0,
+    "share_over_deep_half": 0.2,
+    "deepest_truth_m": 3052.5521176328384
+   }
+  },
+  "6.0|realistic": {
+   "Euler SI 0": {
+    "n": 104,
+    "median_rel_err": -0.5575285717422966,
+    "median_abs_rel_err": 0.5575285717422966,
+    "within_15pct": 0.04807692307692308,
+    "share_over_deep_half": 0.25,
+    "deepest_truth_m": 3472.969058695544
+   },
+   "Euler SI 1": {
+    "n": 67,
+    "median_rel_err": -0.13905939029120903,
+    "median_abs_rel_err": 0.20962401627140878,
+    "within_15pct": 0.417910447761194,
+    "share_over_deep_half": 0.23880597014925373,
+    "deepest_truth_m": 3472.969058695544
+   },
+   "Euler SI 2": {
+    "n": 48,
+    "median_rel_err": 0.28371006048765035,
+    "median_abs_rel_err": 0.30091202607193857,
+    "within_15pct": 0.3541666666666667,
+    "share_over_deep_half": 0.1875,
+    "deepest_truth_m": 3472.969058695544
+   },
+   "Euler SI 3": {
+    "n": 31,
+    "median_rel_err": 0.6528577876142019,
+    "median_abs_rel_err": 0.6528577876142019,
+    "within_15pct": 0.0,
+    "share_over_deep_half": 0.0967741935483871,
+    "deepest_truth_m": 3262.760588164191
+   },
+   "SPI contact": {
+    "n": 10,
+    "median_rel_err": -0.15777327173995798,
+    "median_abs_rel_err": 0.15777327173995798,
+    "within_15pct": 0.5,
+    "share_over_deep_half": 0.0,
+    "deepest_truth_m": 2421.9267060387792
+   },
+   "SPI thin sheet": {
+    "n": 7,
+    "median_rel_err": 0.39005406826911676,
+    "median_abs_rel_err": 0.43837147716093605,
+    "within_15pct": 0.2857142857142857,
+    "share_over_deep_half": 0.0,
+    "deepest_truth_m": 2421.9267060387792
+   },
+   "SPI horizontal cylinder": {
+    "n": 5,
+    "median_rel_err": 1.109780275056748,
+    "median_abs_rel_err": 1.109780275056748,
+    "within_15pct": 0.2,
+    "share_over_deep_half": 0.0,
+    "deepest_truth_m": 2421.9267060387792
+   }
+  }
+ },
+ "euler_vs_spi": [
+  {
+   "dip": 0.0,
+   "euler_si": 0,
+   "spi_model": "contact",
+   "euler_bias": -0.5457007263470289,
+   "spi_bias": -0.5967660291566119,
+   "difference": -0.05106530280958299
+  },
+  {
+   "dip": 2.0,
+   "euler_si": 0,
+   "spi_model": "contact",
+   "euler_bias": -0.542668377177087,
+   "spi_bias": -0.5848283388296803,
+   "difference": -0.04215996165259328
+  },
+  {
+   "dip": 4.0,
+   "euler_si": 0,
+   "spi_model": "contact",
+   "euler_bias": -0.5379919237511067,
+   "spi_bias": -0.5892948465365364,
+   "difference": -0.051302922785429694
+  },
+  {
+   "dip": 6.0,
+   "euler_si": 0,
+   "spi_model": "contact",
+   "euler_bias": -0.5575285717422966,
+   "spi_bias": -0.15777327173995798,
+   "difference": 0.39975530000233866
+  },
+  {
+   "dip": 0.0,
+   "euler_si": 1,
+   "spi_model": "thin sheet",
+   "euler_bias": -0.14810554808912518,
+   "spi_bias": -0.15388551746416154,
+   "difference": -0.005779969375036359
+  },
+  {
+   "dip": 2.0,
+   "euler_si": 1,
+   "spi_model": "thin sheet",
+   "euler_bias": -0.14393488712397967,
+   "spi_bias": -0.15541430295428132,
+   "difference": -0.011479415830301654
+  },
+  {
+   "dip": 4.0,
+   "euler_si": 1,
+   "spi_model": "thin sheet",
+   "euler_bias": -0.10419014629774409,
+   "spi_bias": -0.17668838769805534,
+   "difference": -0.07249824140031125
+  },
+  {
+   "dip": 6.0,
+   "euler_si": 1,
+   "spi_model": "thin sheet",
+   "euler_bias": -0.13905939029120903,
+   "spi_bias": 0.39005406826911676,
+   "difference": 0.5291134585603258
+  }
+ ]
+}

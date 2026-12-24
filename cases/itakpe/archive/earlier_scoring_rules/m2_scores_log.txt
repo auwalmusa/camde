@@ -1,0 +1,85 @@
+d/z = 2 done
+d/z = 3 done
+d/z = 4 done
+d/z = 6 done
+d/z = 10 done
+
+REALISTIC pipeline, rule v2. Cell: depth with both sources (interference = together - alone)
+source  method                                d/z = 2            d/z = 3            d/z = 4            d/z = 6           d/z = 10
+A 1200  Euler SI 1                      1128 (  +308)      1008 (  +141)       904 (   +53)       797 (   -55)       852 (    -1)
+A 1200  Euler SI 2                      1824 (  +454)      1639 (  +260)      1533 (  +162)      1447 (   +77)      1364 (    -3)
+A 1200  Euler SI 3                      2494 (  +551)      2330 (  +386)      2261 (  +315)      2106 (  +159)      1963 (   +17)
+A 1200  SPI contact                      572 (  +113)       541 (   +82)       494 (   +44)       457 (   +14)       459 (    +3)
+A 1200  SPI thin sheet                  1223 (  +227)      1162 (  +165)      1068 (   +89)       995 (   +27)       998 (    +5)
+A 1200  SPI horizontal cylinder         1875 (  +340)      1783 (  +248)      1641 (  +133)      1532 (   +41)      1537 (    +8)
+B 2400  Euler SI 1                      1978 (  +170)      1996 (  +160)      2050 (  +166)      1954 (   +18)      1872 (    -3)
+B 2400  Euler SI 2                      3010 (  +180)      3060 (  +222)      2973 (  +146)      2932 (  +108)      2818 (    +2)
+B 2400  Euler SI 3                      4016 (  +195)      4182 (  +360)      3990 (  +169)      4234 (  +414)      3820 (   +11)
+B 2400  SPI contact                     1010 (   +64)       970 (    -2)      1007 (   +40)       977 (   +10)       972 (    +1)
+B 2400  SPI thin sheet                  2101 (  +128)      2019 (    -4)      2095 (   +79)      2033 (   +20)      2024 (    +3)
+B 2400  SPI horizontal cylinder         3191 (  +192)      3068 (    -6)      3182 (  +119)      3090 (   +31)      3076 (    +4)
+
+CONTROL pipeline, rule v2. Cell: depth with both sources (interference = together - alone)
+source  method                                d/z = 2            d/z = 3            d/z = 4            d/z = 6           d/z = 10
+A 1200  Euler SI 1                      1120 (  +305)      1002 (  +139)       903 (   +57)       792 (   -55)       848 (    -1)
+A 1200  Euler SI 2                      1817 (  +452)      1629 (  +258)      1526 (  +162)      1441 (   +78)      1359 (    -3)
+A 1200  Euler SI 3                      2640 (  +703)      2319 (  +385)      2254 (  +316)      2106 (  +167)      1957 (   +17)
+A 1200  SPI contact                      574 (  +111)       532 (   +69)       503 (   +40)       476 (   +14)       465 (    +2)
+A 1200  SPI thin sheet                  1227 (  +221)      1144 (  +138)      1086 (   +80)      1032 (   +27)      1010 (    +5)
+A 1200  SPI horizontal cylinder         1880 (  +332)      1757 (  +208)      1668 (  +120)      1589 (   +41)      1555 (    +7)
+B 2400  Euler SI 1                      1977 (  +169)      1994 (  +159)      2052 (  +216)      1955 (   +18)      1803 (   -73)
+B 2400  Euler SI 2                      3010 (  +180)      3059 (  +221)      2973 (  +146)      2936 (  +112)      2818 (    +4)
+B 2400  Euler SI 3                      4016 (  +194)      4181 (  +358)      3990 (  +168)      4237 (  +415)      3821 (    +8)
+B 2400  SPI contact                            MISSED      1044 (   +67)      1013 (   +37)       987 (   +10)       978 (    +1)
+B 2400  SPI thin sheet                         MISSED      2168 (  +134)      2107 (   +73)      2054 (   +21)      2036 (    +3)
+B 2400  SPI horizontal cylinder                MISSED      3292 (  +201)      3200 (  +110)      3122 (   +31)      3094 (    +4)
+
+REALISTIC pipeline, rule v1. Cell: depth with both sources (interference = together - alone)
+source  method                                d/z = 2            d/z = 3            d/z = 4            d/z = 6           d/z = 10
+A 1200  Euler SI 1                      1438 (  -126)      1013 (  -330)       932 (  -345)      1076 (  -324)      3373 ( +1650)
+A 1200  Euler SI 2                      1824 (  +454)      1639 (  +260)      1533 (  +162)      1528 (  +158)      5017 ( +3650)
+A 1200  Euler SI 3                      2494 (  +551)      2330 (  +386)      2261 (  +315)      2061 (  +114)      3934 ( +1988)
+A 1200  SPI contact                      572 (  +113)       541 (   +82)       494 (   +44)       457 (   +14)       459 (    +3)
+A 1200  SPI thin sheet                  1223 (  +227)      1162 (  +165)      1068 (   +89)       995 (   +27)       998 (    +5)
+A 1200  SPI horizontal cylinder         1875 (  +340)      1783 (  +248)      1641 (  +133)      1532 (   +41)      1537 (    +8)
+B 2400  Euler SI 1                      2028 (   +76)      2040 (  +109)      2069 (   +80)      2005 (   +23)      1986 (   -22)
+B 2400  Euler SI 2                      3010 (  +180)      3060 (  +222)      2973 (  +146)      2966 (  +142)      2923 (  +107)
+B 2400  Euler SI 3                      4016 (  +195)      4182 (  +360)      3990 (  +169)      4234 (  +414)      3842 (   +34)
+B 2400  SPI contact                     1010 (   +64)       970 (    -2)      1007 (   +40)       977 (   +10)       972 (    +1)
+B 2400  SPI thin sheet                  2101 (  +128)      2019 (    -4)      2095 (   +79)      2033 (   +20)      2024 (    +3)
+B 2400  SPI horizontal cylinder         3191 (  +192)      3068 (    -6)      3182 (  +119)      3090 (   +31)      3076 (    +4)
+
+Euler solutions near NEITHER source (rule v2): count, median depth. Both sources present:
+realistic  SI 1                       6 (  8116 m)       5 (  8446 m)       3 (  4296 m)      11 (  3598 m)      20 (  5490 m)
+realistic  SI 2                                  0                  0                  0       5 (  4849 m)       8 (  6565 m)
+realistic  SI 3                                  0                  0                  0       1 (  1742 m)       6 (  8843 m)
+control    SI 1                      17 ( 12116 m)      13 ( 10933 m)       8 (  8387 m)      14 (  3617 m)      18 (  4848 m)
+control    SI 2                                  0                  0                  0       5 (  4848 m)       8 (  6583 m)
+control    SI 3                                  0                  0                  0       1 (  1732 m)       6 (  8865 m)
+
+Rule v2. Interference toward the other source, d/z <= 4: 39 of 69 (A: 36 of 36, B: 3 of 33)
+Median |interference|, d/z <= 4: 165 m; at d/z = 10: 3 m
+Missed sources (both present): control B SPI contact d/z=2, control B SPI thin sheet d/z=2, control B SPI horizontal cylinder d/z=2
+
+Agreement vs accuracy, realistic, both sources present, rule v2:
+source pair                           d/z   Euler     SPI   differ  Euler err   SPI err
+A      SI 1 vs thin sheet               2    1127    1223      +96        -72       +23
+A      SI 1 vs thin sheet               3    1008    1162     +154       -192       -38
+A      SI 1 vs thin sheet               4     904    1067     +163       -296      -132
+A      SI 1 vs thin sheet               6     797     995     +198       -403      -205
+A      SI 1 vs thin sheet              10     852     998     +146       -348      -202
+A      SI 2 vs horizontal cylinder      2    1824    1875      +51       +624      +675
+A      SI 2 vs horizontal cylinder      3    1639    1783     +144       +439      +583
+A      SI 2 vs horizontal cylinder      4    1533    1641     +108       +333      +441
+A      SI 2 vs horizontal cylinder      6    1447    1532      +85       +247      +332
+A      SI 2 vs horizontal cylinder     10    1364    1537     +173       +164      +337
+B      SI 1 vs thin sheet               2    1978    2101     +123       -422      -299
+B      SI 1 vs thin sheet               3    1996    2019      +23       -404      -381
+B      SI 1 vs thin sheet               4    2050    2095      +44       -350      -305
+B      SI 1 vs thin sheet               6    1954    2033      +79       -446      -367
+B      SI 1 vs thin sheet              10    1873    2024     +151       -528      -376
+B      SI 2 vs horizontal cylinder      2    3010    3191     +181       +610      +791
+B      SI 2 vs horizontal cylinder      3    3060    3068       +9       +660      +668
+B      SI 2 vs horizontal cylinder      4    2973    3182     +209       +573      +782
+B      SI 2 vs horizontal cylinder      6    2932    3090     +158       +532      +690
+B      SI 2 vs horizontal cylinder     10    2818    3076     +258       +418      +676

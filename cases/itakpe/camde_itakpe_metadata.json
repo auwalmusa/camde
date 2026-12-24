@@ -1,0 +1,424 @@
+{
+  "project": "CAMDE",
+  "case": "CAMDE-Itakpe",
+  "written_by": "src/camde/itakpe/metadata.py",
+  "status": "Provisional until independently checked.",
+  "coordinate_convention": {
+    "system": "local Cartesian, metres: easting, northing, up",
+    "ground_m": 0.0,
+    "ground_note": "Flat ground at up = 0 m.",
+    "sensor_height_above_ground_m": 80.0,
+    "depth": "Depths are positive downward. Depth below ground is measured from the ground (up = 0 m); depth below sensor is measured from the sensor (up = 80 m), so depth below sensor = depth below ground + 80 m.",
+    "truth_file_depth_keys": "Keys ending _below_ground_m or _below_sensor_m say which. Depth keys without that suffix are below ground: m3 basement_depth_upthrown_m and basement_depth_downthrown_m (src/camde/itakpe/m3.py docstring), m4 top_depth_at_centre_m and bottom_depth_m (src/camde/itakpe/m4.py docstring and prism geometry), m5 depth_to_top_m and depth_to_bottom_m (src/camde/itakpe/m5.py docstring and prism geometry)."
+  },
+  "geomagnetic_reference": {
+    "site": "Itakpe mine, Kogi State, Nigeria",
+    "latitude_deg": 7.618,
+    "longitude_deg": 6.318,
+    "coordinates_note": "Passed to ppigrf as geodetic latitude and longitude (degrees, north and east positive).",
+    "height_km": 0.0,
+    "height_note": "Height above the WGS84 ellipsoid (ppigrf convention), taken as ground level at the site.",
+    "igrf_model": "IGRF-14",
+    "epoch_decimal_year": 2025.0,
+    "epoch_iso": "2025-01-01T00:00:00",
+    "evaluation": "camde.core.reference_field(): ppigrf.igrf at the epoch date, coefficients interpolated linearly in time",
+    "ppigrf_version": "2.2.0",
+    "coefficient_file": "IGRF14.shc",
+    "coefficient_file_sha256": "717f6dce821a8f2bfcc6a77f79cc227ba91f61aeb458d5433e8c72450d48f8e0",
+    "field": {
+      "total_nT": 33277.24374931932,
+      "inclination_deg": -10.435863931355218,
+      "declination_deg": -0.5210427550239147
+    },
+    "sign_convention": "Inclination positive downward; declination positive east of geographic north.",
+    "height_convention_note": "The field is evaluated at 0 km above the WGS84 ellipsoid as a modelling convention; at the 80 m sensor height F would be about 1.54 nT lower (computed 17 Dec 2026)."
+  },
+  "field_at_acquisition_epoch_information_only": {
+    "information_only": true,
+    "note": "Information only: CAMDE uses epoch 2025.0 for every model. Epoch 2007.5 is the midpoint of the 2005 to 2009 NGSA programme (2005.0 to 2010.0), Jimoh et al. 2021 p. 110; not the Itakpe block's flying date, which neither paper gives. It shows how far the field at the site has moved since the national surveys.",
+    "epoch_decimal_year": 2007.5,
+    "epoch_iso": "2007-07-02T12:00:00",
+    "field": {
+      "total_nT": 33079.88610295607,
+      "inclination_deg": -9.849006246288898,
+      "declination_deg": -2.380773192767991
+    },
+    "camde_2025_minus_acquisition_epoch": {
+      "total_nT": 197.35764636324893,
+      "inclination_deg": -0.5868576850663203,
+      "declination_deg": 1.8597304377440762
+    }
+  },
+  "survey_specification": {
+    "values_from": "camde.core.SURVEY",
+    "coverage_note": "Neither paper's study sheets cover Itakpe (Jimoh et al. 2021: sheets 163 to 165 and 184 to 186; Tawey et al. 2020: sheets 144, 145, 165, 166, 186, 187, 207 and 208; sheet numbers as read on 17 Dec 2026), so their values describe the national programme, not the Itakpe block.",
+    "parameters": {
+      "line_spacing_m": {
+        "value": 500.0,
+        "unit": "m",
+        "meaning": "flight-line spacing",
+        "sources": [
+          {
+            "source": "NGSA_specification",
+            "page": null,
+            "states": "flight line spacing 500 metres",
+            "consistent_with_camde_value": true
+          },
+          {
+            "source": "Jimoh_et_al_2021",
+            "page": "p. 110",
+            "states": "flight spacing 500 m",
+            "consistent_with_camde_value": true,
+            "note": "Jimoh et al. 2021 p. 110 gives its survey values as based on information provided by the NGSA: it restates the NGSA values and is not an independent source."
+          },
+          {
+            "source": "Tawey_et_al_2020",
+            "page": "p. 15",
+            "states": "flight lines 500 m apart",
+            "consistent_with_camde_value": true
+          }
+        ]
+      },
+      "line_azimuth_deg": {
+        "value": 135.0,
+        "unit": "degrees clockwise from north",
+        "meaning": "flight-line direction (NW-SE)",
+        "sources": [
+          {
+            "source": "NGSA_specification",
+            "page": null,
+            "states": "flight line trend 135 degrees",
+            "consistent_with_camde_value": true
+          },
+          {
+            "source": "Jimoh_et_al_2021",
+            "page": "p. 110",
+            "states": "flight lines NW-SE (135 degrees)",
+            "consistent_with_camde_value": true,
+            "note": "Jimoh et al. 2021 p. 110 gives its survey values as based on information provided by the NGSA: it restates the NGSA values and is not an independent source."
+          },
+          {
+            "source": "Tawey_et_al_2020",
+            "page": "p. 15",
+            "states": "flight lines NW-SE",
+            "consistent_with_camde_value": true
+          }
+        ]
+      },
+      "tie_spacing_m": {
+        "value": 5000.0,
+        "unit": "m",
+        "meaning": "tie-line spacing",
+        "sources": [
+          {
+            "source": "NGSA_specification",
+            "page": null,
+            "states": "tie line spacing 5000 metres",
+            "consistent_with_camde_value": true
+          },
+          {
+            "source": "Jimoh_et_al_2021",
+            "page": "p. 110",
+            "states": "tie lines 5 km apart",
+            "consistent_with_camde_value": true,
+            "note": "Jimoh et al. 2021 p. 110 gives its survey values as based on information provided by the NGSA: it restates the NGSA values and is not an independent source."
+          },
+          {
+            "source": "Tawey_et_al_2020",
+            "page": "p. 15",
+            "states": "tie lines 2,000 m apart",
+            "consistent_with_camde_value": false
+          }
+        ],
+        "note": "Sources disagree: see discrepancies."
+      },
+      "tie_azimuth_deg": {
+        "value": 45.0,
+        "unit": "degrees clockwise from north",
+        "meaning": "tie-line direction (NE-SW)",
+        "sources": [
+          {
+            "source": "NGSA_specification",
+            "page": null,
+            "states": "tie line trend 45 degrees",
+            "consistent_with_camde_value": true
+          },
+          {
+            "source": "Jimoh_et_al_2021",
+            "page": "p. 110",
+            "states": "tie lines NE-SW (45 degrees)",
+            "consistent_with_camde_value": true,
+            "note": "Jimoh et al. 2021 p. 110 gives its survey values as based on information provided by the NGSA: it restates the NGSA values and is not an independent source."
+          },
+          {
+            "source": "Tawey_et_al_2020",
+            "page": "p. 15",
+            "states": "tie lines NE-SW",
+            "consistent_with_camde_value": true
+          }
+        ]
+      },
+      "terrain_clearance_m": {
+        "value": 80.0,
+        "unit": "m",
+        "meaning": "sensor height above ground (mean terrain clearance)",
+        "sources": [
+          {
+            "source": "NGSA_specification",
+            "page": null,
+            "states": "sensor mean terrain clearance 80 metres",
+            "consistent_with_camde_value": true
+          },
+          {
+            "source": "Jimoh_et_al_2021",
+            "page": "p. 110",
+            "states": "sensor mean terrain clearance 80 m",
+            "consistent_with_camde_value": true,
+            "note": "Jimoh et al. 2021 p. 110 gives its survey values as based on information provided by the NGSA: it restates the NGSA values and is not an independent source."
+          },
+          {
+            "source": "Tawey_et_al_2020",
+            "page": "p. 15",
+            "states": "terrain clearance 80 m",
+            "consistent_with_camde_value": true
+          }
+        ]
+      },
+      "sample_interval_m": {
+        "value": 7.0,
+        "unit": "m",
+        "meaning": "along-line distance between samples",
+        "sources": [
+          {
+            "source": "NGSA_specification",
+            "page": null,
+            "states": "magnetic data recorded every 0.1 seconds or less, about 7 m",
+            "consistent_with_camde_value": true
+          },
+          {
+            "source": "Jimoh_et_al_2021",
+            "page": "p. 110",
+            "states": "magnetometer sampling 0.1 s; aircraft speed 250 to 290 km/h",
+            "consistent_with_camde_value": true,
+            "note": "Jimoh et al. 2021 p. 110 gives its survey values as based on information provided by the NGSA: it restates the NGSA values and is not an independent source."
+          },
+          {
+            "source": "Tawey_et_al_2020",
+            "page": "p. 15",
+            "states": "recording interval 0.1 s (about 7.5 m)",
+            "consistent_with_camde_value": true,
+            "note": "Not equal to 7 m; 7 m and 7.5 m both lie in the 6.9 to 8.1 m range derived below."
+          }
+        ],
+        "derivation": {
+          "sampling_interval_s": 0.1,
+          "aircraft_speed_km_per_h": [
+            250.0,
+            290.0
+          ],
+          "distance_per_sample_m": [
+            6.944444444444445,
+            8.055555555555555
+          ],
+          "note": "0.1 s at 250 to 290 km/h is 6.9 to 8.1 m per sample; 7 m lies in that range.",
+          "camde_value_in_range": true
+        }
+      }
+    },
+    "discrepancies": [
+      {
+        "parameter": "tie_spacing_m",
+        "values": [
+          {
+            "source": "NGSA_specification",
+            "page": null,
+            "value_m": 5000.0,
+            "note": "Read on 23 Dec 2026. The document covers one survey, dated 07/12/06 to 31/05/07, and does not name the area surveyed."
+          },
+          {
+            "source": "Jimoh_et_al_2021",
+            "page": "p. 110",
+            "value_m": 5000.0,
+            "note": "Jimoh et al. 2021 p. 110 gives its survey values as based on information provided by the NGSA: it restates the NGSA values and is not an independent source."
+          },
+          {
+            "source": "Tawey_et_al_2020",
+            "page": "p. 15",
+            "value_m": 2000.0
+          }
+        ],
+        "camde_value_m": 5000.0,
+        "note": "Jimoh et al. 2021 restates the NGSA values (p. 110: based on information provided by the NGSA), so the 5 km figure rests on one primary source (NGSA), contradicted by Tawey et al. 2020 p. 15 (2,000 m).",
+        "action": "Recorded only. CAMDE uses 5,000 m; the model is not changed."
+      }
+    ],
+    "acquisition_context": {
+      "used_by_camde_models": false,
+      "note": "Stated by the sources for the national surveys; recorded for context only.",
+      "items": [
+        {
+          "item": "contractor and years",
+          "value": "Fugro, 2005 to 2009",
+          "source": "Jimoh_et_al_2021",
+          "page": "p. 110"
+        },
+        {
+          "item": "contractor and year",
+          "value": "Fugro, 2009",
+          "source": "Tawey_et_al_2020",
+          "page": "p. 15"
+        },
+        {
+          "item": "aircraft speed",
+          "value_km_per_h": [
+            250.0,
+            290.0
+          ],
+          "source": "Jimoh_et_al_2021",
+          "page": "p. 110"
+        },
+        {
+          "item": "magnetometer sampling interval",
+          "value_s": 0.1,
+          "source": "Jimoh_et_al_2021",
+          "page": "p. 110"
+        },
+        {
+          "item": "distributed grid cell size",
+          "value_m": 50.0,
+          "source": "Jimoh_et_al_2021",
+          "page": "p. 110"
+        }
+      ]
+    }
+  },
+  "references": {
+    "NGSA_specification": {
+      "citation": "NGSA, Aeromagnetic Survey Specification document",
+      "url": "https://ngsa.gov.ng/wp-content/uploads/2019/10/Aeromagnetic-Survey-Specification-Document.pdf",
+      "note": "Read on 23 Dec 2026. The document covers one survey, dated 07/12/06 to 31/05/07, and does not name the area surveyed."
+    },
+    "Jimoh_et_al_2021": {
+      "citation": "Jimoh, N. L., Udensi, E. E., Adetona, A. A. & Ejepu, J. S. (2021). Nigerian Journal of Physics 30(2): 108-116.",
+      "page_used": "p. 110",
+      "note": "Jimoh et al. 2021 p. 110 gives its survey values as based on information provided by the NGSA: it restates the NGSA values and is not an independent source."
+    },
+    "Tawey_et_al_2020": {
+      "citation": "Tawey, M. D. et al. (2020). Journal of Geography, Environment and Earth Science International 24(5): 11-29.",
+      "doi": "10.9734/JGEESI/2020/v24i530223",
+      "page_used": "p. 15"
+    }
+  },
+  "truth_files": [
+    {
+      "file": "cases/itakpe/data/m1_truth.json",
+      "sha256": "11de08934de7be9363c4459050e37bf892bda1b59d9548f80adc74d5aaf262d2",
+      "bytes": 1136,
+      "stored_field": {
+        "total_nT": 33277.24374931932,
+        "inclination_deg": -10.435863931355218,
+        "declination_deg": -0.5210427550239147
+      },
+      "abs_difference": {
+        "total_nT": 0.0,
+        "inclination_deg": 0.0,
+        "declination_deg": 0.0
+      },
+      "stored_reference_keys_equal_REFERENCE": {
+        "site": true,
+        "latitude_deg": true,
+        "longitude_deg": true,
+        "igrf_model": true,
+        "epoch": true
+      }
+    },
+    {
+      "file": "cases/itakpe/data/m2_truth.json",
+      "sha256": "54e04651026426a363be690d320e4b512774b0ad3f9aef590d9f1395c7605141",
+      "bytes": 4128,
+      "stored_field": {
+        "total_nT": 33277.24374931932,
+        "inclination_deg": -10.435863931355218,
+        "declination_deg": -0.5210427550239147
+      },
+      "abs_difference": {
+        "total_nT": 0.0,
+        "inclination_deg": 0.0,
+        "declination_deg": 0.0
+      },
+      "stored_reference_keys_equal_REFERENCE": {
+        "epoch": true
+      }
+    },
+    {
+      "file": "cases/itakpe/data/m3_truth.json",
+      "sha256": "350266dcdd6a98ec09f2b4427711772cc07cf8b8653456b50b406db659488941",
+      "bytes": 1485,
+      "stored_field": {
+        "total_nT": 33277.24374931932,
+        "inclination_deg": -10.435863931355218,
+        "declination_deg": -0.5210427550239147
+      },
+      "abs_difference": {
+        "total_nT": 0.0,
+        "inclination_deg": 0.0,
+        "declination_deg": 0.0
+      },
+      "stored_reference_keys_equal_REFERENCE": {
+        "epoch": true
+      }
+    },
+    {
+      "file": "cases/itakpe/data/m4_truth.json",
+      "sha256": "504b00b66cabba45f526eb0131552825a300c89ca9cdd5d6b1bc7fac8fcac2b3",
+      "bytes": 1372,
+      "stored_field": {
+        "total_nT": 33277.24374931932,
+        "inclination_deg": -10.435863931355218,
+        "declination_deg": -0.5210427550239147
+      },
+      "abs_difference": {
+        "total_nT": 0.0,
+        "inclination_deg": 0.0,
+        "declination_deg": 0.0
+      },
+      "stored_reference_keys_equal_REFERENCE": {
+        "epoch": true
+      }
+    },
+    {
+      "file": "cases/itakpe/data/m5_truth.json",
+      "sha256": "88a9b6f1ec80eb65b5acb461a56bd6616da0665acda9c4af80ba820da3acb1cf",
+      "bytes": 895,
+      "stored_field": {
+        "total_nT": 33277.24374931932,
+        "inclination_deg": -10.435863931355218,
+        "declination_deg": -0.5210427550239147
+      },
+      "abs_difference": {
+        "total_nT": 0.0,
+        "inclination_deg": 0.0,
+        "declination_deg": 0.0
+      },
+      "stored_reference_keys_equal_REFERENCE": {
+        "epoch": true
+      }
+    }
+  ],
+  "truth_file_check": {
+    "compared_with": "camde.core.reference_field() at epoch 2025.0",
+    "max_abs_difference_total_nT": 0.0,
+    "max_abs_difference_angle_deg": 0.0,
+    "tolerance": {
+      "total_nT": 1e-09,
+      "angle_deg": 1e-09
+    },
+    "all_within_tolerance": true,
+    "all_stored_reference_keys_equal": true
+  },
+  "software": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "ppigrf": "2.2.0"
+  }
+}

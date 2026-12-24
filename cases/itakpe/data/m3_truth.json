@@ -1,0 +1,45 @@
+{
+ "model": "M3",
+ "case": "CAMDE-Itakpe",
+ "depth_frame": "every depth is below ground unless the key says below_sensor",
+ "what_it_tests": "Contact geometry and structural index choice",
+ "field": {
+  "total_nT": 33277.24374931932,
+  "inclination_deg": -10.435863931355218,
+  "declination_deg": -0.5210427550239147,
+  "epoch": 2025.0
+ },
+ "susceptibility_SI": 0.05,
+ "sensor_height_above_ground_m": 80.0,
+ "basement_depth_upthrown_m": 1000.0,
+ "basement_depth_downthrown_m": 3500.0,
+ "fault": "vertical, through the origin; upthrown side to the right of the strike direction",
+ "scoring_truth": "depth to the top of the step, 1,000 m, for solutions within 1,000 m of the trace",
+ "theory_spi_contact_depth_below_ground_m": 749.6995708154507,
+ "strikes": {
+  "N-S": {
+   "azimuth_deg": 0.0,
+   "local_declination_deg": -0.5210427550239147,
+   "field_angle_to_strike_deg": 0.5210427550239132,
+   "peak_to_peak_nT": 9.86963901091555
+  },
+  "NE-SW": {
+   "azimuth_deg": 45.0,
+   "local_declination_deg": -45.52104275502391,
+   "field_angle_to_strike_deg": 45.52104275502391,
+   "peak_to_peak_nT": 159.74363411172826
+  },
+  "E-W": {
+   "azimuth_deg": 90.0,
+   "local_declination_deg": -90.52104275502391,
+   "field_angle_to_strike_deg": 89.47895724497607,
+   "peak_to_peak_nT": 302.1988562101751
+  },
+  "NW-SE": {
+   "azimuth_deg": 135.0,
+   "local_declination_deg": -135.52104275502393,
+   "field_angle_to_strike_deg": 44.47895724497607,
+   "peak_to_peak_nT": 154.46200504066903
+  }
+ }
+}

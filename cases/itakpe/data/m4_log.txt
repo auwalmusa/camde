@@ -1,0 +1,5 @@
+dip   0 deg: top   3000 to   3000 m across the survey; anomaly -12.20 to 17.45 nT (101 s)
+dip   2 deg: top   2511 to   3489 m across the survey; anomaly -13.02 to 20.56 nT (113 s)
+dip   4 deg: top   2021 to   3979 m across the survey; anomaly -15.83 to 25.00 nT (115 s)
+dip   6 deg: top   1529 to   4471 m across the survey; anomaly -20.20 to 33.23 nT (100 s)
+1600 prisms; susceptibility sample mean 0.00002, std 0.01019 SI

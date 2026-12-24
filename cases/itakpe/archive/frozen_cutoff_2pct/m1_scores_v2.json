@@ -1,0 +1,1593 @@
+{
+ "task": "6k",
+ "model": "M1",
+ "case": "CAMDE-Itakpe",
+ "rules": "Task 6k: restate M1 and M2 under the frozen rules. Re-scoring only: no model is regenerated and no existing\nscript or output is changed.\n\nTwo rules were adopted after M1 and M2 were first scored:\n  1  Scoring rule v2 (post hoc: written after the first M2 run, see score_m2.py). A source's zone is every point\n     within the source's true depth to top (horizontally, depth below ground) of its outline, inside its Voronoi\n     cell (nearer centre). Euler estimate per source: median depth of the accepted solutions in the zone. A source\n     with nothing in its zone is MISSED, with no depth. Solutions outside every zone are spurious (count and median\n     depth). M1 has one source, so its Voronoi cell is the whole map and its zone is every point within 1,200 m of\n     the 1 km square outline.\n  2  The frozen SPI solution rule (task 6h): baselines.spi_solutions, the USGS LOCDEP procedure adopted unchanged\n     (5 x 5 crest maximum; strike from the narrowest of 4 grid directions; least-squares fit of the local-wavenumber\n     curve across strike; accept if SE(d)/d is at most 15%). Per-source estimate: fitted depth of the strongest\n     accepted crest (largest local wavenumber at the crest) in the rule v2 zone, as in score_m3.py and score_m5.py.\n\nWhat is re-scored:\n  M1 Euler    SI 1, 2, 3, control and realistic pipelines, the four windows of euler_m1.py (1.75, 2.5, 3.5, 4.5 km;\n              2.5 km is the frozen window, the other three are M1's reported window sweep): old rule (median of all\n              accepted solutions) and rule v2.\n  M1 SPI      the four inputs of spi_m1.py (control TMI, control ideal RTP, realistic TMI, realistic FFT RTP),\n              contact, thin sheet and horizontal cylinder: old rule (strongest Blakely & Simpson level-4 peak in the\n              region; median of all such peaks) and the frozen SPI rule under rule v2.\n  M1 pairs    Euler versus SPI under the same source assumption (SI 1 / thin sheet, SI 2 / horizontal cylinder),\n              realistic pipeline, 2.5 km window, raw TMI, as stored in output/m1_spi_results.json.\n  M2 SPI      every SPI row of output/m2_scores.json under rule v2, re-scored with the frozen SPI rule. M2 Euler is\n              already scored under rule v2; it is re-run only as a control and is not changed.\n  M2 summary  the pooled interference statistics and the Euler versus SPI pairs that score_m2.py prints, recomputed\n              with the new SPI rows (Euler rule v2 rows unchanged).\n\nNot changed: every setting of euler_m1.py, spi_m1.py and score_m2.py (grids, pipelines, masks, windows, acceptance,\nstructural indices). SI 0 is not added: M1 and M2 were run with SI 1 to 3, and this task re-scores, it does not extend.\n\nControls (old rules; they must reproduce the stored outputs before any new number is read):\n  output/m1_euler_results.json (every median), output/m1_spi_results.json (every primary and secondary value, peak\n  count and strongest-peak position), output/m2_scores.json (every row, rules v1 and v2, Euler and SPI; the Euler\n  spurious counts; the Euler versus SPI pairs).\nCross-checks of the new rule against output/spi_rule_validation.json (validate_spi_rule.py, parts B and C).\n\nDepths: every depth in the outputs is below ground (sensor clearance 80 m) unless its key says below_sensor.\nEvery routine is imported unchanged from camde_core.py, baselines.py, gridding.py and m2.py. Steps of euler_m1.py,\nspi_m1.py and score_m2.py are copied line for line here, because those scripts run on import and would overwrite\ntheir own outputs.\n\nWrites (new files only): output/m1_scores_v2.json, output/m2_spi_rescored.json, output/rescore_6k.log.\nRun: python3 rescore_6k.py   (about 3 minutes on two cores)\n",
+ "rule_label": "scoring rule v2 (post hoc) with the frozen SPI solution rule (task 6h, baselines.spi_solutions)",
+ "depth_frame": "every depth is below ground (sensor clearance 80 m) unless the key says below_sensor",
+ "true_top_below_ground_m": 1200.0,
+ "sensor_clearance_m": 80.0,
+ "zone": "rule v2 (post hoc): every point within 1,200 m (the true depth to top) of the prism outline [-500, 500] x [-500, 500] m; one source, so its Voronoi cell is the whole map",
+ "settings_unchanged_from": {
+  "euler": "euler_m1.py: 125 m grid over +/-10 km, window centres within 7.5 km, windows 14, 20, 28, 36 cells at 50% overlap, SI 1 to 3, frozen acceptance (baselines.windowed_euler)",
+  "spi": "spi_m1.py: region |e|, |n| <= 7.5 km and analytic signal >= 2% of its maximum; four inputs; contact, thin sheet, horizontal cylinder"
+ },
+ "controls": {
+  "euler_old_rule_vs_m1_euler_results_json": [
+   {
+    "key": "median_depth_m['control|SI1'][0]",
+    "stored_m": 1483.4807402050956,
+    "recomputed_m": 1483.4807402050956,
+    "abs_difference_m": 0.0,
+    "match": true
+   },
+   {
+    "key": "median_depth_m['control|SI1'][1]",
+    "stored_m": 1216.0073163159386,
+    "recomputed_m": 1216.0073163159386,
+    "abs_difference_m": 0.0,
+    "match": true
+   },
+   {
+    "key": "median_depth_m['control|SI1'][2]",
+    "stored_m": 805.3850853631703,
+    "recomputed_m": 805.3850853631703,
+    "abs_difference_m": 0.0,
+    "match": true
+   },
+   {
+    "key": "median_depth_m['control|SI1'][3]",
+    "stored_m": 1045.3506045875765,
+    "recomputed_m": 1045.3506045875765,
+    "abs_difference_m": 0.0,
+    "match": true
+   },
+   {
+    "key": "median_depth_m['control|SI2'][0]",
+    "stored_m": 1386.3331188902748,
+    "recomputed_m": 1386.3331188902748,
+    "abs_difference_m": 0.0,
+    "match": true
+   },
+   {
+    "key": "median_depth_m['control|SI2'][1]",
+    "stored_m": 1365.1848497817386,
+    "recomputed_m": 1365.1848497817386,
+    "abs_difference_m": 0.0,
+    "match": true
+   },
+   {
+    "key": "median_depth_m['control|SI2'][2]",
+    "stored_m": 1312.2206788906074,
+    "recomputed_m": 1312.2206788906074,
+    "abs_difference_m": 0.0,
+    "match": true
+   },
+   {
+    "key": "median_depth_m['control|SI2'][3]",
+    "stored_m": 1290.5177564861192,
+    "recomputed_m": 1290.5177564861192,
+    "abs_difference_m": 0.0,
+    "match": true
+   },
+   {
+    "key": "median_depth_m['control|SI3'][0]",
+    "stored_m": 1914.91110387988,
+    "recomputed_m": 1914.91110387988,
+    "abs_difference_m": 0.0,
+    "match": true
+   },
+   {
+    "key": "median_depth_m['control|SI3'][1]",
+    "stored_m": 1927.866347203818,
+    "recomputed_m": 1927.866347203818,
+    "abs_difference_m": 0.0,
+    "match": true
+   },
+   {
+    "key": "median_depth_m['control|SI3'][2]",
+    "stored_m": 1992.9097625989314,
+    "recomputed_m": 1992.9097625989314,
+    "abs_difference_m": 0.0,
+    "match": true
+   },
+   {
+    "key": "median_depth_m['control|SI3'][3]",
+    "stored_m": 2016.8344665908512,
+    "recomputed_m": 2016.8344665908512,
+    "abs_difference_m": 0.0,
+    "match": true
+   },
+   {
+    "key": "median_depth_m['realistic|SI1'][0]",
+    "stored_m": 1440.2927037493641,
+    "recomputed_m": 1440.2927037493641,
+    "abs_difference_m": 0.0,
+    "match": true
+   },
+   {
+    "key": "median_depth_m['realistic|SI1'][1]",
+    "stored_m": 1206.2632935399315,
+    "recomputed_m": 1206.2632935399315,
+    "abs_difference_m": 0.0,
+    "match": true
+   },
+   {
+    "key": "median_depth_m['realistic|SI1'][2]",
+    "stored_m": 785.9024334271035,
+    "recomputed_m": 785.9024334271035,
+    "abs_difference_m": 0.0,
+    "match": true
+   },
+   {
+    "key": "median_depth_m['realistic|SI1'][3]",
+    "stored_m": 1053.6364613067972,
+    "recomputed_m": 1053.6364613067972,
+    "abs_difference_m": 0.0,
+    "match": true
+   },
+   {
+    "key": "median_depth_m['realistic|SI2'][0]",
+    "stored_m": 1390.8100998682457,
+    "recomputed_m": 1390.8100998682457,
+    "abs_difference_m": 0.0,
+    "match": true
+   },
+   {
+    "key": "median_depth_m['realistic|SI2'][1]",
+    "stored_m": 1369.5434688424925,
+    "recomputed_m": 1369.5434688424925,
+    "abs_difference_m": 0.0,
+    "match": true
+   },
+   {
+    "key": "median_depth_m['realistic|SI2'][2]",
+    "stored_m": 1317.814696467759,
+    "recomputed_m": 1317.814696467759,
+    "abs_difference_m": 0.0,
+    "match": true
+   },
+   {
+    "key": "median_depth_m['realistic|SI2'][3]",
+    "stored_m": 1296.3002272115177,
+    "recomputed_m": 1296.3002272115177,
+    "abs_difference_m": 0.0,
+    "match": true
+   },
+   {
+    "key": "median_depth_m['realistic|SI3'][0]",
+    "stored_m": 1921.8176942968332,
+    "recomputed_m": 1921.8176942968332,
+    "abs_difference_m": 0.0,
+    "match": true
+   },
+   {
+    "key": "median_depth_m['realistic|SI3'][1]",
+    "stored_m": 1935.4690950944903,
+    "recomputed_m": 1935.4690950944903,
+    "abs_difference_m": 0.0,
+    "match": true
+   },
+   {
+    "key": "median_depth_m['realistic|SI3'][2]",
+    "stored_m": 1999.6041044592505,
+    "recomputed_m": 1999.6041044592505,
+    "abs_difference_m": 0.0,
+    "match": true
+   },
+   {
+    "key": "median_depth_m['realistic|SI3'][3]",
+    "stored_m": 2023.5413051526998,
+    "recomputed_m": 2023.5413051526998,
+    "abs_difference_m": 0.0,
+    "match": true
+   }
+  ],
+  "spi_old_rule_vs_m1_spi_results_json": [
+   {
+    "key": "results['control TMI'].n_peaks",
+    "stored": 1,
+    "recomputed": 1,
+    "match": true
+   },
+   {
+    "key": "results['control TMI'].strongest_peak_km",
+    "stored": [
+     0.0,
+     0.5
+    ],
+    "recomputed": [
+     0.0,
+     0.5
+    ],
+    "match": true
+   },
+   {
+    "key": "results['control TMI']['contact'].primary_m",
+    "stored": 462.5,
+    "recomputed": 462.54970847831476,
+    "abs_difference_m": 0.049708478314755666,
+    "match": true
+   },
+   {
+    "key": "results['control TMI']['contact'].secondary_median_m",
+    "stored": 462.5,
+    "recomputed": 462.54970847831476,
+    "abs_difference_m": 0.049708478314755666,
+    "match": true
+   },
+   {
+    "key": "results['control TMI']['thin sheet'].primary_m",
+    "stored": 1005.1,
+    "recomputed": 1005.0994169566295,
+    "abs_difference_m": 0.0005830433705114046,
+    "match": true
+   },
+   {
+    "key": "results['control TMI']['thin sheet'].secondary_median_m",
+    "stored": 1005.1,
+    "recomputed": 1005.0994169566295,
+    "abs_difference_m": 0.0005830433705114046,
+    "match": true
+   },
+   {
+    "key": "results['control TMI']['horizontal cylinder'].primary_m",
+    "stored": 1547.6,
+    "recomputed": 1547.6491254349444,
+    "abs_difference_m": 0.049125434944471635,
+    "match": true
+   },
+   {
+    "key": "results['control TMI']['horizontal cylinder'].secondary_median_m",
+    "stored": 1547.6,
+    "recomputed": 1547.6491254349444,
+    "abs_difference_m": 0.049125434944471635,
+    "match": true
+   },
+   {
+    "key": "results['control ideal RTP'].n_peaks",
+    "stored": 4,
+    "recomputed": 4,
+    "match": true
+   },
+   {
+    "key": "results['control ideal RTP'].strongest_peak_km",
+    "stored": [
+     0.25,
+     0.0
+    ],
+    "recomputed": [
+     0.25,
+     0.0
+    ],
+    "match": true
+   },
+   {
+    "key": "results['control ideal RTP']['contact'].primary_m",
+    "stored": 928.1,
+    "recomputed": 928.119125287964,
+    "abs_difference_m": 0.019125287964016024,
+    "match": true
+   },
+   {
+    "key": "results['control ideal RTP']['contact'].secondary_median_m",
+    "stored": 928.1,
+    "recomputed": 928.1191252923275,
+    "abs_difference_m": 0.019125292327430543,
+    "match": true
+   },
+   {
+    "key": "results['control ideal RTP']['thin sheet'].primary_m",
+    "stored": 1936.2,
+    "recomputed": 1936.238250575928,
+    "abs_difference_m": 0.03825057592803205,
+    "match": true
+   },
+   {
+    "key": "results['control ideal RTP']['thin sheet'].secondary_median_m",
+    "stored": 1936.2,
+    "recomputed": 1936.238250584655,
+    "abs_difference_m": 0.038250584654861086,
+    "match": true
+   },
+   {
+    "key": "results['control ideal RTP']['horizontal cylinder'].primary_m",
+    "stored": 2944.4,
+    "recomputed": 2944.357375863892,
+    "abs_difference_m": 0.042624136108315724,
+    "match": true
+   },
+   {
+    "key": "results['control ideal RTP']['horizontal cylinder'].secondary_median_m",
+    "stored": 2944.4,
+    "recomputed": 2944.3573758769826,
+    "abs_difference_m": 0.042624123017503734,
+    "match": true
+   },
+   {
+    "key": "results['realistic TMI'].n_peaks",
+    "stored": 51,
+    "recomputed": 51,
+    "match": true
+   },
+   {
+    "key": "results['realistic TMI'].strongest_peak_km",
+    "stored": [
+     -0.125,
+     0.625
+    ],
+    "recomputed": [
+     -0.125,
+     0.625
+    ],
+    "match": true
+   },
+   {
+    "key": "results['realistic TMI']['contact'].primary_m",
+    "stored": 446.3,
+    "recomputed": 446.250911553696,
+    "abs_difference_m": 0.049088446303983346,
+    "match": true
+   },
+   {
+    "key": "results['realistic TMI']['contact'].secondary_median_m",
+    "stored": 2090.6,
+    "recomputed": 2090.6161851250486,
+    "abs_difference_m": 0.01618512504865066,
+    "match": true
+   },
+   {
+    "key": "results['realistic TMI']['thin sheet'].primary_m",
+    "stored": 972.5,
+    "recomputed": 972.501823107392,
+    "abs_difference_m": 0.0018231073920560448,
+    "match": true
+   },
+   {
+    "key": "results['realistic TMI']['thin sheet'].secondary_median_m",
+    "stored": 4261.2,
+    "recomputed": 4261.232370250097,
+    "abs_difference_m": 0.03237025009730132,
+    "match": true
+   },
+   {
+    "key": "results['realistic TMI']['horizontal cylinder'].primary_m",
+    "stored": 1498.8,
+    "recomputed": 1498.752734661088,
+    "abs_difference_m": 0.047265338911984145,
+    "match": true
+   },
+   {
+    "key": "results['realistic TMI']['horizontal cylinder'].secondary_median_m",
+    "stored": 6431.8,
+    "recomputed": 6431.848555375145,
+    "abs_difference_m": 0.04855537514504249,
+    "match": true
+   },
+   {
+    "key": "results['realistic FFT RTP'].n_peaks",
+    "stored": 56,
+    "recomputed": 56,
+    "match": true
+   },
+   {
+    "key": "results['realistic FFT RTP'].strongest_peak_km",
+    "stored": [
+     -0.875,
+     -0.875
+    ],
+    "recomputed": [
+     -0.875,
+     -0.875
+    ],
+    "match": true
+   },
+   {
+    "key": "results['realistic FFT RTP']['contact'].primary_m",
+    "stored": 528.1,
+    "recomputed": 528.0540882448674,
+    "abs_difference_m": 0.045911755132578946,
+    "match": true
+   },
+   {
+    "key": "results['realistic FFT RTP']['contact'].secondary_median_m",
+    "stored": 1107.0,
+    "recomputed": 1107.0457294568212,
+    "abs_difference_m": 0.045729456821163694,
+    "match": true
+   },
+   {
+    "key": "results['realistic FFT RTP']['thin sheet'].primary_m",
+    "stored": 1136.1,
+    "recomputed": 1136.108176489735,
+    "abs_difference_m": 0.008176489734978531,
+    "match": true
+   },
+   {
+    "key": "results['realistic FFT RTP']['thin sheet'].secondary_median_m",
+    "stored": 2294.1,
+    "recomputed": 2294.0914589136423,
+    "abs_difference_m": 0.008541086357581662,
+    "match": true
+   },
+   {
+    "key": "results['realistic FFT RTP']['horizontal cylinder'].primary_m",
+    "stored": 1744.2,
+    "recomputed": 1744.1622647346026,
+    "abs_difference_m": 0.03773526539748673,
+    "match": true
+   },
+   {
+    "key": "results['realistic FFT RTP']['horizontal cylinder'].secondary_median_m",
+    "stored": 3481.1,
+    "recomputed": 3481.1371883704633,
+    "abs_difference_m": 0.03718837046335466,
+    "match": true
+   }
+  ],
+  "spi_new_rule_vs_spi_rule_validation_json_B_M1": [
+   {
+    "key": "B_M1['control']['contact'].strongest_in_zone_m",
+    "stored": 428.86065562406503,
+    "recomputed": 428.86065562406503,
+    "abs_difference_m": 0.0,
+    "match": true
+   },
+   {
+    "key": "B_M1['control']['thin sheet'].strongest_in_zone_m",
+    "stored": 1000.9935537022786,
+    "recomputed": 1000.9935537022786,
+    "abs_difference_m": 0.0,
+    "match": true
+   },
+   {
+    "key": "B_M1['control']['horizontal cylinder'].strongest_in_zone_m",
+    "stored": 1561.6598798853836,
+    "recomputed": 1561.6598798853836,
+    "abs_difference_m": 0.0,
+    "match": true
+   },
+   {
+    "key": "B_M1['realistic']['contact'].strongest_in_zone_m",
+    "stored": 418.2936420571202,
+    "recomputed": 418.2936420571202,
+    "abs_difference_m": 0.0,
+    "match": true
+   },
+   {
+    "key": "B_M1['realistic']['thin sheet'].strongest_in_zone_m",
+    "stored": 1011.2370259409495,
+    "recomputed": 1011.2370259409495,
+    "abs_difference_m": 0.0,
+    "match": true
+   },
+   {
+    "key": "B_M1['realistic']['horizontal cylinder'].strongest_in_zone_m",
+    "stored": 1601.118347193001,
+    "recomputed": 1601.118347193001,
+    "abs_difference_m": 0.0,
+    "match": true
+   }
+  ]
+ },
+ "euler": {
+  "control|SI1|1.75km": {
+   "pipeline": "control",
+   "si": 1,
+   "window_cells": 14,
+   "window_km": 1.75,
+   "frozen_window": false,
+   "accepted": 31,
+   "old_rule": {
+    "median_all_accepted_m": 1483.4807402050956,
+    "stored_m": 1483.4807402050956,
+    "stored_file_key": "output/m1_euler_results.json median_depth_m['control|SI1'][0]"
+   },
+   "v2": {
+    "in_zone": 16,
+    "missed": false,
+    "estimate_m": 906.19273199094,
+    "error_m": -293.80726800905995,
+    "error_pct": -24.483939000754997,
+    "spurious": 15,
+    "spurious_median_m": 3749.144750786887,
+    "spurious_outside_inner_square": 0
+   },
+   "v2_minus_old_m": -577.2880082141555
+  },
+  "control|SI1|2.5km": {
+   "pipeline": "control",
+   "si": 1,
+   "window_cells": 20,
+   "window_km": 2.5,
+   "frozen_window": true,
+   "accepted": 21,
+   "old_rule": {
+    "median_all_accepted_m": 1216.0073163159386,
+    "stored_m": 1216.0073163159386,
+    "stored_file_key": "output/m1_euler_results.json median_depth_m['control|SI1'][1]"
+   },
+   "v2": {
+    "in_zone": 11,
+    "missed": false,
+    "estimate_m": 815.3263749503911,
+    "error_m": -384.67362504960886,
+    "error_pct": -32.05613542080074,
+    "spurious": 10,
+    "spurious_median_m": 3694.928322599748,
+    "spurious_outside_inner_square": 0
+   },
+   "v2_minus_old_m": -400.6809413655475
+  },
+  "control|SI1|3.5km": {
+   "pipeline": "control",
+   "si": 1,
+   "window_cells": 28,
+   "window_km": 3.5,
+   "frozen_window": false,
+   "accepted": 15,
+   "old_rule": {
+    "median_all_accepted_m": 805.3850853631703,
+    "stored_m": 805.3850853631703,
+    "stored_file_key": "output/m1_euler_results.json median_depth_m['control|SI1'][2]"
+   },
+   "v2": {
+    "in_zone": 9,
+    "missed": false,
+    "estimate_m": 728.1170987995503,
+    "error_m": -471.88290120044974,
+    "error_pct": -39.32357510003747,
+    "spurious": 6,
+    "spurious_median_m": 5560.768865680904,
+    "spurious_outside_inner_square": 0
+   },
+   "v2_minus_old_m": -77.26798656362007
+  },
+  "control|SI1|4.5km": {
+   "pipeline": "control",
+   "si": 1,
+   "window_cells": 36,
+   "window_km": 4.5,
+   "frozen_window": false,
+   "accepted": 10,
+   "old_rule": {
+    "median_all_accepted_m": 1045.3506045875765,
+    "stored_m": 1045.3506045875765,
+    "stored_file_key": "output/m1_euler_results.json median_depth_m['control|SI1'][3]"
+   },
+   "v2": {
+    "in_zone": 6,
+    "missed": false,
+    "estimate_m": 633.4481659633261,
+    "error_m": -566.5518340366739,
+    "error_pct": -47.212652836389495,
+    "spurious": 4,
+    "spurious_median_m": 4351.047998706061,
+    "spurious_outside_inner_square": 0
+   },
+   "v2_minus_old_m": -411.9024386242504
+  },
+  "control|SI2|1.75km": {
+   "pipeline": "control",
+   "si": 2,
+   "window_cells": 14,
+   "window_km": 1.75,
+   "frozen_window": false,
+   "accepted": 4,
+   "old_rule": {
+    "median_all_accepted_m": 1386.3331188902748,
+    "stored_m": 1386.3331188902748,
+    "stored_file_key": "output/m1_euler_results.json median_depth_m['control|SI2'][0]"
+   },
+   "v2": {
+    "in_zone": 4,
+    "missed": false,
+    "estimate_m": 1386.3331188902748,
+    "error_m": 186.33311889027482,
+    "error_pct": 15.527759907522901,
+    "spurious": 0,
+    "spurious_median_m": null,
+    "spurious_outside_inner_square": 0
+   },
+   "v2_minus_old_m": 0.0
+  },
+  "control|SI2|2.5km": {
+   "pipeline": "control",
+   "si": 2,
+   "window_cells": 20,
+   "window_km": 2.5,
+   "frozen_window": true,
+   "accepted": 8,
+   "old_rule": {
+    "median_all_accepted_m": 1365.1848497817386,
+    "stored_m": 1365.1848497817386,
+    "stored_file_key": "output/m1_euler_results.json median_depth_m['control|SI2'][1]"
+   },
+   "v2": {
+    "in_zone": 8,
+    "missed": false,
+    "estimate_m": 1365.1848497817386,
+    "error_m": 165.18484978173865,
+    "error_pct": 13.765404148478222,
+    "spurious": 0,
+    "spurious_median_m": null,
+    "spurious_outside_inner_square": 0
+   },
+   "v2_minus_old_m": 0.0
+  },
+  "control|SI2|3.5km": {
+   "pipeline": "control",
+   "si": 2,
+   "window_cells": 28,
+   "window_km": 3.5,
+   "frozen_window": false,
+   "accepted": 4,
+   "old_rule": {
+    "median_all_accepted_m": 1312.2206788906074,
+    "stored_m": 1312.2206788906074,
+    "stored_file_key": "output/m1_euler_results.json median_depth_m['control|SI2'][2]"
+   },
+   "v2": {
+    "in_zone": 4,
+    "missed": false,
+    "estimate_m": 1312.2206788906074,
+    "error_m": 112.22067889060736,
+    "error_pct": 9.351723240883947,
+    "spurious": 0,
+    "spurious_median_m": null,
+    "spurious_outside_inner_square": 0
+   },
+   "v2_minus_old_m": 0.0
+  },
+  "control|SI2|4.5km": {
+   "pipeline": "control",
+   "si": 2,
+   "window_cells": 36,
+   "window_km": 4.5,
+   "frozen_window": false,
+   "accepted": 4,
+   "old_rule": {
+    "median_all_accepted_m": 1290.5177564861192,
+    "stored_m": 1290.5177564861192,
+    "stored_file_key": "output/m1_euler_results.json median_depth_m['control|SI2'][3]"
+   },
+   "v2": {
+    "in_zone": 4,
+    "missed": false,
+    "estimate_m": 1290.5177564861192,
+    "error_m": 90.5177564861192,
+    "error_pct": 7.543146373843267,
+    "spurious": 0,
+    "spurious_median_m": null,
+    "spurious_outside_inner_square": 0
+   },
+   "v2_minus_old_m": 0.0
+  },
+  "control|SI3|1.75km": {
+   "pipeline": "control",
+   "si": 3,
+   "window_cells": 14,
+   "window_km": 1.75,
+   "frozen_window": false,
+   "accepted": 4,
+   "old_rule": {
+    "median_all_accepted_m": 1914.91110387988,
+    "stored_m": 1914.91110387988,
+    "stored_file_key": "output/m1_euler_results.json median_depth_m['control|SI3'][0]"
+   },
+   "v2": {
+    "in_zone": 4,
+    "missed": false,
+    "estimate_m": 1914.91110387988,
+    "error_m": 714.9111038798801,
+    "error_pct": 59.57592532332334,
+    "spurious": 0,
+    "spurious_median_m": null,
+    "spurious_outside_inner_square": 0
+   },
+   "v2_minus_old_m": 0.0
+  },
+  "control|SI3|2.5km": {
+   "pipeline": "control",
+   "si": 3,
+   "window_cells": 20,
+   "window_km": 2.5,
+   "frozen_window": true,
+   "accepted": 2,
+   "old_rule": {
+    "median_all_accepted_m": 1927.866347203818,
+    "stored_m": 1927.866347203818,
+    "stored_file_key": "output/m1_euler_results.json median_depth_m['control|SI3'][1]"
+   },
+   "v2": {
+    "in_zone": 2,
+    "missed": false,
+    "estimate_m": 1927.866347203818,
+    "error_m": 727.8663472038179,
+    "error_pct": 60.65552893365149,
+    "spurious": 0,
+    "spurious_median_m": null,
+    "spurious_outside_inner_square": 0
+   },
+   "v2_minus_old_m": 0.0
+  },
+  "control|SI3|3.5km": {
+   "pipeline": "control",
+   "si": 3,
+   "window_cells": 28,
+   "window_km": 3.5,
+   "frozen_window": false,
+   "accepted": 4,
+   "old_rule": {
+    "median_all_accepted_m": 1992.9097625989314,
+    "stored_m": 1992.9097625989314,
+    "stored_file_key": "output/m1_euler_results.json median_depth_m['control|SI3'][2]"
+   },
+   "v2": {
+    "in_zone": 4,
+    "missed": false,
+    "estimate_m": 1992.9097625989314,
+    "error_m": 792.9097625989314,
+    "error_pct": 66.07581354991095,
+    "spurious": 0,
+    "spurious_median_m": null,
+    "spurious_outside_inner_square": 0
+   },
+   "v2_minus_old_m": 0.0
+  },
+  "control|SI3|4.5km": {
+   "pipeline": "control",
+   "si": 3,
+   "window_cells": 36,
+   "window_km": 4.5,
+   "frozen_window": false,
+   "accepted": 4,
+   "old_rule": {
+    "median_all_accepted_m": 2016.8344665908512,
+    "stored_m": 2016.8344665908512,
+    "stored_file_key": "output/m1_euler_results.json median_depth_m['control|SI3'][3]"
+   },
+   "v2": {
+    "in_zone": 4,
+    "missed": false,
+    "estimate_m": 2016.8344665908512,
+    "error_m": 816.8344665908512,
+    "error_pct": 68.06953888257094,
+    "spurious": 0,
+    "spurious_median_m": null,
+    "spurious_outside_inner_square": 0
+   },
+   "v2_minus_old_m": 0.0
+  },
+  "realistic|SI1|1.75km": {
+   "pipeline": "realistic",
+   "si": 1,
+   "window_cells": 14,
+   "window_km": 1.75,
+   "frozen_window": false,
+   "accepted": 29,
+   "old_rule": {
+    "median_all_accepted_m": 1440.2927037493641,
+    "stored_m": 1440.2927037493641,
+    "stored_file_key": "output/m1_euler_results.json median_depth_m['realistic|SI1'][0]"
+   },
+   "v2": {
+    "in_zone": 16,
+    "missed": false,
+    "estimate_m": 912.5555060901079,
+    "error_m": -287.4444939098921,
+    "error_pct": -23.953707825824342,
+    "spurious": 13,
+    "spurious_median_m": 3498.6733586545665,
+    "spurious_outside_inner_square": 0
+   },
+   "v2_minus_old_m": -527.7371976592563
+  },
+  "realistic|SI1|2.5km": {
+   "pipeline": "realistic",
+   "si": 1,
+   "window_cells": 20,
+   "window_km": 2.5,
+   "frozen_window": true,
+   "accepted": 19,
+   "old_rule": {
+    "median_all_accepted_m": 1206.2632935399315,
+    "stored_m": 1206.2632935399315,
+    "stored_file_key": "output/m1_euler_results.json median_depth_m['realistic|SI1'][1]"
+   },
+   "v2": {
+    "in_zone": 11,
+    "missed": false,
+    "estimate_m": 813.9871804630076,
+    "error_m": -386.0128195369924,
+    "error_pct": -32.16773496141603,
+    "spurious": 8,
+    "spurious_median_m": 3003.2003984497587,
+    "spurious_outside_inner_square": 0
+   },
+   "v2_minus_old_m": -392.27611307692393
+  },
+  "realistic|SI1|3.5km": {
+   "pipeline": "realistic",
+   "si": 1,
+   "window_cells": 28,
+   "window_km": 3.5,
+   "frozen_window": false,
+   "accepted": 14,
+   "old_rule": {
+    "median_all_accepted_m": 785.9024334271035,
+    "stored_m": 785.9024334271035,
+    "stored_file_key": "output/m1_euler_results.json median_depth_m['realistic|SI1'][2]"
+   },
+   "v2": {
+    "in_zone": 9,
+    "missed": false,
+    "estimate_m": 734.0597594550967,
+    "error_m": -465.9402405449033,
+    "error_pct": -38.82835337874194,
+    "spurious": 5,
+    "spurious_median_m": 5134.18056370763,
+    "spurious_outside_inner_square": 0
+   },
+   "v2_minus_old_m": -51.842673972006764
+  },
+  "realistic|SI1|4.5km": {
+   "pipeline": "realistic",
+   "si": 1,
+   "window_cells": 36,
+   "window_km": 4.5,
+   "frozen_window": false,
+   "accepted": 10,
+   "old_rule": {
+    "median_all_accepted_m": 1053.6364613067972,
+    "stored_m": 1053.6364613067972,
+    "stored_file_key": "output/m1_euler_results.json median_depth_m['realistic|SI1'][3]"
+   },
+   "v2": {
+    "in_zone": 6,
+    "missed": false,
+    "estimate_m": 638.2203545092691,
+    "error_m": -561.7796454907309,
+    "error_pct": -46.81497045756091,
+    "spurious": 4,
+    "spurious_median_m": 4029.8789783950065,
+    "spurious_outside_inner_square": 0
+   },
+   "v2_minus_old_m": -415.4161067975281
+  },
+  "realistic|SI2|1.75km": {
+   "pipeline": "realistic",
+   "si": 2,
+   "window_cells": 14,
+   "window_km": 1.75,
+   "frozen_window": false,
+   "accepted": 4,
+   "old_rule": {
+    "median_all_accepted_m": 1390.8100998682457,
+    "stored_m": 1390.8100998682457,
+    "stored_file_key": "output/m1_euler_results.json median_depth_m['realistic|SI2'][0]"
+   },
+   "v2": {
+    "in_zone": 4,
+    "missed": false,
+    "estimate_m": 1390.8100998682457,
+    "error_m": 190.81009986824574,
+    "error_pct": 15.900841655687145,
+    "spurious": 0,
+    "spurious_median_m": null,
+    "spurious_outside_inner_square": 0
+   },
+   "v2_minus_old_m": 0.0
+  },
+  "realistic|SI2|2.5km": {
+   "pipeline": "realistic",
+   "si": 2,
+   "window_cells": 20,
+   "window_km": 2.5,
+   "frozen_window": true,
+   "accepted": 8,
+   "old_rule": {
+    "median_all_accepted_m": 1369.5434688424925,
+    "stored_m": 1369.5434688424925,
+    "stored_file_key": "output/m1_euler_results.json median_depth_m['realistic|SI2'][1]"
+   },
+   "v2": {
+    "in_zone": 8,
+    "missed": false,
+    "estimate_m": 1369.5434688424925,
+    "error_m": 169.54346884249253,
+    "error_pct": 14.128622403541042,
+    "spurious": 0,
+    "spurious_median_m": null,
+    "spurious_outside_inner_square": 0
+   },
+   "v2_minus_old_m": 0.0
+  },
+  "realistic|SI2|3.5km": {
+   "pipeline": "realistic",
+   "si": 2,
+   "window_cells": 28,
+   "window_km": 3.5,
+   "frozen_window": false,
+   "accepted": 4,
+   "old_rule": {
+    "median_all_accepted_m": 1317.814696467759,
+    "stored_m": 1317.814696467759,
+    "stored_file_key": "output/m1_euler_results.json median_depth_m['realistic|SI2'][2]"
+   },
+   "v2": {
+    "in_zone": 4,
+    "missed": false,
+    "estimate_m": 1317.814696467759,
+    "error_m": 117.81469646775895,
+    "error_pct": 9.817891372313246,
+    "spurious": 0,
+    "spurious_median_m": null,
+    "spurious_outside_inner_square": 0
+   },
+   "v2_minus_old_m": 0.0
+  },
+  "realistic|SI2|4.5km": {
+   "pipeline": "realistic",
+   "si": 2,
+   "window_cells": 36,
+   "window_km": 4.5,
+   "frozen_window": false,
+   "accepted": 4,
+   "old_rule": {
+    "median_all_accepted_m": 1296.3002272115177,
+    "stored_m": 1296.3002272115177,
+    "stored_file_key": "output/m1_euler_results.json median_depth_m['realistic|SI2'][3]"
+   },
+   "v2": {
+    "in_zone": 4,
+    "missed": false,
+    "estimate_m": 1296.3002272115177,
+    "error_m": 96.30022721151772,
+    "error_pct": 8.025018934293144,
+    "spurious": 0,
+    "spurious_median_m": null,
+    "spurious_outside_inner_square": 0
+   },
+   "v2_minus_old_m": 0.0
+  },
+  "realistic|SI3|1.75km": {
+   "pipeline": "realistic",
+   "si": 3,
+   "window_cells": 14,
+   "window_km": 1.75,
+   "frozen_window": false,
+   "accepted": 4,
+   "old_rule": {
+    "median_all_accepted_m": 1921.8176942968332,
+    "stored_m": 1921.8176942968332,
+    "stored_file_key": "output/m1_euler_results.json median_depth_m['realistic|SI3'][0]"
+   },
+   "v2": {
+    "in_zone": 4,
+    "missed": false,
+    "estimate_m": 1921.8176942968332,
+    "error_m": 721.8176942968332,
+    "error_pct": 60.1514745247361,
+    "spurious": 0,
+    "spurious_median_m": null,
+    "spurious_outside_inner_square": 0
+   },
+   "v2_minus_old_m": 0.0
+  },
+  "realistic|SI3|2.5km": {
+   "pipeline": "realistic",
+   "si": 3,
+   "window_cells": 20,
+   "window_km": 2.5,
+   "frozen_window": true,
+   "accepted": 2,
+   "old_rule": {
+    "median_all_accepted_m": 1935.4690950944903,
+    "stored_m": 1935.4690950944903,
+    "stored_file_key": "output/m1_euler_results.json median_depth_m['realistic|SI3'][1]"
+   },
+   "v2": {
+    "in_zone": 2,
+    "missed": false,
+    "estimate_m": 1935.4690950944903,
+    "error_m": 735.4690950944903,
+    "error_pct": 61.2890912578742,
+    "spurious": 0,
+    "spurious_median_m": null,
+    "spurious_outside_inner_square": 0
+   },
+   "v2_minus_old_m": 0.0
+  },
+  "realistic|SI3|3.5km": {
+   "pipeline": "realistic",
+   "si": 3,
+   "window_cells": 28,
+   "window_km": 3.5,
+   "frozen_window": false,
+   "accepted": 4,
+   "old_rule": {
+    "median_all_accepted_m": 1999.6041044592505,
+    "stored_m": 1999.6041044592505,
+    "stored_file_key": "output/m1_euler_results.json median_depth_m['realistic|SI3'][2]"
+   },
+   "v2": {
+    "in_zone": 4,
+    "missed": false,
+    "estimate_m": 1999.6041044592505,
+    "error_m": 799.6041044592505,
+    "error_pct": 66.63367537160421,
+    "spurious": 0,
+    "spurious_median_m": null,
+    "spurious_outside_inner_square": 0
+   },
+   "v2_minus_old_m": 0.0
+  },
+  "realistic|SI3|4.5km": {
+   "pipeline": "realistic",
+   "si": 3,
+   "window_cells": 36,
+   "window_km": 4.5,
+   "frozen_window": false,
+   "accepted": 4,
+   "old_rule": {
+    "median_all_accepted_m": 2023.5413051526998,
+    "stored_m": 2023.5413051526998,
+    "stored_file_key": "output/m1_euler_results.json median_depth_m['realistic|SI3'][3]"
+   },
+   "v2": {
+    "in_zone": 4,
+    "missed": false,
+    "estimate_m": 2023.5413051526998,
+    "error_m": 823.5413051526998,
+    "error_pct": 68.62844209605832,
+    "spurious": 0,
+    "spurious_median_m": null,
+    "spurious_outside_inner_square": 0
+   },
+   "v2_minus_old_m": 0.0
+  }
+ },
+ "euler_window_sweep": {
+  "control|SI1": {
+   "old_rule": {
+    "min_m": 805.3850853631703,
+    "max_m": 1483.4807402050956,
+    "spread_m": 678.0956548419252,
+    "min_error_pct": -32.884576219735806,
+    "max_error_pct": 23.623395017091298
+   },
+   "v2": {
+    "min_m": 633.4481659633261,
+    "max_m": 906.19273199094,
+    "spread_m": 272.7445660276139,
+    "min_error_pct": -47.212652836389495,
+    "max_error_pct": -24.483939000754997
+   }
+  },
+  "control|SI2": {
+   "old_rule": {
+    "min_m": 1290.5177564861192,
+    "max_m": 1386.3331188902748,
+    "spread_m": 95.81536240415562,
+    "min_error_pct": 7.543146373843267,
+    "max_error_pct": 15.527759907522901
+   },
+   "v2": {
+    "min_m": 1290.5177564861192,
+    "max_m": 1386.3331188902748,
+    "spread_m": 95.81536240415562,
+    "min_error_pct": 7.543146373843267,
+    "max_error_pct": 15.527759907522901
+   }
+  },
+  "control|SI3": {
+   "old_rule": {
+    "min_m": 1914.91110387988,
+    "max_m": 2016.8344665908512,
+    "spread_m": 101.9233627109711,
+    "min_error_pct": 59.57592532332334,
+    "max_error_pct": 68.06953888257094
+   },
+   "v2": {
+    "min_m": 1914.91110387988,
+    "max_m": 2016.8344665908512,
+    "spread_m": 101.9233627109711,
+    "min_error_pct": 59.57592532332334,
+    "max_error_pct": 68.06953888257094
+   }
+  },
+  "realistic|SI1": {
+   "old_rule": {
+    "min_m": 785.9024334271035,
+    "max_m": 1440.2927037493641,
+    "spread_m": 654.3902703222607,
+    "min_error_pct": -34.50813054774138,
+    "max_error_pct": 20.02439197911368
+   },
+   "v2": {
+    "min_m": 638.2203545092691,
+    "max_m": 912.5555060901079,
+    "spread_m": 274.3351515808388,
+    "min_error_pct": -46.81497045756091,
+    "max_error_pct": -23.953707825824342
+   }
+  },
+  "realistic|SI2": {
+   "old_rule": {
+    "min_m": 1296.3002272115177,
+    "max_m": 1390.8100998682457,
+    "spread_m": 94.50987265672802,
+    "min_error_pct": 8.025018934293144,
+    "max_error_pct": 15.900841655687145
+   },
+   "v2": {
+    "min_m": 1296.3002272115177,
+    "max_m": 1390.8100998682457,
+    "spread_m": 94.50987265672802,
+    "min_error_pct": 8.025018934293144,
+    "max_error_pct": 15.900841655687145
+   }
+  },
+  "realistic|SI3": {
+   "old_rule": {
+    "min_m": 1921.8176942968332,
+    "max_m": 2023.5413051526998,
+    "spread_m": 101.72361085586658,
+    "min_error_pct": 60.1514745247361,
+    "max_error_pct": 68.62844209605832
+   },
+   "v2": {
+    "min_m": 1921.8176942968332,
+    "max_m": 2023.5413051526998,
+    "spread_m": 101.72361085586658,
+    "min_error_pct": 60.1514745247361,
+    "max_error_pct": 68.62844209605832
+   }
+  },
+  "control_vs_realistic_largest_abs_difference_v2|SI1": 6.3627740991678365,
+  "control_vs_realistic_largest_abs_difference_v2|SI2": 5.782470725398525,
+  "control_vs_realistic_largest_abs_difference_v2|SI3": 7.60274789067239
+ },
+ "spi": {
+  "control TMI": {
+   "contact": {
+    "old_rule": {
+     "primary_m": 462.54970847831476,
+     "secondary_median_m": 462.54970847831476,
+     "stored_primary_m": 462.5,
+     "stored_secondary_median_m": 462.5,
+     "stored_file_key": "output/m1_spi_results.json results['control TMI']['contact']",
+     "n_level4_peaks": 1
+    },
+    "new": {
+     "in_zone": 1,
+     "missed": false,
+     "estimate_m": 428.86065562406503,
+     "estimate_below_sensor_m": 508.86065562406503,
+     "crest_easting_northing_m": [
+      0.0,
+      512.9030396000394
+     ],
+     "crest_rel_se": 0.04852804967342789,
+     "crest_k_per_km": 1.8431490873061065,
+     "median_in_zone_m": 428.86065562406503,
+     "accepted": 1,
+     "error_m": -771.139344375935,
+     "error_pct": -64.26161203132791,
+     "spurious": 0,
+     "spurious_median_m": null,
+     "median_all_accepted_m": 428.86065562406503
+    },
+    "new_minus_old_primary_m": -33.689052854249724
+   },
+   "thin sheet": {
+    "old_rule": {
+     "primary_m": 1005.0994169566295,
+     "secondary_median_m": 1005.0994169566295,
+     "stored_primary_m": 1005.1,
+     "stored_secondary_median_m": 1005.1,
+     "stored_file_key": "output/m1_spi_results.json results['control TMI']['thin sheet']",
+     "n_level4_peaks": 1
+    },
+    "new": {
+     "in_zone": 1,
+     "missed": false,
+     "estimate_m": 1000.9935537022786,
+     "estimate_below_sensor_m": 1080.9935537022786,
+     "crest_easting_northing_m": [
+      0.0,
+      542.7315829435134
+     ],
+     "crest_rel_se": 0.0016621105044067025,
+     "crest_k_per_km": 1.8431490873061065,
+     "median_in_zone_m": 1000.9935537022786,
+     "accepted": 1,
+     "error_m": -199.00644629772137,
+     "error_pct": -16.583870524810116,
+     "spurious": 0,
+     "spurious_median_m": null,
+     "median_all_accepted_m": 1000.9935537022786
+    },
+    "new_minus_old_primary_m": -4.105863254350879
+   },
+   "horizontal cylinder": {
+    "old_rule": {
+     "primary_m": 1547.6491254349444,
+     "secondary_median_m": 1547.6491254349444,
+     "stored_primary_m": 1547.6,
+     "stored_secondary_median_m": 1547.6,
+     "stored_file_key": "output/m1_spi_results.json results['control TMI']['horizontal cylinder']",
+     "n_level4_peaks": 1
+    },
+    "new": {
+     "in_zone": 1,
+     "missed": false,
+     "estimate_m": 1561.6598798853836,
+     "estimate_below_sensor_m": 1641.6598798853836,
+     "crest_easting_northing_m": [
+      0.0,
+      593.6335838497388
+     ],
+     "crest_rel_se": 0.006713537403433604,
+     "crest_k_per_km": 1.8431490873061065,
+     "median_in_zone_m": 1561.6598798853836,
+     "accepted": 1,
+     "error_m": 361.6598798853836,
+     "error_pct": 30.138323323781965,
+     "spurious": 0,
+     "spurious_median_m": null,
+     "median_all_accepted_m": 1561.6598798853836
+    },
+    "new_minus_old_primary_m": 14.010754450439208
+   }
+  },
+  "control ideal RTP": {
+   "contact": {
+    "old_rule": {
+     "primary_m": 928.119125287964,
+     "secondary_median_m": 928.1191252923275,
+     "stored_primary_m": 928.1,
+     "stored_secondary_median_m": 928.1,
+     "stored_file_key": "output/m1_spi_results.json results['control ideal RTP']['contact']",
+     "n_level4_peaks": 4
+    },
+    "new": {
+     "in_zone": 1,
+     "missed": false,
+     "estimate_m": 903.9251015605721,
+     "estimate_below_sensor_m": 983.9251015605721,
+     "crest_easting_northing_m": [
+      250.0,
+      -7.766382342935726e-09
+     ],
+     "crest_rel_se": 0.013848505304992494,
+     "crest_k_per_km": 0.9919462640036267,
+     "median_in_zone_m": 903.9251015605721,
+     "accepted": 1,
+     "error_m": -296.0748984394279,
+     "error_pct": -24.672908203285658,
+     "spurious": 0,
+     "spurious_median_m": null,
+     "median_all_accepted_m": 903.9251015605721
+    },
+    "new_minus_old_primary_m": -24.194023727391937
+   },
+   "thin sheet": {
+    "old_rule": {
+     "primary_m": 1936.238250575928,
+     "secondary_median_m": 1936.238250584655,
+     "stored_primary_m": 1936.2,
+     "stored_secondary_median_m": 1936.2,
+     "stored_file_key": "output/m1_spi_results.json results['control ideal RTP']['thin sheet']",
+     "n_level4_peaks": 4
+    },
+    "new": {
+     "in_zone": 1,
+     "missed": false,
+     "estimate_m": 1931.0310778590508,
+     "estimate_below_sensor_m": 2011.0310778590508,
+     "crest_easting_northing_m": [
+      250.0,
+      -3.046248859370051e-08
+     ],
+     "crest_rel_se": 0.001769080987425825,
+     "crest_k_per_km": 0.9919462640036267,
+     "median_in_zone_m": 1931.0310778590508,
+     "accepted": 1,
+     "error_m": 731.0310778590508,
+     "error_pct": 60.91925648825424,
+     "spurious": 0,
+     "spurious_median_m": null,
+     "median_all_accepted_m": 1931.0310778590508
+    },
+    "new_minus_old_primary_m": -5.207172716877267
+   },
+   "horizontal cylinder": {
+    "old_rule": {
+     "primary_m": 2944.357375863892,
+     "secondary_median_m": 2944.3573758769826,
+     "stored_primary_m": 2944.4,
+     "stored_secondary_median_m": 2944.4,
+     "stored_file_key": "output/m1_spi_results.json results['control ideal RTP']['horizontal cylinder']",
+     "n_level4_peaks": 4
+    },
+    "new": {
+     "in_zone": 1,
+     "missed": false,
+     "estimate_m": 2949.2496640501877,
+     "estimate_below_sensor_m": 3029.2496640501877,
+     "crest_easting_northing_m": [
+      250.0,
+      -6.834532825172147e-08
+     ],
+     "crest_rel_se": 0.0004803838159438916,
+     "crest_k_per_km": 0.9919462640036267,
+     "median_in_zone_m": 2949.2496640501877,
+     "accepted": 1,
+     "error_m": 1749.2496640501877,
+     "error_pct": 145.77080533751564,
+     "spurious": 0,
+     "spurious_median_m": null,
+     "median_all_accepted_m": 2949.2496640501877
+    },
+    "new_minus_old_primary_m": 4.8922881862959
+   }
+  },
+  "realistic TMI": {
+   "contact": {
+    "old_rule": {
+     "primary_m": 446.250911553696,
+     "secondary_median_m": 2090.6161851250486,
+     "stored_primary_m": 446.3,
+     "stored_secondary_median_m": 2090.6,
+     "stored_file_key": "output/m1_spi_results.json results['realistic TMI']['contact']",
+     "n_level4_peaks": 51
+    },
+    "new": {
+     "in_zone": 2,
+     "missed": false,
+     "estimate_m": 418.2936420571202,
+     "estimate_below_sensor_m": 498.2936420571202,
+     "crest_easting_northing_m": [
+      -133.74437441927552,
+      616.2556255807245
+     ],
+     "crest_rel_se": 0.08972019554684495,
+     "crest_k_per_km": 1.9002342381652388,
+     "median_in_zone_m": 519.0788203713175,
+     "accepted": 4,
+     "error_m": -781.7063579428798,
+     "error_pct": -65.14219649523999,
+     "spurious": 2,
+     "spurious_median_m": 917.6886066078675,
+     "median_all_accepted_m": 732.7441520709965
+    },
+    "new_minus_old_primary_m": -27.957269496575805
+   },
+   "thin sheet": {
+    "old_rule": {
+     "primary_m": 972.501823107392,
+     "secondary_median_m": 4261.232370250097,
+     "stored_primary_m": 972.5,
+     "stored_secondary_median_m": 4261.2,
+     "stored_file_key": "output/m1_spi_results.json results['realistic TMI']['thin sheet']",
+     "n_level4_peaks": 51
+    },
+    "new": {
+     "in_zone": 2,
+     "missed": false,
+     "estimate_m": 1011.2370259409495,
+     "estimate_below_sensor_m": 1091.2370259409495,
+     "crest_easting_northing_m": [
+      -147.4345800167544,
+      602.5654199832456
+     ],
+     "crest_rel_se": 0.013537429053742627,
+     "crest_k_per_km": 1.9002342381652388,
+     "median_in_zone_m": 1202.4857604486424,
+     "accepted": 2,
+     "error_m": -188.76297405905052,
+     "error_pct": -15.730247838254211,
+     "spurious": 0,
+     "spurious_median_m": null,
+     "median_all_accepted_m": 1202.4857604486424
+    },
+    "new_minus_old_primary_m": 38.73520283355742
+   },
+   "horizontal cylinder": {
+    "old_rule": {
+     "primary_m": 1498.752734661088,
+     "secondary_median_m": 6431.848555375145,
+     "stored_primary_m": 1498.8,
+     "stored_secondary_median_m": 6431.8,
+     "stored_file_key": "output/m1_spi_results.json results['realistic TMI']['horizontal cylinder']",
+     "n_level4_peaks": 51
+    },
+    "new": {
+     "in_zone": 1,
+     "missed": false,
+     "estimate_m": 1601.118347193001,
+     "estimate_below_sensor_m": 1681.118347193001,
+     "crest_easting_northing_m": [
+      -172.71489146519113,
+      577.2851085348088
+     ],
+     "crest_rel_se": 0.024182543985406483,
+     "crest_k_per_km": 1.9002342381652388,
+     "median_in_zone_m": 1601.118347193001,
+     "accepted": 1,
+     "error_m": 401.118347193001,
+     "error_pct": 33.42652893275009,
+     "spurious": 0,
+     "spurious_median_m": null,
+     "median_all_accepted_m": 1601.118347193001
+    },
+    "new_minus_old_primary_m": 102.36561253191303
+   }
+  },
+  "realistic FFT RTP": {
+   "contact": {
+    "old_rule": {
+     "primary_m": 528.0540882448674,
+     "secondary_median_m": 1107.0457294568212,
+     "stored_primary_m": 528.1,
+     "stored_secondary_median_m": 1107.0,
+     "stored_file_key": "output/m1_spi_results.json results['realistic FFT RTP']['contact']",
+     "n_level4_peaks": 56
+    },
+    "new": {
+     "in_zone": 7,
+     "missed": false,
+     "estimate_m": 901.4408166302886,
+     "estimate_below_sensor_m": 981.4408166302886,
+     "crest_easting_northing_m": [
+      -276.43325703866105,
+      -625.0
+     ],
+     "crest_rel_se": 0.13055367267727244,
+     "crest_k_per_km": 1.19993007814164,
+     "median_in_zone_m": 912.1742989414244,
+     "accepted": 11,
+     "error_m": -298.5591833697114,
+     "error_pct": -24.87993194747595,
+     "spurious": 4,
+     "spurious_median_m": 1400.1657722442417,
+     "median_all_accepted_m": 919.7780048192269
+    },
+    "new_minus_old_primary_m": 373.3867283854212
+   },
+   "thin sheet": {
+    "old_rule": {
+     "primary_m": 1136.108176489735,
+     "secondary_median_m": 2294.0914589136423,
+     "stored_primary_m": 1136.1,
+     "stored_secondary_median_m": 2294.1,
+     "stored_file_key": "output/m1_spi_results.json results['realistic FFT RTP']['thin sheet']",
+     "n_level4_peaks": 56
+    },
+    "new": {
+     "in_zone": 4,
+     "missed": false,
+     "estimate_m": 1921.154976558038,
+     "estimate_below_sensor_m": 2001.154976558038,
+     "crest_easting_northing_m": [
+      -212.12284398500583,
+      -1250.0
+     ],
+     "crest_rel_se": 0.0945706581962,
+     "crest_k_per_km": 1.1865710410694372,
+     "median_in_zone_m": 1928.480728614832,
+     "accepted": 7,
+     "error_m": 721.154976558038,
+     "error_pct": 60.09624804650317,
+     "spurious": 3,
+     "spurious_median_m": 2988.1691259329587,
+     "median_all_accepted_m": 1954.265664929718
+    },
+    "new_minus_old_primary_m": 785.0468000683031
+   },
+   "horizontal cylinder": {
+    "old_rule": {
+     "primary_m": 1744.1622647346026,
+     "secondary_median_m": 3481.1371883704633,
+     "stored_primary_m": 1744.2,
+     "stored_secondary_median_m": 3481.1,
+     "stored_file_key": "output/m1_spi_results.json results['realistic FFT RTP']['horizontal cylinder']",
+     "n_level4_peaks": 56
+    },
+    "new": {
+     "in_zone": 1,
+     "missed": false,
+     "estimate_m": 2982.2231056147784,
+     "estimate_below_sensor_m": 3062.2231056147784,
+     "crest_easting_northing_m": [
+      774.6214609029112,
+      250.0
+     ],
+     "crest_rel_se": 0.057440463622882174,
+     "crest_k_per_km": 1.1020369010850066,
+     "median_in_zone_m": 2982.2231056147784,
+     "accepted": 2,
+     "error_m": 1782.2231056147784,
+     "error_pct": 148.51859213456487,
+     "spurious": 1,
+     "spurious_median_m": 4667.357189283051,
+     "median_all_accepted_m": 3824.790147448915
+    },
+    "new_minus_old_primary_m": 1238.0608408801759
+   }
+  }
+ },
+ "euler_vs_spi": [
+  {
+   "euler_si": 1,
+   "spi_model": "thin sheet",
+   "euler_m": 813.9871804630076,
+   "spi_m": 1011.2370259409495,
+   "difference_m": 197.2498454779419,
+   "difference_pct_of_true_top": 16.437487123161823,
+   "euler_error_m": -386.0128195369924,
+   "spi_error_m": -188.76297405905052,
+   "euler_error_pct": -32.16773496141603,
+   "spi_error_pct": -15.730247838254211,
+   "old_stored": {
+    "euler_si": 1,
+    "spi_model": "thin sheet",
+    "euler_m": 1206.3,
+    "spi_m": 972.5,
+    "difference_m": -233.8,
+    "euler_error_m": 6.3,
+    "spi_error_m": -227.5
+   },
+   "old_stored_file_key": "output/m1_spi_results.json euler_vs_spi",
+   "old_difference_pct_of_true_top": -19.483333333333334
+  },
+  {
+   "euler_si": 2,
+   "spi_model": "horizontal cylinder",
+   "euler_m": 1369.5434688424925,
+   "spi_m": 1601.118347193001,
+   "difference_m": 231.57487835050847,
+   "difference_pct_of_true_top": 19.29790652920904,
+   "euler_error_m": 169.54346884249253,
+   "spi_error_m": 401.118347193001,
+   "euler_error_pct": 14.128622403541042,
+   "spi_error_pct": 33.42652893275009,
+   "old_stored": {
+    "euler_si": 2,
+    "spi_model": "horizontal cylinder",
+    "euler_m": 1369.5,
+    "spi_m": 1498.8,
+    "difference_m": 129.3,
+    "euler_error_m": 169.5,
+    "spi_error_m": 298.8
+   },
+   "old_stored_file_key": "output/m1_spi_results.json euler_vs_spi",
+   "old_difference_pct_of_true_top": 10.775000000000002
+  }
+ ],
+ "provenance": {
+  "script": "rescore_6k.py",
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "harmonica": "v0.7.0",
+  "verde": "v1.9.0",
+  "xrft": "1.0.1",
+  "inputs_sha256": {
+   "output/m1_truth.json": "206bc3e3d6714dc4d6be11f261df73de02333c51169f4474804420a95e2ed638",
+   "output/m1_survey.csv": "c2bfc1e5b18e51f5d74d8f7f8bbf99353d29053dbad977d07cfb92a867f5d0cf",
+   "output/m1_euler_results.json": "8cc8aa87b1099c62bf4089755fa8ce689ab2d4d2a49bf289194297fbdcceb12d",
+   "output/m1_spi_results.json": "d6d71bd63e14d4955e38c700b5d61062edce61771b5b2df860e910d9dc58105b",
+   "output/spi_rule_validation.json": "0c96622386276ff3fa87294d537e07a0bb08246d458ceca69275c6efac6e5557"
+  },
+  "code_sha256": {
+   "rescore_6k.py": "b5399b65613d75177d7765f29fd2b575fdede81cca10089fbb3d0e86f280f4b9",
+   "baselines.py": "799e66326b6ced606e69f3ac7fa775520bd174c174f7731d3b9290dbbc64d15c",
+   "gridding.py": "4e8e06b9dcb2b9f4539c164b6c05e31987c4615bb3f9f1498fa71742302d4715",
+   "camde_core.py": "905cd458bc55da3bf4c72412cfa8a95882702693fa740e727aef7039ed7a1694",
+   "m2.py": "8f0f547defa5b56c4f37075f8fc15afc566a19d5877fb8a0373d60968dcc3abb"
+  }
+ }
+}

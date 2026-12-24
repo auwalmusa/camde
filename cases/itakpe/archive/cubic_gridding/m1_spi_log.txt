@@ -1,0 +1,19 @@
+Truth: top 1200 m, centroid 3100 m below ground. Sensor 80 m above ground.
+FFT RTP vs perfect RTP: max error 8.9 nT, against a perfect-RTP anomaly of 65.2 nT peak
+
+input               peaks  strongest at (km)               contact            thin sheet   horizontal cylinder
+control TMI             2     (+0.00, +0.50)          463 m (-61%)         1005 m (-16%)         1548 m (+29%)
+control ideal RTP       4     (+0.25, +0.00)          928 m (-23%)         1936 m (+61%)        2944 m (+145%)
+realistic TMI         502     (+0.00, +0.50)          428 m (-64%)          936 m (-22%)         1444 m (+20%)
+realistic FFT RTP     216     (-0.75, -2.62)          221 m (-82%)          522 m (-56%)          824 m (-31%)
+
+Secondary estimate (median over all level-4 peaks in the region):
+control TMI                   537 m          1154 m          1772 m
+control ideal RTP             928 m          1936 m          2944 m
+realistic TMI                2032 m          4144 m          6257 m
+realistic FFT RTP             532 m          1143 m          1755 m
+
+Agreement vs accuracy, realistic pipeline (Euler 2.5 km window; SPI strongest peak, raw TMI):
+pair                                  Euler      SPI  methods differ  Euler error  SPI error
+Euler SI 1 vs SPI thin sheet           852m     936m            +84m        -348m      -264m
+Euler SI 2 vs SPI horizontal cylinder    1363m    1444m            +81m        +163m      +244m

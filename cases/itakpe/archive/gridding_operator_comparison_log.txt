@@ -1,0 +1,24 @@
+
+M1: exact anomaly peak 31.49 nT; errors inside the 7.5 km window
+method                          field max  field rms    d/dz max    d/dz rms  seconds
+cubic (old)                         0.181     0.0106     0.00401    0.000200      1.0
+min curv bilinear, a=1e-2           0.179     0.0109     0.00140    0.000049      1.4
+min curv bilinear, a=1e-4           0.222     0.0188     0.00523    0.000180      1.6
+min curv bilinear, a=1e-6           0.477     0.0241     0.00562    0.000270      1.6
+min curv bilinear, a=1e-8           0.497     0.0244     0.00584    0.000274      1.5
+min curv bicubic, a=1e-2            0.108     0.0056     0.00159    0.000047      2.7
+min curv bicubic, a=1e-4            0.199     0.0076     0.00434    0.000109      3.0
+min curv bicubic, a=1e-6            0.291     0.0106     0.00447    0.000147      3.0
+min curv bicubic, a=1e-8            0.295     0.0107     0.00447    0.000148      3.0
+
+M2, d/z = 2: exact anomaly peak 53.63 nT; errors inside the 11.0 km window
+method                          field max  field rms    d/dz max    d/dz rms  seconds
+cubic (old)                         0.247     0.0086     0.00512    0.000160      2.1
+min curv bilinear, a=1e-2           0.175     0.0097     0.00135    0.000053      3.2
+min curv bilinear, a=1e-4           0.496     0.0234     0.01074    0.000277      3.4
+min curv bilinear, a=1e-6           1.017     0.0467     0.01934    0.000597      3.3
+min curv bilinear, a=1e-8           1.089     0.0483     0.01971    0.000612      3.4
+min curv bicubic, a=1e-2            0.141     0.0045     0.00127    0.000047      7.0
+min curv bicubic, a=1e-4            0.392     0.0132     0.00951    0.000209      8.3
+min curv bicubic, a=1e-6            0.716     0.0261     0.01237    0.000345      8.8
+min curv bicubic, a=1e-8            0.745     0.0267     0.01245    0.000350      8.4

@@ -1,0 +1,4 @@
+# The same line endings on every system, so stored file fingerprints match on Windows too
+* text=auto eol=lf
+*.png binary
+*.npz binary

@@ -1,0 +1,187 @@
+{
+ "rules": "Euler and SPI on CAMDE-Itakpe M5 (thin magnetite band beside a thick block, same depth to top 1,000 m).\n\nRules fixed before the first run (frozen rules; nothing new is chosen):\n  pipelines   control (exact field, exact derivatives, exact local wavenumber) and realistic (survey lines,\n              block median, minimum curvature)\n  Euler       standard, SI 0 to 3, 2.5 km windows, 50% overlap, frozen acceptance\n  SPI         frozen solution rule; per-body estimate = fitted depth of the strongest accepted crest in zone\n  zones       rule v2: within 1,000 m (the true depth to top) of a body's outline and nearer its centre (by the\n              nearer outline until 23 Dec 2026: no point changed hands)\n  truth       depth to top 1,000 m for both bodies. Correct index: band SI 1 (SPI thin sheet), block edges\n              SI 0 (SPI contact)\n  reported    per body and method: count, estimate, error; spurious solutions outside both zones; for each\n              single Euler SI, the error on each body (the cost of one index for the whole map)\n",
+ "gradient_cutoff": 0.0,
+ "gradient_cutoff_note": "removed post hoc on 17 Dec 2026; results under the former 2% cutoff in cases/itakpe/archive/frozen_cutoff_2pct/",
+ "results": {
+  "control": {
+   "band|Euler SI 0": {
+    "n": 11,
+    "estimate_m": 329.7103322943173
+   },
+   "block|Euler SI 0": {
+    "n": 38,
+    "estimate_m": 878.6556904088112
+   },
+   "spurious|Euler SI 0": 28,
+   "band|Euler SI 1": {
+    "n": 8,
+    "estimate_m": 865.0036643375443
+   },
+   "block|Euler SI 1": {
+    "n": 15,
+    "estimate_m": 1926.2511450955813
+   },
+   "spurious|Euler SI 1": 12,
+   "band|Euler SI 2": {
+    "n": 5,
+    "estimate_m": 1421.7187394538814
+   },
+   "block|Euler SI 2": {
+    "n": 4,
+    "estimate_m": 2989.9153384124797
+   },
+   "spurious|Euler SI 2": 8,
+   "band|Euler SI 3": {
+    "n": 5,
+    "estimate_m": 1984.1005670389447
+   },
+   "block|Euler SI 3": {
+    "n": 2,
+    "estimate_m": 3938.2327401668535
+   },
+   "spurious|Euler SI 3": 4,
+   "band|SPI contact": {
+    "n": 2,
+    "estimate_m": 363.9009709618061,
+    "median_m": 439.38026812261387
+   },
+   "block|SPI contact": {
+    "n": 3,
+    "estimate_m": 818.7376432093096,
+    "median_m": 891.8316490292058
+   },
+   "spurious|SPI contact": 3,
+   "band|SPI thin sheet": {
+    "n": 2,
+    "estimate_m": 902.4723120447945,
+    "median_m": 1051.5743934280645
+   },
+   "block|SPI thin sheet": {
+    "n": 3,
+    "estimate_m": 1760.3727110519994,
+    "median_m": 1908.217515057368
+   },
+   "spurious|SPI thin sheet": 3,
+   "band|SPI horizontal cylinder": {
+    "n": 2,
+    "estimate_m": 1443.432516019211,
+    "median_m": 1656.3296613125726
+   },
+   "block|SPI horizontal cylinder": {
+    "n": 2,
+    "estimate_m": 2914.1648548631388,
+    "median_m": 3162.469685843618
+   },
+   "spurious|SPI horizontal cylinder": 2
+  },
+  "realistic": {
+   "band|Euler SI 0": {
+    "n": 11,
+    "estimate_m": 327.85243990449123
+   },
+   "block|Euler SI 0": {
+    "n": 38,
+    "estimate_m": 880.7279019371047
+   },
+   "spurious|Euler SI 0": 27,
+   "band|Euler SI 1": {
+    "n": 8,
+    "estimate_m": 867.8571678011112
+   },
+   "block|Euler SI 1": {
+    "n": 15,
+    "estimate_m": 1932.9608945530795
+   },
+   "spurious|Euler SI 1": 12,
+   "band|Euler SI 2": {
+    "n": 5,
+    "estimate_m": 1424.9755720979815
+   },
+   "block|Euler SI 2": {
+    "n": 4,
+    "estimate_m": 2997.718545253551
+   },
+   "spurious|Euler SI 2": 8,
+   "band|Euler SI 3": {
+    "n": 5,
+    "estimate_m": 1987.8304672231175
+   },
+   "block|Euler SI 3": {
+    "n": 2,
+    "estimate_m": 3950.3251579937487
+   },
+   "spurious|Euler SI 3": 3,
+   "band|SPI contact": {
+    "n": 9,
+    "estimate_m": 378.57615941121117,
+    "median_m": 422.20697512587896
+   },
+   "block|SPI contact": {
+    "n": 16,
+    "estimate_m": 915.1610081713386,
+    "median_m": 931.0893010479547
+   },
+   "spurious|SPI contact": 6,
+   "band|SPI thin sheet": {
+    "n": 9,
+    "estimate_m": 903.9749982760958,
+    "median_m": 1016.371752397104
+   },
+   "block|SPI thin sheet": {
+    "n": 11,
+    "estimate_m": 1772.2249951001916,
+    "median_m": 2026.4247703847686
+   },
+   "spurious|SPI thin sheet": 4,
+   "band|SPI horizontal cylinder": {
+    "n": 9,
+    "estimate_m": 1412.1195353458063,
+    "median_m": 1586.5790698412588
+   },
+   "block|SPI horizontal cylinder": {
+    "n": 7,
+    "estimate_m": 3065.6302035731546,
+    "median_m": 3102.0902208676034
+   },
+   "spurious|SPI horizontal cylinder": 2
+  }
+ },
+ "euler_vs_spi": [
+  {
+   "body": "band",
+   "euler_si": 0,
+   "spi_model": "contact",
+   "correct_assumption": false,
+   "euler_m": 327.85243990449123,
+   "spi_m": 378.57615941121117,
+   "difference_m": 50.72371950671993
+  },
+  {
+   "body": "band",
+   "euler_si": 1,
+   "spi_model": "thin sheet",
+   "correct_assumption": true,
+   "euler_m": 867.8571678011112,
+   "spi_m": 903.9749982760958,
+   "difference_m": 36.117830474984544
+  },
+  {
+   "body": "block",
+   "euler_si": 0,
+   "spi_model": "contact",
+   "correct_assumption": true,
+   "euler_m": 880.7279019371047,
+   "spi_m": 915.1610081713386,
+   "difference_m": 34.43310623423395
+  },
+  {
+   "body": "block",
+   "euler_si": 1,
+   "spi_model": "thin sheet",
+   "correct_assumption": false,
+   "euler_m": 1932.9608945530795,
+   "spi_m": 1772.2249951001916,
+   "difference_m": -160.7358994528879
+  }
+ ]
+}

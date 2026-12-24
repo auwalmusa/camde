@@ -1,0 +1,24 @@
+A. Exact 2D cases on a 125 m grid, depth 1,000 m below the sensor (bodies 5,000 km long)
+   contact     E-W, I = -10.44   11 accepted, median   999.8 m, worst error 0.02%
+   contact     N-S, pole         16 accepted, median   999.9 m, worst error 0.01%
+   thin sheet  E-W, I = -10.44   18 accepted, median  1000.1 m, worst error 0.01%
+   thin sheet  N-S, pole         16 accepted, median  1000.1 m, worst error 0.01%
+
+B. M1 (true top 1,200 m below ground). Depths below ground.
+   pipeline   old: level-4 peaks old median (contact)  new: accepted new median (contact) in zone   strongest in zone, contact / sheet / cylinder
+   control                     1                463 m              1                429 m       1           429 m          1001 m          1562 m
+   realistic                  51               2091 m              4                733 m       2           418 m          1011 m          1601 m
+
+C. M2, both sources present, rule v2 zones. Strongest accepted crest per source (thin-sheet model),
+   realistic minus control. Old rule (strongest level-4 peak) for comparison.
+    d/z src  control new  realistic new  diff new  diff old  spurious accepted (real.)
+      2   A       1231 m         1294 m     +63 m      -4 m             0 (control 0)
+      2   B       MISSED         2201 m       n/a       n/a             0 (control 0)
+      3   A       1146 m         1166 m     +19 m     +17 m             0 (control 0)
+      3   B       2165 m         2173 m      +8 m      -0 m             0 (control 0)
+      4   A       1085 m         1091 m      +6 m     -18 m             0 (control 0)
+      4   B       2105 m         2109 m      +4 m     -12 m             0 (control 0)
+      6   A       1030 m         1033 m      +3 m     -38 m             0 (control 0)
+      6   B       2054 m         2049 m      -5 m     -21 m             0 (control 0)
+     10   A       1006 m         1013 m      +7 m     -12 m             1 (control 0)
+     10   B       2036 m         2043 m      +7 m     -12 m             1 (control 0)
