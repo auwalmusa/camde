@@ -146,7 +146,7 @@ Questions, corrections, and the scores of other methods are welcome: please [ope
 A paper is in preparation. Until then, please cite the software:
 ```
 @software{musa_camde,
-  author  = {Musa, Auwal},
+  author  = {Musa, Auwal M.},
   title   = {{CAMDE}: Critical Assessment of Magnetic Depth Estimation},
   year    = {2026},
   version = {0.1.0},
